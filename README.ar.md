@@ -116,6 +116,12 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 تُكتب `docs/HELP*.md` و`docs/ABOUT*.md` من نصوص شاشتي المساعدة وحول، و`README*.md` و`HOW_TO_INSTALL*.md` من `i18n/docs/`. بعد تغييرها، شغّل `uv run python scripts/help_docs.py` و`uv run python scripts/readme_docs.py`؛ يفشل اختبار ما دامت الملفات قديمة.
 
+## دعم المشروع
+
+المشروع حر ومفتوح المصدر. الرعاية عبر GitHub تساعد في تمويل تطويره.
+
+[♥ الرعاية على GitHub](https://github.com/sponsors/nielsencampos)
+
 ## الترخيص
 
 [GPL-3.0](LICENSE). المكوّنات الخارجية مدرجة في [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

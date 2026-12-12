@@ -116,6 +116,12 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 `docs/HELP*.md`와 `docs/ABOUT*.md`는 도움말과 정보 화면의 문자열에서, `README*.md`와 `HOW_TO_INSTALL*.md`는 `i18n/docs/`에서 만들어집니다. 바꾼 뒤에는 `uv run python scripts/help_docs.py`와 `uv run python scripts/readme_docs.py`를 실행하세요. 파일이 오래되면 테스트가 실패합니다.
 
+## 프로젝트 후원
+
+이 프로젝트는 자유 오픈 소스입니다. GitHub를 통한 후원은 개발 자금에 도움이 됩니다.
+
+[♥ GitHub에서 후원하기](https://github.com/sponsors/nielsencampos)
+
 ## 라이선스
 
 [GPL-3.0](LICENSE). 서드파티 구성 요소는 [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md)에 나와 있습니다.

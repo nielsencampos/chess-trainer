@@ -116,6 +116,12 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 `docs/HELP*.md` ja `docs/ABOUT*.md` kirjoitetaan Ohje- ja Tietoja-näkymien teksteistä, ja `README*.md` ja `HOW_TO_INSTALL*.md` hakemistosta `i18n/docs/`. Aja muutoksen jälkeen `uv run python scripts/help_docs.py` ja `uv run python scripts/readme_docs.py`; testi epäonnistuu niin kauan kuin tiedostot ovat vanhentuneita.
 
+## Projektin tukeminen
+
+Projekti on vapaata ja avointa lähdekoodia. Sponsorointi GitHubissa auttaa rahoittamaan kehitystä.
+
+[♥ Sponsoroi GitHubissa](https://github.com/sponsors/nielsencampos)
+
 ## Lisenssi
 
 [GPL-3.0](LICENSE). Kolmansien osapuolten komponentit luetellaan tiedostossa [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
