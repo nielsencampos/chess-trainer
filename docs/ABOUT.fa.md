@@ -6,6 +6,8 @@
 
 > این ترجمه ماشینی است و هنوز بازبینی نشده است. از اصلاحات استقبال می‌کنیم: [پیشنهاد اصلاح](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=fa)
 
+> باگی پیدا کردید؟ [گزارش دهید](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## سازنده
 
 من نیلسن کامپوس هستم: مهندس داده و بک‌اند، موسیقی‌دان نیمه‌حرفه‌ای (تقریباً آماتور) و شطرنج‌باز آماتور (و فکر می‌کنم همین‌جا تمام می‌شود، یا شاید نه، چه کسی می‌داند 😂).

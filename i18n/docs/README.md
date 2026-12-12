@@ -47,6 +47,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 {{readme.run.desktop}}
 
+{{readme.run.mac}}
+
 ## {{readme.how.title}}
 
 {{readme.how.guide}}
@@ -113,6 +115,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 {{readme.develop.docs}}
+
+## {{readme.bugs.title}}
+
+{{readme.bugs.text}}
 
 ## {{readme.support.title}}
 

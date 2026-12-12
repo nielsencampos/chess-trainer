@@ -6,6 +6,8 @@
 
 > Deze vertaling is machinaal gemaakt en niet nagekeken. Verbeteringen zijn welkom: [stel een verbetering voor](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=nl)
 
+> Een fout gevonden? [Meld hem](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## Wie heeft het gemaakt
 
 Ik ben Nielsen Campos: data- en backend-engineer, semiprofessioneel muzikant (bijna amateur) en amateurschaker (en ik denk dat het daar ophoudt, of misschien niet, wie weet 😂).

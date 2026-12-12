@@ -6,6 +6,8 @@
 
 > Den här översättningen är maskinöversatt och har inte granskats. Rättelser är välkomna: [föreslå en rättelse](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=sv)
 
+> Hittat ett fel? [Rapportera det](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer är till för träning: nöt in dina öppningar mot en bot som spelar dina varianter, spela vidare mot Stockfish när teorin tar slut och gå igenom dina partier. Allt körs och stannar på din dator.
 
 > **Använd det aldrig för att fuska**

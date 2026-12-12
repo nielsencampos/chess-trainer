@@ -10,6 +10,8 @@
 
 > यह अनुवाद मशीन से किया गया है और इसकी समीक्षा नहीं हुई है। सुधारों का स्वागत है: [सुधार सुझाएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=hi)
 
+> कोई बग मिला? [बताएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 आपके अपने कंप्यूटर पर चलने वाला उद्घाटन ट्रेनर: एक बॉट आपका रिपर्टॉयर खेलता है, सिद्धांत ख़त्म होने पर Stockfish कमान संभालता है, और हर खेल समीक्षा के लिए सहेजा जाता है। असली घड़ियाँ, Chess960, PGN, Chess.com और Lichess से आयात। कई भाषाओं में। Docker या डेस्कटॉप ऐप, बिना खाते के। यह Linux, Windows और macOS (amd64 या arm64) पर चलता है, खेलने के लिए इंटरनेट की ज़रूरत नहीं।
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 ऐप केवल loopback पर उपलब्ध है, क्योंकि इसमें लॉगिन नहीं है। किसी दूसरे डिवाइस से खोलने के लिए, किसी भरोसेमंद नेटवर्क पर `CHESS_TRAINER_BIND=0.0.0.0` सेट करें, और जिन नामों से आप इसे खोलेंगे उन्हें `CHESS_TRAINER_ALLOWED_HOSTS` में लिखें (जैसे `192.168.0.10,chess.lan`): वरना ऐप केवल `localhost` और `127.0.0.1` को जवाब देता है। `CHESS_TRAINER_PORT` पोर्ट बदलता है।
 
 **डेस्कटॉप ऐप (पूर्वावलोकन):** वही ऐप अपनी अलग विंडो में, Docker के बिना, Windows, macOS और Linux के लिए। इसे डाउनलोड और इंस्टॉल करने का तरीक़ा [HOW_TO_INSTALL.hi.md](HOW_TO_INSTALL.hi.md) में है; यह कैसे बनता है, वह [desktop/](desktop/README.md) में है। इसे चलाने का मानक तरीक़ा Docker ही है।
+
+**macOS:** यह ऐप Apple द्वारा हस्ताक्षरित या नोटराइज़ नहीं है, क्योंकि इसके लिए एक सशुल्क Apple Developer खाता चाहिए, जो इस परियोजना के पास नहीं है। इसलिए macOS पहली बार इसे रोक देता है; फिर भी इसे कैसे खोलें, यह [HOW_TO_INSTALL.hi.md](HOW_TO_INSTALL.hi.md) में बताया गया है।
 
 ## यह कैसे काम करता है
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` और `docs/ABOUT*.md` सहायता और परिचय स्क्रीन के पाठ से लिखे जाते हैं, और `README*.md` और `HOW_TO_INSTALL*.md` `i18n/docs/` से। बदलाव के बाद `uv run python scripts/help_docs.py` और `uv run python scripts/readme_docs.py` चलाएँ; फ़ाइलें पुरानी रहने तक एक परीक्षण विफल होता है।
+
+## बग की रिपोर्ट करें
+
+कोई बग मिला, या कुछ ठीक से काम नहीं कर रहा? GitHub पर एक [issue खोलें](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml), जिसमें संस्करण, उसे दोहराने के चरण और, डेस्कटॉप ऐप में, `chess-trainer.log` हो।
 
 ## परियोजना का समर्थन
 

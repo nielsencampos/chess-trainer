@@ -6,6 +6,8 @@
 
 > Diese Übersetzung wurde maschinell erstellt und nicht geprüft. Korrekturen sind willkommen: [Korrektur vorschlagen](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=de)
 
+> Einen Fehler gefunden? [Melde ihn](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer ist ein kostenloses Programm, das auf deinem eigenen Computer läuft. Zum Spielen braucht es weder Konto noch Internet. Die Schritte dauern etwa fünf Minuten.
 
 ## 1. Herunterladen
@@ -103,7 +105,7 @@ Lade die neue Version herunter und installiere sie genauso, anstelle des alten P
 
 - Öffne Chess Trainer nur einmal gleichzeitig.
 - Chess Trainer benutzt den Port 47800 auf deinem eigenen Computer. Benutzt ihn ein anderes Programm, startet Chess Trainer nicht; der Grund steht in `chess-trainer.log` im Datenordner.
-- Um ein Problem zu melden, öffne ein [Issue](https://github.com/nielsencampos/chess-trainer/issues) und häng `chess-trainer.log` an.
+- Um ein Problem zu melden, öffne ein [Issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) und häng `chess-trainer.log` an.
 
 ## Der andere Weg: Docker
 

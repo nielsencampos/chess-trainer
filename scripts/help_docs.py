@@ -25,6 +25,7 @@ DOCS = ROOT / "docs"
 LOCALES = [code for code in load_locales() if (WEB / "i18n" / f"{code}.json").is_file()]
 # The Translation fix issue form; `language` is a field it can take prefilled.
 FIX_URL = "https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml"
+BUG_URL = "https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml"
 
 
 class _HelpOutline(HTMLParser):
@@ -162,21 +163,23 @@ def _other_languages(locale: str, page: str) -> str:
     return language_links(locale, lambda code: doc_path(code, page))
 
 
-def unreviewed_notice(locale: str) -> list[str]:
-    """The translation notice, as the Help and About pages show it.
+def top_notices(locale: str) -> list[str]:
+    """The translation and bug notices, as the Help and About pages show them.
 
-    Every language invites corrections; a machine-made, unreviewed one also says so.
+    Every language invites corrections; a machine-made, unreviewed one also says so. The bug
+    notice links to the Bug report form.
 
     Args:
         locale (str): The language.
 
     Returns:
-        list[str]: A quoted line and a blank one.
+        list[str]: Two quoted lines, each followed by a blank one.
     """
     strings = _strings(locale)
     key = "notice.corrections" if load_locales()[locale].reviewed else "notice.unreviewed"
     link = f"[{strings['notice.unreviewed.link']}]({FIX_URL}&language={locale})"
-    return [f"> {strings[key]} {link}", ""]
+    bug = f"[{strings['notice.bug.link']}]({BUG_URL})"
+    return [f"> {strings[key]} {link}", "", f"> {strings['notice.bug']} {bug}", ""]
 
 
 def _tidy(lines: list[str]) -> str:
@@ -211,7 +214,7 @@ def render(locale: str) -> str:
     ]
     for kind, key in outline():
         if kind == "title":
-            lines += [f"# {strings[key]}", "", others, "", *unreviewed_notice(locale)]
+            lines += [f"# {strings[key]}", "", others, "", *top_notices(locale)]
         elif kind == "para":
             lines += ["", strings[key], ""]
         elif kind == "notice-title":
@@ -375,7 +378,7 @@ def render_about(locale: str) -> str:
                 entry["done"] = True
         if kind == "title":
             others = _other_languages(locale, "ABOUT")
-            lines += [f"# {strings[str(value)]}", "", others, "", *unreviewed_notice(locale)]
+            lines += [f"# {strings[str(value)]}", "", others, "", *top_notices(locale)]
         elif kind == "section":
             lines += ["", f"## {strings[str(value)]}", ""]
         elif kind == "para":

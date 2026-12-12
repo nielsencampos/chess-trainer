@@ -6,6 +6,8 @@
 
 > Las correcciones son bienvenidas: [sugiere una corrección](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=es-419)
 
+> ¿Encontraste un error? [Repórtalo](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer es para entrenar: practica tus aperturas contra un bot que juega tus líneas, sigue jugando contra Stockfish cuando la teoría se acaba y revisa tus partidas. Todo funciona y se queda en tu computadora.
 
 > **Nunca lo uses para hacer trampa**

@@ -8,6 +8,7 @@
   "readme.run.image": "也可以不克隆仓库，直接运行已发布的镜像（amd64 或 arm64）；你的对局保存在 `./data` 中：",
   "readme.run.network": "由于没有登录功能，应用只在回环地址上发布。要从其他设备访问，请在你信任的网络中设置 `CHESS_TRAINER_BIND=0.0.0.0`，并在 `CHESS_TRAINER_ALLOWED_HOSTS` 中列出你访问它时用的名称（例如 `192.168.0.10,chess.lan`）：否则应用只响应 `localhost` 和 `127.0.0.1`。`CHESS_TRAINER_PORT` 用于更改端口。",
   "readme.run.desktop": "**桌面应用（预览版）**：同一个应用，在独立窗口中运行，无需 Docker，支持 Windows、macOS 和 Linux。下载和安装方法见 [{install}]({install})；构建方法见 [desktop/](desktop/README.md)。Docker 仍是推荐的运行方式。",
+  "readme.run.mac": "**macOS**：本应用没有经过 Apple 签名或公证，因为这需要付费的 Apple Developer 账户，而本项目没有。因此 macOS 会在第一次打开时阻止它；[{install}]({install}) 说明了如何仍然打开它。",
   "readme.how.title": "工作原理",
   "readme.how.guide": "带图片的完整指南在 [{help}]({help})，与应用中的帮助页面相同；谁做了它、为什么做，见 [{about}]({about})。简要说明：",
   "readme.how.pick": "选择你的颜色和要练习的变化，范围是开局库全部 3,865 个变化。可按名称、ECO 或着法搜索。每个选中的变化被抽中的机会相同。",
@@ -37,6 +38,8 @@
   "readme.develop.session": "如果与 AI 编程助手协作，请用 [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md) 中的提示开始会话。",
   "readme.develop.pictures": "帮助中的图片是应用在各语言下的截图。界面有可见变化后，请对着正在运行的应用重新生成（它会下棋并认输）：",
   "readme.develop.docs": "`docs/HELP*.md` 和 `docs/ABOUT*.md` 由帮助和关于页面的文本生成，`README*.md` 和 `HOW_TO_INSTALL*.md` 由 `i18n/docs/` 生成。修改后请运行 `uv run python scripts/help_docs.py` 和 `uv run python scripts/readme_docs.py`；文件过期时会有测试失败。",
+  "readme.bugs.title": "报告错误",
+  "readme.bugs.text": "发现了错误，或某处没有按预期工作？请在 GitHub 上[提交一个 issue]({bug})，写明版本、复现步骤，桌面应用还请附上 `chess-trainer.log`。",
   "readme.support.title": "支持本项目",
   "readme.support.text": "本项目是自由开源软件。通过 GitHub 赞助可以帮助资助其开发。",
   "readme.support.link": "在 GitHub 上赞助",
@@ -96,7 +99,7 @@
   "install.trouble.title": "如果出了问题",
   "install.trouble.one": "一次只打开一个 Chess Trainer。",
   "install.trouble.port": "Chess Trainer 使用你电脑上的 47800 端口。如果其他程序占用了它，Chess Trainer 就无法启动；原因会写在数据文件夹中的 `chess-trainer.log` 里。",
-  "install.trouble.report": "要报告问题，请提交一个 [issue](https://github.com/nielsencampos/chess-trainer/issues) 并附上 `chess-trainer.log`。",
+  "install.trouble.report": "要报告问题，请提交一个 [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) 并附上 `chess-trainer.log`。",
   "install.docker.title": "另一种方式：Docker",
   "install.docker.text": "如果你已经在用 Docker，可以不安装直接运行同一个应用：见 [README 中的“运行”]({run})。它会在浏览器中的 <http://127.0.0.1:8000> 打开，数据保存在项目的 `data/` 文件夹中。"
 }

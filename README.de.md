@@ -10,6 +10,8 @@
 
 > Diese Übersetzung wurde maschinell erstellt und nicht geprüft. Korrekturen sind willkommen: [Korrektur vorschlagen](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=de)
 
+> Einen Fehler gefunden? [Melde ihn](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Eröffnungstrainer, den du auf deinem eigenen Rechner laufen lässt: Ein Bot spielt dein Repertoire, Stockfish übernimmt, wenn die Theorie endet, und jede Partie wird zum Nachspielen gespeichert. Echte Uhren, Chess960, Import aus PGN, Chess.com und Lichess. Mehrsprachig. Docker oder Desktop-App, ohne Konto. Es läuft unter Linux, Windows und macOS (amd64 oder arm64), ohne Internet zum Spielen.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 Die App ist nur auf Loopback erreichbar, weil sie keine Anmeldung hat. Um sie von einem anderen Gerät zu öffnen, setze `CHESS_TRAINER_BIND=0.0.0.0` in einem Netz, dem du vertraust, und trage in `CHESS_TRAINER_ALLOWED_HOSTS` die Namen ein, unter denen du sie öffnest (etwa `192.168.0.10,chess.lan`): sonst antwortet die App nur auf `localhost` und `127.0.0.1`. `CHESS_TRAINER_PORT` ändert den Port.
 
 **Desktop-App (Vorschau):** dieselbe App in einem eigenen Fenster, ohne Docker, für Windows, macOS und Linux. Wie du sie herunterlädst und installierst, steht in [HOW_TO_INSTALL.de.md](HOW_TO_INSTALL.de.md); wie sie gebaut wird, in [desktop/](desktop/README.md). Docker bleibt der Referenzweg.
+
+**macOS:** Die App ist nicht von Apple signiert oder notarisiert, denn dafür braucht es ein kostenpflichtiges Apple-Developer-Konto, das dieses Projekt nicht hat. Deshalb blockiert macOS sie beim ersten Start; [HOW_TO_INSTALL.de.md](HOW_TO_INSTALL.de.md) zeigt, wie du sie trotzdem öffnest.
 
 ## So funktioniert es
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` und `docs/ABOUT*.md` werden aus den Texten der Hilfe- und Über-Ansicht geschrieben, `README*.md` und `HOW_TO_INSTALL*.md` aus `i18n/docs/`. Führe nach einer Änderung `uv run python scripts/help_docs.py` und `uv run python scripts/readme_docs.py` aus; ein Test schlägt fehl, solange die Dateien veraltet sind.
+
+## Fehler melden
+
+Einen Fehler gefunden, oder etwas, das nicht so funktioniert, wie es sollte? [Öffne ein Issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) auf GitHub, mit der Version, den Schritten, die zum Fehler führen, und bei der Desktop-App mit `chess-trainer.log`.
 
 ## Das Projekt unterstützen
 

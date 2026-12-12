@@ -6,6 +6,8 @@
 
 > この翻訳は機械翻訳で、まだ確認されていません。修正を歓迎します： [修正を提案する](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ja)
 
+> バグを見つけましたか？ [報告する](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer は自分のコンピューターで動く無料のプログラムです。対局にアカウントもインターネットも要りません。手順は 5 分ほどで終わります。
 
 ## 1. ダウンロード
@@ -103,7 +105,7 @@ X11 デスクトップでウィンドウが開かない場合は、`libxcb-curso
 
 - Chess Trainer は一度に 1 つだけ開いてください。
 - Chess Trainer は自分のコンピューターのポート 47800 を使います。ほかのプログラムが使っていると Chess Trainer は起動せず、理由はデータフォルダーの `chess-trainer.log` に書かれます。
-- 問題を報告するには、[issue](https://github.com/nielsencampos/chess-trainer/issues) を作成して `chess-trainer.log` を添付してください。
+- 問題を報告するには、[issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) を作成して `chess-trainer.log` を添付してください。
 
 ## もう一つの方法：Docker
 

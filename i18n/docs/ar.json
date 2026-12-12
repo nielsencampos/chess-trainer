@@ -8,6 +8,7 @@
   "readme.run.image": "أو شغّل الصورة المنشورة (amd64 أو arm64) دون استنساخ المستودع؛ تبقى مبارياتك في `./data`:",
   "readme.run.network": "التطبيق منشور على عنوان loopback فقط، لأنه بلا تسجيل دخول. لفتحه من جهاز آخر، اضبط `CHESS_TRAINER_BIND=0.0.0.0` على شبكة تثق بها، واذكر في `CHESS_TRAINER_ALLOWED_HOSTS` الأسماء التي ستفتحه بها (مثل `192.168.0.10,chess.lan`): وإلا فلن يجيب التطبيق إلا على `localhost` و`127.0.0.1`. يغيّر `CHESS_TRAINER_PORT` المنفذ.",
   "readme.run.desktop": "**تطبيق سطح المكتب (معاينة):** التطبيق نفسه في نافذة خاصة به، بلا Docker، لأنظمة Windows وmacOS وLinux. طريقة تنزيله وتثبيته في [{install}]({install})؛ وطريقة بنائه في [desktop/](desktop/README.md). يبقى Docker الطريقة المرجعية لتشغيله.",
+  "readme.run.mac": "**macOS:** التطبيق غير موقَّع ولا موثَّق من Apple، لأن ذلك يتطلب حساب Apple Developer مدفوعًا لا يملكه هذا المشروع. لذلك يحظره macOS في المرة الأولى؛ ويشرح [{install}]({install}) كيفية فتحه رغم ذلك.",
   "readme.how.title": "كيف يعمل",
   "readme.how.guide": "الدليل الكامل، مع الصور، في [{help}]({help})، وهو نفس شاشة المساعدة في التطبيق، ومن صنعه ولماذا في [{about}]({about}). باختصار:",
   "readme.how.pick": "اختر لونك والخطوط التي تريد التدرّب عليها من بين خطوط الكتاب الـ3,865 كلها. ابحث بالاسم أو ECO أو النقلات. لكل خط مختار الفرصة نفسها لأن يُسحب.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "للعمل مع مساعد برمجة بالذكاء الاصطناعي، ابدأ الجلسة بالنص الموجود في [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md).",
   "readme.develop.pictures": "صور المساعدة لقطات شاشة للتطبيق بكل لغة. بعد تغيير ظاهر في الواجهة، أعد إنشاءها على تطبيق قيد التشغيل (يلعب مباريات ويستسلم فيها):",
   "readme.develop.docs": "تُكتب `docs/HELP*.md` و`docs/ABOUT*.md` من نصوص شاشتي المساعدة وحول، و`README*.md` و`HOW_TO_INSTALL*.md` من `i18n/docs/`. بعد تغييرها، شغّل `uv run python scripts/help_docs.py` و`uv run python scripts/readme_docs.py`؛ يفشل اختبار ما دامت الملفات قديمة.",
+  "readme.bugs.title": "الإبلاغ عن خطأ",
+  "readme.bugs.text": "هل وجدت خطأً، أو شيئًا لا يعمل كما ينبغي؟ [افتح issue]({bug}) على GitHub واذكر الإصدار وخطوات تكرار الخطأ، وأرفق `chess-trainer.log` في تطبيق سطح المكتب.",
   "readme.support.title": "دعم المشروع",
   "readme.support.text": "المشروع حر ومفتوح المصدر. الرعاية عبر GitHub تساعد في تمويل تطويره.",
   "readme.support.link": "الرعاية على GitHub",
@@ -96,7 +99,7 @@
   "install.trouble.title": "إذا حدث خطأ",
   "install.trouble.one": "افتح نسخة واحدة فقط من Chess Trainer في كل مرة.",
   "install.trouble.port": "يستخدم Chess Trainer المنفذ 47800 على حاسوبك. إذا كان برنامج آخر يستخدمه، فلن يبدأ Chess Trainer؛ ويُكتب السبب في `chess-trainer.log` في مجلد البيانات.",
-  "install.trouble.report": "للإبلاغ عن مشكلة، افتح [issue](https://github.com/nielsencampos/chess-trainer/issues) وأرفق `chess-trainer.log`.",
+  "install.trouble.report": "للإبلاغ عن مشكلة، افتح [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) وأرفق `chess-trainer.log`.",
   "install.docker.title": "الطريقة الأخرى: Docker",
   "install.docker.text": "إذا كنت تستخدم Docker بالفعل، فيمكنك تشغيل التطبيق نفسه دون تثبيته: راجع [التشغيل في README]({run}). يُفتح في متصفحك على <http://127.0.0.1:8000> ويحفظ بياناته في مجلد `data/` الخاص بالمشروع."
 }

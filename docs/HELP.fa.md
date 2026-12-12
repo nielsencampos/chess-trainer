@@ -6,6 +6,8 @@
 
 > این ترجمه ماشینی است و هنوز بازبینی نشده است. از اصلاحات استقبال می‌کنیم: [پیشنهاد اصلاح](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=fa)
 
+> باگی پیدا کردید؟ [گزارش دهید](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer برای تمرین است: گشایش‌هایتان را مقابل باتی تمرین کنید که خط‌های شما را بازی می‌کند، وقتی نظریه تمام شد مقابل Stockfish ادامه دهید و بازی‌هایتان را مرور کنید. همه‌چیز روی رایانه شما اجرا می‌شود و همان‌جا می‌ماند.
 
 > **هرگز برای تقلب از آن استفاده نکنید**

@@ -6,6 +6,8 @@
 
 > यह अनुवाद मशीन से किया गया है और इसकी समीक्षा नहीं हुई है। सुधारों का स्वागत है: [सुधार सुझाएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=hi)
 
+> कोई बग मिला? [बताएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer एक मुफ़्त प्रोग्राम है जो आपके अपने कंप्यूटर पर चलता है। खेलने के लिए न खाता चाहिए न इंटरनेट। इन चरणों में लगभग पाँच मिनट लगते हैं।
 
 ## 1. डाउनलोड करें
@@ -103,7 +105,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 - एक समय में केवल एक Chess Trainer खोलें।
 - Chess Trainer आपके अपने कंप्यूटर पर पोर्ट 47800 इस्तेमाल करता है। अगर कोई दूसरा प्रोग्राम उसे इस्तेमाल कर रहा हो, तो Chess Trainer शुरू नहीं होता; कारण डेटा फ़ोल्डर में `chess-trainer.log` में लिखा जाता है।
-- समस्या बताने के लिए एक [issue](https://github.com/nielsencampos/chess-trainer/issues) खोलें और `chess-trainer.log` जोड़ें।
+- समस्या बताने के लिए एक [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) खोलें और `chess-trainer.log` जोड़ें।
 
 ## दूसरा तरीक़ा: Docker
 

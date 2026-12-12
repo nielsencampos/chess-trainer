@@ -6,6 +6,8 @@
 
 > 此翻译由机器生成，尚未经过审校。欢迎指正： [提交更正](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=zh-CN)
 
+> 发现了错误？ [报告它](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer 用来练习：与一个按你的变化走棋的机器人一起操练开局，理论结束后继续与 Stockfish 对弈，并复盘你的对局。一切都在你的电脑上运行，也只保存在你的电脑上。
 
 > **绝不要用它作弊**

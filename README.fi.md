@@ -10,6 +10,8 @@
 
 > Tämä käännös on konekäännös, eikä sitä ole tarkistettu. Korjaukset ovat tervetulleita: [ehdota korjausta](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=fi)
 
+> Löysitkö virheen? [Ilmoita siitä](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Avausvalmentaja, jota käytät omalla koneellasi: botti pelaa repertuaariasi, Stockfish jatkaa, kun teoria loppuu, ja jokainen peli tallennetaan läpikäyntiä varten. Oikeat kellot, Chess960, tuonti PGN:stä, Chess.comista ja Lichessistä. Monikielinen. Docker tai työpöytäsovellus, ilman tiliä. Toimii Linuxissa, Windowsissa ja macOS:ssä (amd64 tai arm64) ilman internetiä pelaamiseen.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 Sovellus on julkaistu vain loopbackiin, koska siinä ei ole kirjautumista. Jos haluat avata sen toiselta laitteelta, aseta `CHESS_TRAINER_BIND=0.0.0.0` luotettavassa verkossa ja luettele nimet, joilla avaat sen, muuttujaan `CHESS_TRAINER_ALLOWED_HOSTS` (esimerkiksi `192.168.0.10,chess.lan`): muuten sovellus vastaa vain osoitteisiin `localhost` ja `127.0.0.1`. `CHESS_TRAINER_PORT` vaihtaa portin.
 
 **Työpöytäsovellus (esiversio):** sama sovellus omassa ikkunassaan, ilman Dockeria, Windowsille, macOS:lle ja Linuxille. Lataus- ja asennusohjeet ovat tiedostossa [HOW_TO_INSTALL.fi.md](HOW_TO_INSTALL.fi.md); miten se rakennetaan, kerrotaan hakemistossa [desktop/](desktop/README.md). Docker on edelleen suositeltu tapa.
+
+**macOS:** Apple ei ole allekirjoittanut eikä notarisoinut sovellusta, koska se vaatii maksullisen Apple Developer -tilin, jota tällä projektilla ei ole. Siksi macOS estää sen ensimmäisellä kerralla; [HOW_TO_INSTALL.fi.md](HOW_TO_INSTALL.fi.md) kertoo, miten sen voi silti avata.
 
 ## Miten se toimii
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` ja `docs/ABOUT*.md` kirjoitetaan Ohje- ja Tietoja-näkymien teksteistä, ja `README*.md` ja `HOW_TO_INSTALL*.md` hakemistosta `i18n/docs/`. Aja muutoksen jälkeen `uv run python scripts/help_docs.py` ja `uv run python scripts/readme_docs.py`; testi epäonnistuu niin kauan kuin tiedostot ovat vanhentuneita.
+
+## Ilmoita virheestä
+
+Löysitkö virheen tai jotain, mikä ei toimi niin kuin pitäisi? [Avaa issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) GitHubissa ja kerro versio sekä vaiheet, joilla virhe toistuu, ja liitä työpöytäsovelluksessa mukaan `chess-trainer.log`.
 
 ## Projektin tukeminen
 

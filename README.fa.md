@@ -10,6 +10,8 @@
 
 > این ترجمه ماشینی است و هنوز بازبینی نشده است. از اصلاحات استقبال می‌کنیم: [پیشنهاد اصلاح](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=fa)
 
+> باگی پیدا کردید؟ [گزارش دهید](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 مربی گشایش که روی رایانه خودتان اجرا می‌شود: یک ربات رپرتوار شما را بازی می‌کند، وقتی نظریه تمام شود Stockfish ادامه می‌دهد، و هر بازی برای مرور ذخیره می‌شود. ساعت واقعی، Chess960، وارد کردن از PGN، Chess.com و Lichess. چندزبانه. Docker یا برنامه دسکتاپ، بدون حساب کاربری. روی Linux،‏ Windows و macOS (amd64 یا arm64) کار می‌کند، بدون نیاز به اینترنت برای بازی.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 برنامه فقط روی loopback منتشر می‌شود، چون ورود به حساب ندارد. برای باز کردن آن از دستگاهی دیگر، در شبکه‌ای که به آن اعتماد دارید `CHESS_TRAINER_BIND=0.0.0.0` را تنظیم کنید و نام‌هایی را که با آن‌ها برنامه را باز می‌کنید در `CHESS_TRAINER_ALLOWED_HOSTS` بنویسید (مثل `192.168.0.10,chess.lan`): در غیر این صورت برنامه فقط به `localhost` و `127.0.0.1` پاسخ می‌دهد. `CHESS_TRAINER_PORT` درگاه را تغییر می‌دهد.
 
 **برنامه دسکتاپ (پیش‌نمایش):** همان برنامه در پنجره‌ای جداگانه، بدون Docker، برای Windows، macOS و Linux. روش دانلود و نصب آن در [HOW_TO_INSTALL.fa.md](HOW_TO_INSTALL.fa.md) است؛ روش ساخت آن در [desktop/](desktop/README.md). Docker همچنان روش مرجع اجرای آن است.
+
+**macOS:** این برنامه از سوی Apple امضا یا تأیید (notarize) نشده است، چون این کار به حساب پولی Apple Developer نیاز دارد که این پروژه ندارد. به همین دلیل macOS بار اول آن را مسدود می‌کند؛ [HOW_TO_INSTALL.fa.md](HOW_TO_INSTALL.fa.md) نشان می‌دهد چطور آن را با این حال باز کنید.
 
 ## چطور کار می‌کند
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` و `docs/ABOUT*.md` از متن‌های صفحه‌های راهنما و درباره نوشته می‌شوند، و `README*.md` و `HOW_TO_INSTALL*.md` از `i18n/docs/`. پس از تغییر آن‌ها، `uv run python scripts/help_docs.py` و `uv run python scripts/readme_docs.py` را اجرا کنید؛ تا وقتی فایل‌ها قدیمی‌اند، یک آزمون شکست می‌خورد.
+
+## گزارش باگ
+
+باگی پیدا کردید، یا چیزی آن‌طور که باید کار نمی‌کند؟ در GitHub یک [issue باز کنید](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) و نسخه، مراحل تکرار آن و، در برنامهٔ دسکتاپ، `chess-trainer.log` را بیاورید.
 
 ## حمایت از پروژه
 

@@ -6,6 +6,8 @@
 
 > Bản dịch này được tạo bằng máy và chưa được duyệt lại. Rất hoan nghênh các góp ý sửa lỗi: [đề xuất sửa](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=vi)
 
+> Bạn gặp lỗi? [Báo lỗi](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer dùng để luyện tập: luyện khai cuộc của bạn với một bot chơi theo các diễn biến của bạn, chơi tiếp với Stockfish khi hết lý thuyết, và xem lại các ván cờ của bạn. Mọi thứ chạy và ở lại trên máy tính của bạn.
 
 > **Đừng bao giờ dùng nó để gian lận**

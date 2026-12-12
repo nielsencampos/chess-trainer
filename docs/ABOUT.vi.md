@@ -6,6 +6,8 @@
 
 > Bản dịch này được tạo bằng máy và chưa được duyệt lại. Rất hoan nghênh các góp ý sửa lỗi: [đề xuất sửa](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=vi)
 
+> Bạn gặp lỗi? [Báo lỗi](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## Ai đã làm ra nó
 
 Tôi là Nielsen Campos: kỹ sư dữ liệu và backend, nhạc công bán chuyên (gần như nghiệp dư) và người chơi cờ vua nghiệp dư (và tôi nghĩ chỉ đến thế thôi, hoặc có lẽ không, ai biết được 😂).

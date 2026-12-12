@@ -6,6 +6,8 @@
 
 > Denne oversættelse er maskinoversat og er ikke blevet gennemgået. Rettelser er velkomne: [foreslå en rettelse](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=da)
 
+> Fundet en fejl? [Rapporter den](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer er et gratis program, der kører på din egen computer. Det kræver ingen konto og intet internet for at spille. Trinene tager omkring fem minutter.
 
 ## 1. Hent
@@ -103,7 +105,7 @@ Hent den nye version, og installer den på samme måde i stedet for det gamle pr
 
 - Åbn kun én Chess Trainer ad gangen.
 - Chess Trainer bruger port 47800 på din egen computer. Bruger et andet program den, starter Chess Trainer ikke; årsagen står i `chess-trainer.log` i datamappen.
-- For at rapportere et problem skal du oprette et [issue](https://github.com/nielsencampos/chess-trainer/issues) og vedhæfte `chess-trainer.log`.
+- For at rapportere et problem skal du oprette et [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) og vedhæfte `chess-trainer.log`.
 
 ## Den anden måde: Docker
 

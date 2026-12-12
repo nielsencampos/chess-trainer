@@ -6,6 +6,8 @@
 
 > این ترجمه ماشینی است و هنوز بازبینی نشده است. از اصلاحات استقبال می‌کنیم: [پیشنهاد اصلاح](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=fa)
 
+> باگی پیدا کردید؟ [گزارش دهید](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer برنامه‌ای رایگان است که روی رایانه خودتان اجرا می‌شود. برای بازی به حساب کاربری یا اینترنت نیاز ندارد. این مراحل حدود پنج دقیقه طول می‌کشد.
 
 ## 1. دانلود
@@ -103,7 +105,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 - هر بار فقط یک Chess Trainer باز کنید.
 - Chess Trainer از درگاه 47800 رایانه خودتان استفاده می‌کند. اگر برنامه دیگری از آن استفاده کند، Chess Trainer شروع نمی‌شود؛ علت در `chess-trainer.log` در پوشه داده نوشته می‌شود.
-- برای گزارش مشکل، یک [issue](https://github.com/nielsencampos/chess-trainer/issues) باز کنید و `chess-trainer.log` را پیوست کنید.
+- برای گزارش مشکل، یک [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) باز کنید و `chess-trainer.log` را پیوست کنید.
 
 ## راه دیگر: Docker
 

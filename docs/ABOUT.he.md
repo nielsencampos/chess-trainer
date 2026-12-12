@@ -6,6 +6,8 @@
 
 > תרגום זה נעשה במכונה ועדיין לא נבדק. נשמח לתיקונים: [להציע תיקון](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=he)
 
+> מצאת באג? [לדווח עליו](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## מי יצר אותו
 
 אני נילסן קמפוס: מהנדס נתונים ובק-אנד, מוזיקאי חצי-מקצועי (כמעט חובב) ושחמטאי חובב (ונראה לי שכאן זה נעצר, או אולי לא, מי יודע 😂).

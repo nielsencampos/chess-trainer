@@ -6,6 +6,8 @@
 
 > תרגום זה נעשה במכונה ועדיין לא נבדק. נשמח לתיקונים: [להציע תיקון](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=he)
 
+> מצאת באג? [לדווח עליו](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer נועד לתרגול: לאמן את הפתיחות מול בוט שמשחק את הקווים שלך, להמשיך לשחק נגד Stockfish כשהתאוריה נגמרת, ולסקור את המשחקים. הכול רץ ונשאר במחשב שלך.
 
 > **לעולם לא להשתמש בו לרמאות**

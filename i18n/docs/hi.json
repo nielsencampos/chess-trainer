@@ -8,6 +8,7 @@
   "readme.run.image": "या, क्लोन किए बिना, प्रकाशित इमेज (amd64 या arm64) चलाएँ; आपके खेल `./data` में रहते हैं:",
   "readme.run.network": "ऐप केवल loopback पर उपलब्ध है, क्योंकि इसमें लॉगिन नहीं है। किसी दूसरे डिवाइस से खोलने के लिए, किसी भरोसेमंद नेटवर्क पर `CHESS_TRAINER_BIND=0.0.0.0` सेट करें, और जिन नामों से आप इसे खोलेंगे उन्हें `CHESS_TRAINER_ALLOWED_HOSTS` में लिखें (जैसे `192.168.0.10,chess.lan`): वरना ऐप केवल `localhost` और `127.0.0.1` को जवाब देता है। `CHESS_TRAINER_PORT` पोर्ट बदलता है।",
   "readme.run.desktop": "**डेस्कटॉप ऐप (पूर्वावलोकन):** वही ऐप अपनी अलग विंडो में, Docker के बिना, Windows, macOS और Linux के लिए। इसे डाउनलोड और इंस्टॉल करने का तरीक़ा [{install}]({install}) में है; यह कैसे बनता है, वह [desktop/](desktop/README.md) में है। इसे चलाने का मानक तरीक़ा Docker ही है।",
+  "readme.run.mac": "**macOS:** यह ऐप Apple द्वारा हस्ताक्षरित या नोटराइज़ नहीं है, क्योंकि इसके लिए एक सशुल्क Apple Developer खाता चाहिए, जो इस परियोजना के पास नहीं है। इसलिए macOS पहली बार इसे रोक देता है; फिर भी इसे कैसे खोलें, यह [{install}]({install}) में बताया गया है।",
   "readme.how.title": "यह कैसे काम करता है",
   "readme.how.guide": "चित्रों के साथ पूरी गाइड [{help}]({help}) में है, जो ऐप की सहायता स्क्रीन जैसी ही है, और इसे किसने और क्यों बनाया, वह [{about}]({about}) में है। सार:",
   "readme.how.pick": "अपना रंग और अभ्यास की लाइनें चुनें, किताब की सभी 3,865 लाइनों में से। नाम, ECO या चालों से खोजें। हर चुनी गई लाइन के निकलने की संभावना बराबर है।",
@@ -37,6 +38,8 @@
   "readme.develop.session": "किसी AI कोडिंग सहायक के साथ काम करने के लिए, सत्र [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md) के प्रॉम्प्ट से शुरू करें।",
   "readme.develop.pictures": "सहायता के चित्र हर भाषा में ऐप के स्क्रीनशॉट हैं। इंटरफ़ेस में दिखने वाले बदलाव के बाद, चलते हुए ऐप पर उन्हें फिर से बनाएँ (वह खेल खेलता है और हार मान लेता है):",
   "readme.develop.docs": "`docs/HELP*.md` और `docs/ABOUT*.md` सहायता और परिचय स्क्रीन के पाठ से लिखे जाते हैं, और `README*.md` और `HOW_TO_INSTALL*.md` `i18n/docs/` से। बदलाव के बाद `uv run python scripts/help_docs.py` और `uv run python scripts/readme_docs.py` चलाएँ; फ़ाइलें पुरानी रहने तक एक परीक्षण विफल होता है।",
+  "readme.bugs.title": "बग की रिपोर्ट करें",
+  "readme.bugs.text": "कोई बग मिला, या कुछ ठीक से काम नहीं कर रहा? GitHub पर एक [issue खोलें]({bug}), जिसमें संस्करण, उसे दोहराने के चरण और, डेस्कटॉप ऐप में, `chess-trainer.log` हो।",
   "readme.support.title": "परियोजना का समर्थन",
   "readme.support.text": "यह परियोजना मुक्त और ओपन सोर्स है। GitHub के ज़रिए प्रायोजन इसके विकास का खर्च उठाने में मदद करता है।",
   "readme.support.link": "GitHub पर प्रायोजित करें",
@@ -96,7 +99,7 @@
   "install.trouble.title": "अगर कुछ गड़बड़ हो",
   "install.trouble.one": "एक समय में केवल एक Chess Trainer खोलें।",
   "install.trouble.port": "Chess Trainer आपके अपने कंप्यूटर पर पोर्ट 47800 इस्तेमाल करता है। अगर कोई दूसरा प्रोग्राम उसे इस्तेमाल कर रहा हो, तो Chess Trainer शुरू नहीं होता; कारण डेटा फ़ोल्डर में `chess-trainer.log` में लिखा जाता है।",
-  "install.trouble.report": "समस्या बताने के लिए एक [issue](https://github.com/nielsencampos/chess-trainer/issues) खोलें और `chess-trainer.log` जोड़ें।",
+  "install.trouble.report": "समस्या बताने के लिए एक [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) खोलें और `chess-trainer.log` जोड़ें।",
   "install.docker.title": "दूसरा तरीक़ा: Docker",
   "install.docker.text": "अगर आप पहले से Docker इस्तेमाल करते हैं, तो वही ऐप इंस्टॉल किए बिना चला सकते हैं: [README में चलाएँ]({run}) देखें। यह आपके ब्राउज़र में <http://127.0.0.1:8000> पर खुलता है और अपना डेटा प्रोजेक्ट के `data/` फ़ोल्डर में रखता है।"
 }

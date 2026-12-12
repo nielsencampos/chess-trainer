@@ -6,6 +6,8 @@
 
 > هذه الترجمة آلية ولم تُراجَع بعد. نرحب بالتصحيحات: [اقترح تصحيحًا](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ar)
 
+> هل وجدت خطأً؟ [أبلِغ عنه](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer للتمرين: تدرّب على افتتاحياتك ضد بوت يلعب خطوطك، وواصل اللعب ضد Stockfish حين تنتهي النظرية، وراجع مبارياتك. كل شيء يعمل ويبقى على حاسوبك.
 
 > **لا تستخدمه أبدًا للغش**

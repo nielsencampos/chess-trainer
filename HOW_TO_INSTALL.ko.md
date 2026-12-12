@@ -6,6 +6,8 @@
 
 > 이 번역은 기계 번역이며 아직 검토되지 않았습니다. 수정 제안을 환영합니다: [수정 제안하기](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ko)
 
+> 버그를 찾으셨나요? [알려 주세요](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer는 내 컴퓨터에서 실행되는 무료 프로그램입니다. 대국에 계정도 인터넷도 필요 없습니다. 이 단계는 5분 정도 걸립니다.
 
 ## 1. 내려받기
@@ -103,7 +105,7 @@ X11 데스크톱에서 창이 열리지 않으면 `libxcb-cursor0` 패키지를 
 
 - Chess Trainer는 한 번에 하나만 여세요.
 - Chess Trainer는 내 컴퓨터의 47800번 포트를 씁니다. 다른 프로그램이 쓰고 있으면 Chess Trainer가 시작되지 않으며, 이유는 데이터 폴더의 `chess-trainer.log`에 기록됩니다.
-- 문제를 알리려면 [issue](https://github.com/nielsencampos/chess-trainer/issues)를 열고 `chess-trainer.log`를 첨부하세요.
+- 문제를 알리려면 [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)를 열고 `chess-trainer.log`를 첨부하세요.
 
 ## 다른 방법: Docker
 

@@ -6,6 +6,8 @@
 
 > To tłumaczenie zostało wykonane maszynowo i nie zostało sprawdzone. Poprawki są mile widziane: [zaproponuj poprawkę](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=pl)
 
+> Znalazłeś błąd? [Zgłoś go](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer służy do ćwiczeń: trenuj swoje otwarcia przeciwko botowi, który gra twoje linie, graj dalej przeciwko Stockfishowi, gdy kończy się teoria, i przeglądaj swoje partie. Wszystko działa i zostaje na twoim komputerze.
 
 > **Nigdy nie używaj go do oszukiwania**

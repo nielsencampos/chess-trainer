@@ -8,6 +8,7 @@
   "readme.run.image": "Tai käynnistä julkaistu image kloonaamatta (amd64 tai arm64); pelisi pysyvät hakemistossa `./data`:",
   "readme.run.network": "Sovellus on julkaistu vain loopbackiin, koska siinä ei ole kirjautumista. Jos haluat avata sen toiselta laitteelta, aseta `CHESS_TRAINER_BIND=0.0.0.0` luotettavassa verkossa ja luettele nimet, joilla avaat sen, muuttujaan `CHESS_TRAINER_ALLOWED_HOSTS` (esimerkiksi `192.168.0.10,chess.lan`): muuten sovellus vastaa vain osoitteisiin `localhost` ja `127.0.0.1`. `CHESS_TRAINER_PORT` vaihtaa portin.",
   "readme.run.desktop": "**Työpöytäsovellus (esiversio):** sama sovellus omassa ikkunassaan, ilman Dockeria, Windowsille, macOS:lle ja Linuxille. Lataus- ja asennusohjeet ovat tiedostossa [{install}]({install}); miten se rakennetaan, kerrotaan hakemistossa [desktop/](desktop/README.md). Docker on edelleen suositeltu tapa.",
+  "readme.run.mac": "**macOS:** Apple ei ole allekirjoittanut eikä notarisoinut sovellusta, koska se vaatii maksullisen Apple Developer -tilin, jota tällä projektilla ei ole. Siksi macOS estää sen ensimmäisellä kerralla; [{install}]({install}) kertoo, miten sen voi silti avata.",
   "readme.how.title": "Miten se toimii",
   "readme.how.guide": "Koko opas kuvineen on tiedostossa [{help}]({help}), sama kuin sovelluksen Ohje-näkymä, ja kuka sen teki ja miksi, on tiedostossa [{about}]({about}). Lyhyesti:",
   "readme.how.pick": "Valitse värisi ja harjoiteltavat linjat kirjan kaikista 3 865 linjasta. Hae nimellä, ECO-koodilla tai siirroilla. Jokaisella valitulla linjalla on sama todennäköisyys tulla arvotuksi.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "Jos työskentelet tekoälyavustajan kanssa, aloita istunto tiedoston [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md) kehotteella.",
   "readme.develop.pictures": "Ohjeen kuvat ovat kuvakaappauksia sovelluksesta kullakin kielellä. Näkyvän käyttöliittymämuutoksen jälkeen ota ne uudelleen käynnissä olevaa sovellusta vasten (se pelaa pelejä ja luovuttaa ne):",
   "readme.develop.docs": "`docs/HELP*.md` ja `docs/ABOUT*.md` kirjoitetaan Ohje- ja Tietoja-näkymien teksteistä, ja `README*.md` ja `HOW_TO_INSTALL*.md` hakemistosta `i18n/docs/`. Aja muutoksen jälkeen `uv run python scripts/help_docs.py` ja `uv run python scripts/readme_docs.py`; testi epäonnistuu niin kauan kuin tiedostot ovat vanhentuneita.",
+  "readme.bugs.title": "Ilmoita virheestä",
+  "readme.bugs.text": "Löysitkö virheen tai jotain, mikä ei toimi niin kuin pitäisi? [Avaa issue]({bug}) GitHubissa ja kerro versio sekä vaiheet, joilla virhe toistuu, ja liitä työpöytäsovelluksessa mukaan `chess-trainer.log`.",
   "readme.support.title": "Projektin tukeminen",
   "readme.support.text": "Projekti on vapaata ja avointa lähdekoodia. Sponsorointi GitHubissa auttaa rahoittamaan kehitystä.",
   "readme.support.link": "Sponsoroi GitHubissa",
@@ -96,7 +99,7 @@
   "install.trouble.title": "Jos jokin menee pieleen",
   "install.trouble.one": "Avaa vain yksi Chess Trainer kerrallaan.",
   "install.trouble.port": "Chess Trainer käyttää omalla tietokoneellasi porttia 47800. Jos jokin toinen ohjelma käyttää sitä, Chess Trainer ei käynnisty; syy kirjoitetaan datakansion tiedostoon `chess-trainer.log`.",
-  "install.trouble.report": "Ilmoita ongelmasta avaamalla [issue](https://github.com/nielsencampos/chess-trainer/issues) ja liittämällä mukaan `chess-trainer.log`.",
+  "install.trouble.report": "Ilmoita ongelmasta avaamalla [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) ja liittämällä mukaan `chess-trainer.log`.",
   "install.docker.title": "Toinen tapa: Docker",
   "install.docker.text": "Jos käytät jo Dockeria, voit ajaa saman sovelluksen asentamatta sitä: katso [Käynnistys READMEssä]({run}). Se avautuu selaimessa osoitteessa <http://127.0.0.1:8000> ja säilyttää tietonsa projektin kansiossa `data/`."
 }

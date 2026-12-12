@@ -8,6 +8,7 @@
   "readme.run.image": "Ou, sans cloner, lancez l'image publiée (amd64 ou arm64) ; vos parties restent dans `./data` :",
   "readme.run.network": "L'application n'est publiée qu'en loopback, car elle n'a pas de connexion. Pour y accéder depuis un autre appareil, définissez `CHESS_TRAINER_BIND=0.0.0.0`, sur un réseau de confiance, et indiquez dans `CHESS_TRAINER_ALLOWED_HOSTS` les noms par lesquels vous l'ouvrirez (comme `192.168.0.10,chess.lan`) : sinon, l'application ne répond qu'à `localhost` et `127.0.0.1`. `CHESS_TRAINER_PORT` change le port.",
   "readme.run.desktop": "**Application de bureau (aperçu) :** la même application dans sa propre fenêtre, sans Docker, pour Windows, macOS et Linux. Pour la télécharger et l'installer, voyez [{install}]({install}) ; sa fabrication est décrite dans [desktop/](desktop/README.md). Docker reste la façon de référence de la lancer.",
+  "readme.run.mac": "**macOS :** l'application n'est ni signée ni notariée par Apple, car cela demande un compte développeur Apple payant, que ce projet n'a pas. macOS la bloque donc la première fois ; [{install}]({install}) explique comment l'ouvrir quand même.",
   "readme.how.title": "Fonctionnement",
   "readme.how.guide": "Le guide complet, avec images, est dans [{help}]({help}), le même que l'écran Aide de l'application, et qui l'a fait et pourquoi est dans [{about}]({about}). En résumé :",
   "readme.how.pick": "Choisissez votre couleur et les lignes à travailler, parmi les 3 865 lignes du livre. Cherchez par nom, ECO ou coups. Chaque ligne choisie a la même chance d'être tirée.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "Pour travailler avec un assistant de programmation par IA, commencez la session avec le prompt de [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md).",
   "readme.develop.pictures": "Les images de l'Aide sont des captures d'écran de l'application dans chaque langue. Après un changement visible de l'interface, refaites-les avec l'application lancée (elle joue des parties et abandonne) :",
   "readme.develop.docs": "`docs/HELP*.md` et `docs/ABOUT*.md` sont écrits à partir des textes des écrans Aide et À propos, et `README*.md` et `HOW_TO_INSTALL*.md` à partir de `i18n/docs/`. Après une modification, lancez `uv run python scripts/help_docs.py` et `uv run python scripts/readme_docs.py` ; un test échoue tant que les fichiers ne sont pas à jour.",
+  "readme.bugs.title": "Signaler une erreur",
+  "readme.bugs.text": "Vous avez trouvé une erreur, ou quelque chose qui ne fonctionne pas comme prévu ? [Ouvrez une issue]({bug}) sur GitHub avec la version, les étapes pour la reproduire et, pour l'application de bureau, `chess-trainer.log`.",
   "readme.support.title": "Soutenir le projet",
   "readme.support.text": "Le projet est libre et open source. Le parrainage sur GitHub aide à financer son développement.",
   "readme.support.link": "Parrainer sur GitHub",
@@ -96,7 +99,7 @@
   "install.trouble.title": "En cas de problème",
   "install.trouble.one": "N'ouvrez qu'un seul Chess Trainer à la fois.",
   "install.trouble.port": "Chess Trainer utilise le port 47800 de votre propre ordinateur. Si un autre programme l'utilise, Chess Trainer ne démarre pas ; la raison est écrite dans `chess-trainer.log`, dans le dossier de données.",
-  "install.trouble.report": "Pour signaler un problème, ouvrez une [issue](https://github.com/nielsencampos/chess-trainer/issues) et joignez `chess-trainer.log`.",
+  "install.trouble.report": "Pour signaler un problème, ouvrez une [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) et joignez `chess-trainer.log`.",
   "install.docker.title": "L'autre façon : Docker",
   "install.docker.text": "Si vous utilisez déjà Docker, vous pouvez lancer la même application sans l'installer : voyez [Lancer, dans le README]({run}). Elle s'ouvre dans votre navigateur à <http://127.0.0.1:8000> et garde ses données dans le dossier `data/` du projet."
 }

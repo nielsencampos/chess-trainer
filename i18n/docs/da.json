@@ -8,6 +8,7 @@
   "readme.run.image": "Eller, uden at klone, kør det udgivne image (amd64 eller arm64); dine partier bliver i `./data`:",
   "readme.run.network": "Appen er kun udgivet på loopback, fordi den ikke har login. For at nå den fra en anden enhed skal du sætte `CHESS_TRAINER_BIND=0.0.0.0` på et netværk, du stoler på, og angive de navne, du åbner den med, i `CHESS_TRAINER_ALLOWED_HOSTS` (fx `192.168.0.10,chess.lan`): ellers svarer appen kun på `localhost` og `127.0.0.1`. `CHESS_TRAINER_PORT` ændrer porten.",
   "readme.run.desktop": "**Skrivebordsapp (prøveversion):** den samme app i sit eget vindue, uden Docker, til Windows, macOS og Linux. Hvordan du henter og installerer den, står i [{install}]({install}); hvordan den bygges, står i [desktop/](desktop/README.md). Docker er fortsat referencemåden at køre den på.",
+  "readme.run.mac": "**macOS:** appen er ikke signeret eller notariseret af Apple, fordi det kræver en betalt Apple Developer-konto, som dette projekt ikke har. Derfor blokerer macOS den første gang; [{install}]({install}) viser, hvordan du åbner den alligevel.",
   "readme.how.title": "Sådan virker det",
   "readme.how.guide": "Den fulde vejledning, med billeder, er i [{help}]({help}), den samme som Hjælp-skærmen i appen, og hvem der lavede den og hvorfor, er i [{about}]({about}). Kort fortalt:",
   "readme.how.pick": "Vælg din farve og de varianter, du vil træne, blandt alle bogens 3.865 varianter. Søg efter navn, ECO eller træk. Hver valgt variant har samme chance for at blive trukket.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "Arbejder du med en AI-kodeassistent, så start sessionen med prompten i [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md).",
   "readme.develop.pictures": "Billederne i Hjælp er skærmbilleder af appen på hvert sprog. Efter en synlig ændring i brugerfladen skal du lave dem igen mod en kørende app (den spiller partier og opgiver dem):",
   "readme.develop.docs": "`docs/HELP*.md` og `docs/ABOUT*.md` skrives ud fra teksterne på skærmene Hjælp og Om, og `README*.md` og `HOW_TO_INSTALL*.md` ud fra `i18n/docs/`. Kør `uv run python scripts/help_docs.py` og `uv run python scripts/readme_docs.py` efter en ændring; en test fejler, så længe filerne er forældede.",
+  "readme.bugs.title": "Rapporter en fejl",
+  "readme.bugs.text": "Fundet en fejl, eller noget der ikke virker, som det skal? [Opret et issue]({bug}) på GitHub med versionen, hvordan fejlen opstår og, i skrivebordsappen, `chess-trainer.log`.",
   "readme.support.title": "Støt projektet",
   "readme.support.text": "Projektet er frit og har åben kildekode. Sponsorering via GitHub hjælper med at finansiere udviklingen.",
   "readme.support.link": "Bliv sponsor på GitHub",
@@ -96,7 +99,7 @@
   "install.trouble.title": "Hvis noget går galt",
   "install.trouble.one": "Åbn kun én Chess Trainer ad gangen.",
   "install.trouble.port": "Chess Trainer bruger port 47800 på din egen computer. Bruger et andet program den, starter Chess Trainer ikke; årsagen står i `chess-trainer.log` i datamappen.",
-  "install.trouble.report": "For at rapportere et problem skal du oprette et [issue](https://github.com/nielsencampos/chess-trainer/issues) og vedhæfte `chess-trainer.log`.",
+  "install.trouble.report": "For at rapportere et problem skal du oprette et [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) og vedhæfte `chess-trainer.log`.",
   "install.docker.title": "Den anden måde: Docker",
   "install.docker.text": "Bruger du allerede Docker, kan du køre den samme app uden at installere den: se [Kør i README]({run}). Den åbner i din browser på <http://127.0.0.1:8000> og gemmer sine data i projektets mappe `data/`."
 }

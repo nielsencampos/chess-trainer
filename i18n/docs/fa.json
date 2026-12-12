@@ -8,6 +8,7 @@
   "readme.run.image": "یا بدون کلون کردن، ایمیج منتشرشده (amd64 یا arm64) را اجرا کنید؛ بازی‌هایتان در `./data` می‌مانند:",
   "readme.run.network": "برنامه فقط روی loopback منتشر می‌شود، چون ورود به حساب ندارد. برای باز کردن آن از دستگاهی دیگر، در شبکه‌ای که به آن اعتماد دارید `CHESS_TRAINER_BIND=0.0.0.0` را تنظیم کنید و نام‌هایی را که با آن‌ها برنامه را باز می‌کنید در `CHESS_TRAINER_ALLOWED_HOSTS` بنویسید (مثل `192.168.0.10,chess.lan`): در غیر این صورت برنامه فقط به `localhost` و `127.0.0.1` پاسخ می‌دهد. `CHESS_TRAINER_PORT` درگاه را تغییر می‌دهد.",
   "readme.run.desktop": "**برنامه دسکتاپ (پیش‌نمایش):** همان برنامه در پنجره‌ای جداگانه، بدون Docker، برای Windows، macOS و Linux. روش دانلود و نصب آن در [{install}]({install}) است؛ روش ساخت آن در [desktop/](desktop/README.md). Docker همچنان روش مرجع اجرای آن است.",
+  "readme.run.mac": "**macOS:** این برنامه از سوی Apple امضا یا تأیید (notarize) نشده است، چون این کار به حساب پولی Apple Developer نیاز دارد که این پروژه ندارد. به همین دلیل macOS بار اول آن را مسدود می‌کند؛ [{install}]({install}) نشان می‌دهد چطور آن را با این حال باز کنید.",
   "readme.how.title": "چطور کار می‌کند",
   "readme.how.guide": "راهنمای کامل، با تصویر، در [{help}]({help}) است، همان صفحه راهنمای برنامه، و اینکه چه کسی و چرا آن را ساخت در [{about}]({about}). خلاصه:",
   "readme.how.pick": "رنگ و خط‌هایی را که می‌خواهید تمرین کنید از میان همه ۳٬۸۶۵ خط کتاب انتخاب کنید. با نام، ECO یا حرکت‌ها جست‌وجو کنید. هر خط انتخاب‌شده شانس برابری برای قرعه دارد.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "برای کار با یک دستیار برنامه‌نویسی هوش مصنوعی، جلسه را با متن [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md) شروع کنید.",
   "readme.develop.pictures": "تصویرهای راهنما، نماگرفت‌های برنامه به هر زبان‌اند. پس از تغییری دیدنی در رابط کاربری، آن‌ها را روی برنامه در حال اجرا دوباره بسازید (برنامه بازی می‌کند و تسلیم می‌شود):",
   "readme.develop.docs": "`docs/HELP*.md` و `docs/ABOUT*.md` از متن‌های صفحه‌های راهنما و درباره نوشته می‌شوند، و `README*.md` و `HOW_TO_INSTALL*.md` از `i18n/docs/`. پس از تغییر آن‌ها، `uv run python scripts/help_docs.py` و `uv run python scripts/readme_docs.py` را اجرا کنید؛ تا وقتی فایل‌ها قدیمی‌اند، یک آزمون شکست می‌خورد.",
+  "readme.bugs.title": "گزارش باگ",
+  "readme.bugs.text": "باگی پیدا کردید، یا چیزی آن‌طور که باید کار نمی‌کند؟ در GitHub یک [issue باز کنید]({bug}) و نسخه، مراحل تکرار آن و، در برنامهٔ دسکتاپ، `chess-trainer.log` را بیاورید.",
   "readme.support.title": "حمایت از پروژه",
   "readme.support.text": "این پروژه آزاد و متن‌باز است. حمایت مالی از طریق GitHub به تأمین هزینهٔ توسعهٔ آن کمک می‌کند.",
   "readme.support.link": "حمایت در GitHub",
@@ -96,7 +99,7 @@
   "install.trouble.title": "اگر مشکلی پیش آمد",
   "install.trouble.one": "هر بار فقط یک Chess Trainer باز کنید.",
   "install.trouble.port": "Chess Trainer از درگاه 47800 رایانه خودتان استفاده می‌کند. اگر برنامه دیگری از آن استفاده کند، Chess Trainer شروع نمی‌شود؛ علت در `chess-trainer.log` در پوشه داده نوشته می‌شود.",
-  "install.trouble.report": "برای گزارش مشکل، یک [issue](https://github.com/nielsencampos/chess-trainer/issues) باز کنید و `chess-trainer.log` را پیوست کنید.",
+  "install.trouble.report": "برای گزارش مشکل، یک [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) باز کنید و `chess-trainer.log` را پیوست کنید.",
   "install.docker.title": "راه دیگر: Docker",
   "install.docker.text": "اگر از Docker استفاده می‌کنید، می‌توانید همان برنامه را بدون نصب اجرا کنید: [اجرا در README]({run}) را ببینید. در مرورگرتان روی <http://127.0.0.1:8000> باز می‌شود و داده‌هایش را در پوشه `data/` پروژه نگه می‌دارد."
 }

@@ -10,6 +10,8 @@
 
 > Correções são bem-vindas: [sugira uma correção](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=pt-BR)
 
+> Encontrou um erro? [Relate aqui](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Treinador de aberturas que roda no seu próprio computador: um bot joga seu repertório, o Stockfish assume quando a teoria acaba e cada partida fica salva para revisar. Relógios de verdade, Chess960, importação de PGN, Chess.com e Lichess. Multilíngue. Docker ou app de desktop, sem conta. Funciona no Linux, no Windows e no macOS (amd64 ou arm64), sem precisar de internet para jogar.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 O app só é publicado no loopback, porque não tem login. Para abrir de outro aparelho, defina `CHESS_TRAINER_BIND=0.0.0.0`, numa rede em que você confia, e liste em `CHESS_TRAINER_ALLOWED_HOSTS` os nomes pelos quais vai abrir o app (como `192.168.0.10,chess.lan`): fora isso, o app só responde a `localhost` e `127.0.0.1`. `CHESS_TRAINER_PORT` muda a porta.
 
 **App desktop (prévia):** o mesmo app numa janela própria, sem Docker, para Windows, macOS e Linux. Para baixar e instalar, veja [HOW_TO_INSTALL.pt-BR.md](HOW_TO_INSTALL.pt-BR.md); como ele é feito está em [desktop/](desktop/README.md). O Docker continua sendo o jeito de referência.
+
+**macOS:** o app não é assinado nem autenticado pela Apple, porque isso exige uma conta paga de desenvolvedor da Apple, que este projeto não tem. Por isso o macOS o bloqueia na primeira vez; [HOW_TO_INSTALL.pt-BR.md](HOW_TO_INSTALL.pt-BR.md) mostra como abri-lo mesmo assim.
 
 ## Como funciona
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` e `docs/ABOUT*.md` são gerados dos textos das telas de Ajuda e Sobre, e `README*.md` e `HOW_TO_INSTALL*.md` de `i18n/docs/`. Depois de mudá-los, rode `uv run python scripts/help_docs.py` e `uv run python scripts/readme_docs.py`; um teste falha enquanto os arquivos estiverem desatualizados.
+
+## Relate um erro
+
+Encontrou um erro, ou algo que não funciona como deveria? [Abra uma issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) no GitHub com a versão, os passos para reproduzir e, no app de desktop, o `chess-trainer.log`.
 
 ## Apoie o projeto
 

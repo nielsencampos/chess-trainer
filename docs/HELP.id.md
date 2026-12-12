@@ -6,6 +6,8 @@
 
 > Terjemahan ini dibuat oleh mesin dan belum ditinjau. Koreksi sangat diterima: [usulkan koreksi](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=id)
 
+> Menemukan masalah? [Laporkan](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer untuk berlatih: latih pembukaan Anda melawan bot yang memainkan lini Anda, terus bermain melawan Stockfish saat teori habis, dan tinjau permainan Anda. Semuanya berjalan dan tetap di komputer Anda.
 
 > **Jangan pernah memakainya untuk curang**

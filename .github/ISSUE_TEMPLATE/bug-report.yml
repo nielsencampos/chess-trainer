@@ -1,0 +1,59 @@
+name: Bug report
+description: Report something in Chess Trainer that does not work as it should.
+title: "Bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: >-
+        Thank you for reporting it. You may write in any language. Before you send it, check that
+        the same bug is not already in an open issue.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: The version in the page footer, such as Chess Trainer 1.0.0.
+    validations:
+      required: true
+  - type: dropdown
+    id: how
+    attributes:
+      label: How you run it
+      options:
+        - Docker
+        - Desktop app on Windows
+        - Desktop app on macOS
+        - Desktop app on Linux
+        - From the source code
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: System and browser
+      description: Such as Windows 11 and Firefox 133, or macOS 15 on an Apple chip.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      description: The steps, from opening the app. A PGN of the game helps when the bug is in a game.
+      placeholder: |
+        1. Open New Game and choose...
+        2. Play...
+        3. See...
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log (optional)
+      description: >-
+        On the desktop app, attach `chess-trainer.log` from the data folder. On Docker, paste the
+        output of `docker compose logs`. Screenshots help too.

@@ -6,6 +6,8 @@
 
 > Esta tradução foi feita automaticamente e não foi revista. As correções são bem-vindas: [sugerir uma correção](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=pt-PT)
 
+> Encontrou um erro? [Comunique-o](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## Quem o fez
 
 Sou Nielsen Campos: engenheiro de dados e backend, músico semiprofissional (quase amador) e xadrezista amador (e acho que fico por aqui, ou talvez não, quem sabe 😂).

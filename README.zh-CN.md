@@ -10,6 +10,8 @@
 
 > 此翻译由机器生成，尚未经过审校。欢迎指正： [提交更正](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=zh-CN)
 
+> 发现了错误？ [报告它](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 在你自己的电脑上使用的开局训练器：机器人按你的开局库走棋，理论走完后由 Stockfish 接手，每盘对局都会保存以便复盘。真实棋钟、Chess960，可从 PGN、Chess.com 和 Lichess 导入。支持多种语言。Docker 或桌面应用，无需账号。可在 Linux、Windows 和 macOS（amd64 或 arm64）上运行，下棋无需联网。
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 由于没有登录功能，应用只在回环地址上发布。要从其他设备访问，请在你信任的网络中设置 `CHESS_TRAINER_BIND=0.0.0.0`，并在 `CHESS_TRAINER_ALLOWED_HOSTS` 中列出你访问它时用的名称（例如 `192.168.0.10,chess.lan`）：否则应用只响应 `localhost` 和 `127.0.0.1`。`CHESS_TRAINER_PORT` 用于更改端口。
 
 **桌面应用（预览版）**：同一个应用，在独立窗口中运行，无需 Docker，支持 Windows、macOS 和 Linux。下载和安装方法见 [HOW_TO_INSTALL.zh-CN.md](HOW_TO_INSTALL.zh-CN.md)；构建方法见 [desktop/](desktop/README.md)。Docker 仍是推荐的运行方式。
+
+**macOS**：本应用没有经过 Apple 签名或公证，因为这需要付费的 Apple Developer 账户，而本项目没有。因此 macOS 会在第一次打开时阻止它；[HOW_TO_INSTALL.zh-CN.md](HOW_TO_INSTALL.zh-CN.md) 说明了如何仍然打开它。
 
 ## 工作原理
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` 和 `docs/ABOUT*.md` 由帮助和关于页面的文本生成，`README*.md` 和 `HOW_TO_INSTALL*.md` 由 `i18n/docs/` 生成。修改后请运行 `uv run python scripts/help_docs.py` 和 `uv run python scripts/readme_docs.py`；文件过期时会有测试失败。
+
+## 报告错误
+
+发现了错误，或某处没有按预期工作？请在 GitHub 上[提交一个 issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)，写明版本、复现步骤，桌面应用还请附上 `chess-trainer.log`。
 
 ## 支持本项目
 

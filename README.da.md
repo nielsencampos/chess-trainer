@@ -10,6 +10,8 @@
 
 > Denne oversættelse er maskinoversat og er ikke blevet gennemgået. Rettelser er velkomne: [foreslå en rettelse](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=da)
 
+> Fundet en fejl? [Rapporter den](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Åbningstræner, du kører på din egen computer: en bot spiller dit repertoire, Stockfish tager over, når teorien slutter, og hvert parti gemmes til gennemgang. Rigtige ure, Chess960, import fra PGN, Chess.com og Lichess. På mange sprog. Docker eller skrivebordsapp, uden konto. Det kører på Linux, Windows og macOS (amd64 eller arm64), uden internet for at spille.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 Appen er kun udgivet på loopback, fordi den ikke har login. For at nå den fra en anden enhed skal du sætte `CHESS_TRAINER_BIND=0.0.0.0` på et netværk, du stoler på, og angive de navne, du åbner den med, i `CHESS_TRAINER_ALLOWED_HOSTS` (fx `192.168.0.10,chess.lan`): ellers svarer appen kun på `localhost` og `127.0.0.1`. `CHESS_TRAINER_PORT` ændrer porten.
 
 **Skrivebordsapp (prøveversion):** den samme app i sit eget vindue, uden Docker, til Windows, macOS og Linux. Hvordan du henter og installerer den, står i [HOW_TO_INSTALL.da.md](HOW_TO_INSTALL.da.md); hvordan den bygges, står i [desktop/](desktop/README.md). Docker er fortsat referencemåden at køre den på.
+
+**macOS:** appen er ikke signeret eller notariseret af Apple, fordi det kræver en betalt Apple Developer-konto, som dette projekt ikke har. Derfor blokerer macOS den første gang; [HOW_TO_INSTALL.da.md](HOW_TO_INSTALL.da.md) viser, hvordan du åbner den alligevel.
 
 ## Sådan virker det
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` og `docs/ABOUT*.md` skrives ud fra teksterne på skærmene Hjælp og Om, og `README*.md` og `HOW_TO_INSTALL*.md` ud fra `i18n/docs/`. Kør `uv run python scripts/help_docs.py` og `uv run python scripts/readme_docs.py` efter en ændring; en test fejler, så længe filerne er forældede.
+
+## Rapporter en fejl
+
+Fundet en fejl, eller noget der ikke virker, som det skal? [Opret et issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) på GitHub med versionen, hvordan fejlen opstår og, i skrivebordsappen, `chess-trainer.log`.
 
 ## Støt projektet
 
