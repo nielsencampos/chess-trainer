@@ -6,6 +6,8 @@
 
 > 此翻译由机器生成，尚未经过审校。欢迎指正： [提交更正](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=zh-CN)
 
+> 发现了错误？ [报告它](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer 是一个在你自己的电脑上运行的免费程序。下棋不需要账号，也不需要联网。以下步骤大约需要五分钟。
 
 ## 1. 下载
@@ -103,7 +105,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 - 一次只打开一个 Chess Trainer。
 - Chess Trainer 使用你电脑上的 47800 端口。如果其他程序占用了它，Chess Trainer 就无法启动；原因会写在数据文件夹中的 `chess-trainer.log` 里。
-- 要报告问题，请提交一个 [issue](https://github.com/nielsencampos/chess-trainer/issues) 并附上 `chess-trainer.log`。
+- 要报告问题，请提交一个 [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) 并附上 `chess-trainer.log`。
 
 ## 另一种方式：Docker
 

@@ -6,6 +6,8 @@
 
 > Bu çeviri makine tarafından yapıldı ve gözden geçirilmedi. Düzeltmeler memnuniyetle karşılanır: [düzeltme önerin](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=tr)
 
+> Bir hata mı buldunuz? [Bildirin](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer pratik içindir: hatlarınızı oynayan bir bota karşı açılışlarınızı çalışın, teori bitince Stockfish'e karşı oynamaya devam edin ve oyunlarınızı inceleyin. Her şey bilgisayarınızda çalışır ve orada kalır.
 
 > **Asla hile için kullanmayın**

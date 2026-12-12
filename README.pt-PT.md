@@ -10,6 +10,8 @@
 
 > Esta tradução foi feita automaticamente e não foi revista. As correções são bem-vindas: [sugerir uma correção](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=pt-PT)
 
+> Encontrou um erro? [Comunique-o](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Treinador de aberturas que corre no seu próprio computador: um bot joga o seu repertório, o Stockfish assume quando a teoria acaba e cada partida fica guardada para rever. Relógios a sério, Chess960, importação de PGN, Chess.com e Lichess. Multilingue. Docker ou aplicação de ambiente de trabalho, sem conta. Funciona em Linux, Windows e macOS (amd64 ou arm64), sem precisar de internet para jogar.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 A aplicação só é publicada no loopback, porque não tem início de sessão. Para a abrir noutro dispositivo, defina `CHESS_TRAINER_BIND=0.0.0.0`, numa rede de confiança, e indique em `CHESS_TRAINER_ALLOWED_HOSTS` os nomes com que a vai abrir (como `192.168.0.10,chess.lan`): caso contrário, a aplicação só responde a `localhost` e `127.0.0.1`. `CHESS_TRAINER_PORT` muda a porta.
 
 **Aplicação para computador (pré-visualização):** a mesma aplicação numa janela própria, sem Docker, para Windows, macOS e Linux. Para a transferir e instalar, consulte [HOW_TO_INSTALL.pt-PT.md](HOW_TO_INSTALL.pt-PT.md); como é feita está em [desktop/](desktop/README.md). O Docker continua a ser a forma de referência.
+
+**macOS:** a aplicação não é assinada nem notarizada pela Apple, porque isso exige uma conta paga de Apple Developer, que este projeto não tem. Por isso o macOS bloqueia-a da primeira vez; [HOW_TO_INSTALL.pt-PT.md](HOW_TO_INSTALL.pt-PT.md) mostra como abri-la mesmo assim.
 
 ## Como funciona
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` e `docs/ABOUT*.md` são gerados a partir dos textos dos ecrãs de Ajuda e Acerca de, e `README*.md` e `HOW_TO_INSTALL*.md` a partir de `i18n/docs/`. Depois de os alterar, execute `uv run python scripts/help_docs.py` e `uv run python scripts/readme_docs.py`; um teste falha enquanto os ficheiros estiverem desatualizados.
+
+## Comunicar um erro
+
+Encontrou um erro, ou algo que não funciona como devia? [Abra uma issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) no GitHub com a versão, os passos para o reproduzir e, na aplicação para computador, o `chess-trainer.log`.
 
 ## Apoiar o projeto
 

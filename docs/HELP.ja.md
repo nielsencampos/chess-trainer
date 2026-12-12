@@ -6,6 +6,8 @@
 
 > この翻訳は機械翻訳で、まだ確認されていません。修正を歓迎します： [修正を提案する](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ja)
 
+> バグを見つけましたか？ [報告する](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer は練習のためのものです。自分のラインを指すボットを相手にオープニングを繰り返し練習し、定跡が終わったら Stockfish と指し続け、対局を振り返ります。すべてが自分のコンピュータで動き、そこに残ります。
 
 > **不正には絶対に使わないでください**

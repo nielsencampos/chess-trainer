@@ -6,6 +6,8 @@
 
 > この翻訳は機械翻訳で、まだ確認されていません。修正を歓迎します： [修正を提案する](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ja)
 
+> バグを見つけましたか？ [報告する](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## 作者
 
 Nielsen Campos です。データとバックエンドのエンジニアで、セミプロのミュージシャン（ほぼアマチュア）、そしてアマチュアのチェスプレイヤーです（たぶんそこまで、いや、どうでしょう 😂）。

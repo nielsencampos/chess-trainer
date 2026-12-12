@@ -6,6 +6,8 @@
 
 > यह अनुवाद मशीन से किया गया है और इसकी समीक्षा नहीं हुई है। सुधारों का स्वागत है: [सुधार सुझाएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=hi)
 
+> कोई बग मिला? [बताएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer अभ्यास के लिए है: ऐसे बॉट के ख़िलाफ़ अपने उद्घाटनों का अभ्यास करें जो आपकी लाइनें खेलता है, सिद्धांत ख़त्म होने पर Stockfish के ख़िलाफ़ खेलते रहें, और अपने खेलों की समीक्षा करें। सब कुछ आपके कंप्यूटर पर चलता है और वहीं रहता है।
 
 > **इसका इस्तेमाल कभी धोखाधड़ी के लिए न करें**

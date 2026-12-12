@@ -6,6 +6,8 @@
 
 > תרגום זה נעשה במכונה ועדיין לא נבדק. נשמח לתיקונים: [להציע תיקון](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=he)
 
+> מצאת באג? [לדווח עליו](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer היא תוכנה חינמית שרצה על המחשב שלך. אין צורך בחשבון או באינטרנט כדי לשחק. השלבים האלה לוקחים כחמש דקות.
 
 ## 1. הורדה
@@ -103,7 +105,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 - לפתוח רק Chess Trainer אחד בכל פעם.
 - Chess Trainer משתמש בפורט 47800 במחשב שלך. אם תוכנה אחרת משתמשת בו, Chess Trainer לא יעלה; הסיבה נכתבת ב-`chess-trainer.log` בתיקיית הנתונים.
-- כדי לדווח על בעיה, לפתוח [issue](https://github.com/nielsencampos/chess-trainer/issues) ולצרף את `chess-trainer.log`.
+- כדי לדווח על בעיה, לפתוח [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) ולצרף את `chess-trainer.log`.
 
 ## הדרך האחרת: Docker
 

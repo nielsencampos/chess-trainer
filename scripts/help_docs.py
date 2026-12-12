@@ -25,6 +25,7 @@ DOCS = ROOT / "docs"
 LOCALES = [code for code in load_locales() if (WEB / "i18n" / f"{code}.json").is_file()]
 # The Translation fix issue form; `language` is a field it can take prefilled.
 FIX_URL = "https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml"
+BUG_URL = "https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml"
 
 
 class _HelpOutline(HTMLParser):
@@ -163,20 +164,22 @@ def _other_languages(locale: str, page: str) -> str:
 
 
 def unreviewed_notice(locale: str) -> list[str]:
-    """The translation notice, as the Help and About pages show it.
+    """The translation and bug notices, as the Help and About pages show them.
 
-    Every language invites corrections; a machine-made, unreviewed one also says so.
+    Every language invites corrections; a machine-made, unreviewed one also says so. The bug
+    notice links to the Bug report form.
 
     Args:
         locale (str): The language.
 
     Returns:
-        list[str]: A quoted line and a blank one.
+        list[str]: Two quoted lines, each followed by a blank one.
     """
     strings = _strings(locale)
     key = "notice.corrections" if load_locales()[locale].reviewed else "notice.unreviewed"
     link = f"[{strings['notice.unreviewed.link']}]({FIX_URL}&language={locale})"
-    return [f"> {strings[key]} {link}", ""]
+    bug = f"[{strings['notice.bug.link']}]({BUG_URL})"
+    return [f"> {strings[key]} {link}", "", f"> {strings['notice.bug']} {bug}", ""]
 
 
 def _tidy(lines: list[str]) -> str:

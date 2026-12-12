@@ -10,6 +10,8 @@
 
 > 이 번역은 기계 번역이며 아직 검토되지 않았습니다. 수정 제안을 환영합니다: [수정 제안하기](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ko)
 
+> 버그를 찾으셨나요? [알려 주세요](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 내 컴퓨터에서 도는 오프닝 트레이너: 봇이 내 레퍼토리대로 두고, 이론이 끝나면 Stockfish가 이어받으며, 모든 대국은 복기할 수 있게 저장됩니다. 실제 대국 시계, Chess960, PGN·Chess.com·Lichess 가져오기. 여러 언어 지원. Docker 또는 데스크톱 앱, 계정 없이. Linux, Windows, macOS(amd64 또는 arm64)에서 돌아가며, 대국에 인터넷이 필요 없습니다.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 로그인 기능이 없어서 앱은 루프백에만 게시됩니다. 다른 기기에서 열려면 신뢰하는 네트워크에서 `CHESS_TRAINER_BIND=0.0.0.0`을 설정하고, 열 때 쓸 이름을 `CHESS_TRAINER_ALLOWED_HOSTS`에 나열하세요(예: `192.168.0.10,chess.lan`). 그러지 않으면 앱은 `localhost`와 `127.0.0.1`에만 응답합니다. `CHESS_TRAINER_PORT`로 포트를 바꿀 수 있습니다.
 
 **데스크톱 앱(미리 보기):** 같은 앱을 Docker 없이 별도 창에서 실행하며, Windows, macOS, Linux를 지원합니다. 내려받아 설치하는 방법은 [HOW_TO_INSTALL.ko.md](HOW_TO_INSTALL.ko.md)에, 빌드 방법은 [desktop/](desktop/README.md)에 있습니다. 기준이 되는 실행 방법은 여전히 Docker입니다.
+
+**macOS:** 이 앱은 Apple의 서명이나 공증을 받지 않았습니다. 유료 Apple Developer 계정이 필요한데 이 프로젝트에는 없기 때문입니다. 그래서 macOS가 처음 실행할 때 앱을 막습니다. 그래도 여는 방법은 [HOW_TO_INSTALL.ko.md](HOW_TO_INSTALL.ko.md)에 있습니다.
 
 ## 작동 방식
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md`와 `docs/ABOUT*.md`는 도움말과 정보 화면의 문자열에서, `README*.md`와 `HOW_TO_INSTALL*.md`는 `i18n/docs/`에서 만들어집니다. 바꾼 뒤에는 `uv run python scripts/help_docs.py`와 `uv run python scripts/readme_docs.py`를 실행하세요. 파일이 오래되면 테스트가 실패합니다.
+
+## 버그 신고
+
+버그나 제대로 동작하지 않는 부분을 찾으셨나요? GitHub에서 [issue를 열고](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) 버전, 재현 단계, 데스크톱 앱이라면 `chess-trainer.log`를 함께 올려 주세요.
 
 ## 프로젝트 후원
 

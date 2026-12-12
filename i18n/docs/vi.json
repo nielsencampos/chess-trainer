@@ -8,6 +8,7 @@
   "readme.run.image": "Hoặc, không cần clone, chạy image đã phát hành (amd64 hoặc arm64); các ván cờ của bạn nằm trong `./data`:",
   "readme.run.network": "Ứng dụng chỉ được phát hành trên loopback, vì nó không có đăng nhập. Để mở từ thiết bị khác, hãy đặt `CHESS_TRAINER_BIND=0.0.0.0` trên một mạng bạn tin cậy, và liệt kê các tên bạn sẽ dùng để mở nó trong `CHESS_TRAINER_ALLOWED_HOSTS` (ví dụ `192.168.0.10,chess.lan`): nếu không, ứng dụng chỉ trả lời `localhost` và `127.0.0.1`. `CHESS_TRAINER_PORT` đổi cổng.",
   "readme.run.desktop": "**Ứng dụng máy tính (bản xem trước):** cùng ứng dụng đó trong cửa sổ riêng, không cần Docker, cho Windows, macOS và Linux. Cách tải và cài đặt có trong [{install}]({install}); cách xây dựng có trong [desktop/](desktop/README.md). Docker vẫn là cách chạy chuẩn.",
+  "readme.run.mac": "**macOS:** ứng dụng không được Apple ký hay công chứng (notarize), vì việc đó cần một tài khoản Apple Developer trả phí mà dự án này không có. Vì vậy macOS chặn ứng dụng ở lần mở đầu tiên; [{install}]({install}) hướng dẫn cách vẫn mở được.",
   "readme.how.title": "Cách hoạt động",
   "readme.how.guide": "Hướng dẫn đầy đủ, có hình ảnh, nằm trong [{help}]({help}), giống màn hình Trợ giúp trong ứng dụng, còn ai làm ra nó và vì sao nằm trong [{about}]({about}). Tóm tắt:",
   "readme.how.pick": "Chọn màu quân và các diễn biến để luyện, trong toàn bộ 3.865 diễn biến của sách. Tìm theo tên, ECO hoặc nước đi. Mỗi diễn biến được chọn có cơ hội được bốc như nhau.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "Để làm việc với trợ lý lập trình AI, hãy bắt đầu phiên bằng lời nhắc trong [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md).",
   "readme.develop.pictures": "Hình trong Trợ giúp là ảnh chụp màn hình ứng dụng bằng từng ngôn ngữ. Sau một thay đổi giao diện nhìn thấy được, hãy tạo lại chúng với ứng dụng đang chạy (nó sẽ chơi và xin thua các ván):",
   "readme.develop.docs": "`docs/HELP*.md` và `docs/ABOUT*.md` được viết từ văn bản của màn hình Trợ giúp và Giới thiệu, còn `README*.md` và `HOW_TO_INSTALL*.md` từ `i18n/docs/`. Sau khi thay đổi, hãy chạy `uv run python scripts/help_docs.py` và `uv run python scripts/readme_docs.py`; một bài kiểm thử sẽ thất bại khi các tệp chưa được cập nhật.",
+  "readme.bugs.title": "Báo lỗi",
+  "readme.bugs.text": "Bạn gặp lỗi, hoặc có gì đó không hoạt động như mong đợi? Hãy [mở một issue]({bug}) trên GitHub, kèm phiên bản, các bước để tái hiện lỗi và, với ứng dụng máy tính, tệp `chess-trainer.log`.",
   "readme.support.title": "Ủng hộ dự án",
   "readme.support.text": "Dự án tự do và mã nguồn mở. Tài trợ qua GitHub giúp duy trì việc phát triển.",
   "readme.support.link": "Tài trợ trên GitHub",
@@ -96,7 +99,7 @@
   "install.trouble.title": "Nếu có sự cố",
   "install.trouble.one": "Chỉ mở một Chess Trainer mỗi lần.",
   "install.trouble.port": "Chess Trainer dùng cổng 47800 trên máy của bạn. Nếu chương trình khác đang dùng cổng đó, Chess Trainer không khởi động; lý do được ghi trong `chess-trainer.log` trong thư mục dữ liệu.",
-  "install.trouble.report": "Để báo lỗi, hãy mở một [issue](https://github.com/nielsencampos/chess-trainer/issues) và đính kèm `chess-trainer.log`.",
+  "install.trouble.report": "Để báo lỗi, hãy mở một [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) và đính kèm `chess-trainer.log`.",
   "install.docker.title": "Cách khác: Docker",
   "install.docker.text": "Nếu bạn đã dùng Docker, bạn có thể chạy cùng ứng dụng mà không cần cài: xem [Chạy trong README]({run}). Ứng dụng mở trong trình duyệt tại <http://127.0.0.1:8000> và lưu dữ liệu trong thư mục `data/` của dự án."
 }

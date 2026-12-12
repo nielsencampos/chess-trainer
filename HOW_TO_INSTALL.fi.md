@@ -6,6 +6,8 @@
 
 > Tämä käännös on konekäännös, eikä sitä ole tarkistettu. Korjaukset ovat tervetulleita: [ehdota korjausta](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=fi)
 
+> Löysitkö virheen? [Ilmoita siitä](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer on ilmainen ohjelma, joka toimii omalla tietokoneellasi. Pelaamiseen ei tarvita tiliä eikä internetiä. Vaiheet vievät noin viisi minuuttia.
 
 ## 1. Lataa
@@ -103,7 +105,7 @@ Lataa uusi versio ja asenna se samalla tavalla vanhan ohjelman tilalle (Windows:
 
 - Avaa vain yksi Chess Trainer kerrallaan.
 - Chess Trainer käyttää omalla tietokoneellasi porttia 47800. Jos jokin toinen ohjelma käyttää sitä, Chess Trainer ei käynnisty; syy kirjoitetaan datakansion tiedostoon `chess-trainer.log`.
-- Ilmoita ongelmasta avaamalla [issue](https://github.com/nielsencampos/chess-trainer/issues) ja liittämällä mukaan `chess-trainer.log`.
+- Ilmoita ongelmasta avaamalla [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) ja liittämällä mukaan `chess-trainer.log`.
 
 ## Toinen tapa: Docker
 

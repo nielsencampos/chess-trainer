@@ -6,6 +6,8 @@
 
 > Bu çeviri makine tarafından yapıldı ve gözden geçirilmedi. Düzeltmeler memnuniyetle karşılanır: [düzeltme önerin](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=tr)
 
+> Bir hata mı buldunuz? [Bildirin](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer, kendi bilgisayarınızda çalışan ücretsiz bir programdır. Oynamak için hesap veya internet gerekmez. Bu adımlar yaklaşık beş dakika sürer.
 
 ## 1. İndirin
@@ -103,7 +105,7 @@ Yeni sürümü indirin ve eski programın yerine aynı şekilde kurun (Windows: 
 
 - Aynı anda yalnızca bir Chess Trainer açın.
 - Chess Trainer kendi bilgisayarınızda 47800 portunu kullanır. Başka bir program bu portu kullanıyorsa Chess Trainer başlamaz; nedeni veri klasöründeki `chess-trainer.log` dosyasına yazılır.
-- Bir sorunu bildirmek için bir [issue](https://github.com/nielsencampos/chess-trainer/issues) açın ve `chess-trainer.log` dosyasını ekleyin.
+- Bir sorunu bildirmek için bir [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) açın ve `chess-trainer.log` dosyasını ekleyin.
 
 ## Diğer yol: Docker
 

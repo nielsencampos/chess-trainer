@@ -6,6 +6,8 @@
 
 > Deze vertaling is machinaal gemaakt en niet nagekeken. Verbeteringen zijn welkom: [stel een verbetering voor](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=nl)
 
+> Een fout gevonden? [Meld hem](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer is om te oefenen: train je openingen tegen een bot die jouw lijnen speelt, speel verder tegen Stockfish als de theorie ophoudt en bekijk je partijen terug. Alles draait en blijft op je eigen computer.
 
 > **Gebruik het nooit om vals te spelen**

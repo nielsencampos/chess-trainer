@@ -6,6 +6,8 @@
 
 > Tämä käännös on konekäännös, eikä sitä ole tarkistettu. Korjaukset ovat tervetulleita: [ehdota korjausta](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=fi)
 
+> Löysitkö virheen? [Ilmoita siitä](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer on harjoittelua varten: harjoittele avauksiasi bottia vastaan, joka pelaa linjojasi, jatka peliä Stockfishia vastaan, kun teoria päättyy, ja käy pelisi läpi. Kaikki toimii ja pysyy omalla tietokoneellasi.
 
 > **Älä koskaan käytä sitä huijaamiseen**

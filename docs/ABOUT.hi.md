@@ -6,6 +6,8 @@
 
 > यह अनुवाद मशीन से किया गया है और इसकी समीक्षा नहीं हुई है। सुधारों का स्वागत है: [सुधार सुझाएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=hi)
 
+> कोई बग मिला? [बताएँ](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## इसे किसने बनाया
 
 मैं नीलसन कैम्पोस हूँ: डेटा और बैकएंड इंजीनियर, अर्ध-पेशेवर संगीतकार (लगभग शौक़िया) और शौक़िया शतरंज खिलाड़ी (और मुझे लगता है कि बात यहीं रुकती है, या शायद नहीं, कौन जाने 😂)।

@@ -6,6 +6,8 @@
 
 > Этот перевод сделан машиной и не проверен. Исправления приветствуются: [предложить исправление](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ru)
 
+> Нашли ошибку? [Сообщите о ней](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## Кто его сделал
 
 Я Нильсен Кампос: инженер данных и бэкенда, полупрофессиональный музыкант (почти любитель) и шахматист-любитель (и, думаю, на этом всё, а может, и нет, кто знает 😂).

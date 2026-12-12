@@ -6,6 +6,8 @@
 
 > Terjemahan ini dibuat oleh mesin dan belum ditinjau. Koreksi sangat diterima: [usulkan koreksi](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=id)
 
+> Menemukan masalah? [Laporkan](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer adalah program gratis yang berjalan di komputer Anda sendiri. Tidak perlu akun maupun internet untuk bermain. Langkah-langkah ini memakan waktu sekitar lima menit.
 
 ## 1. Unduh
@@ -103,7 +105,7 @@ Unduh versi baru dan pasang dengan cara yang sama, menggantikan program lama (Wi
 
 - Buka hanya satu Chess Trainer dalam satu waktu.
 - Chess Trainer memakai port 47800 di komputer Anda sendiri. Jika program lain memakainya, Chess Trainer tidak mau mulai; alasannya ditulis di `chess-trainer.log` di folder data.
-- Untuk melaporkan masalah, buka [issue](https://github.com/nielsencampos/chess-trainer/issues) dan lampirkan `chess-trainer.log`.
+- Untuk melaporkan masalah, buka [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) dan lampirkan `chess-trainer.log`.
 
 ## Cara lain: Docker
 

@@ -6,6 +6,8 @@
 
 > Terjemahan ini dibuat oleh mesin dan belum ditinjau. Koreksi sangat diterima: [usulkan koreksi](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=id)
 
+> Menemukan masalah? [Laporkan](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## Siapa pembuatnya
 
 Saya Nielsen Campos: insinyur data dan backend, musisi semiprofesional (hampir amatir) dan pemain catur amatir (dan saya rasa cukup sampai di situ, atau mungkin tidak, siapa tahu 😂).

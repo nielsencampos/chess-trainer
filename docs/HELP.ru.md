@@ -6,6 +6,8 @@
 
 > Этот перевод сделан машиной и не проверен. Исправления приветствуются: [предложить исправление](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ru)
 
+> Нашли ошибку? [Сообщите о ней](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer создан для практики: отрабатывайте дебюты против бота, который играет ваши варианты, продолжайте играть против Stockfish, когда теория заканчивается, и разбирайте свои партии. Всё работает и хранится на вашем компьютере.
 
 > **Никогда не используйте его для нечестной игры**

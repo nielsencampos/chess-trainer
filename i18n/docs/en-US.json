@@ -8,6 +8,7 @@
   "readme.run.image": "Or, without cloning, run the published image (amd64 or arm64); your games stay in `./data`:",
   "readme.run.network": "The app is published on loopback only, because it has no login. To reach it from another device, set `CHESS_TRAINER_BIND=0.0.0.0`, on a network you trust, and list the names you will open it by in `CHESS_TRAINER_ALLOWED_HOSTS` (such as `192.168.0.10,chess.lan`): the app answers only to `localhost` and `127.0.0.1` otherwise. `CHESS_TRAINER_PORT` changes the port.",
   "readme.run.desktop": "**Desktop app (preview):** the same app in its own window, without Docker, for Windows, macOS and Linux. To download and install it, see [{install}]({install}); how it is built is in [desktop/](desktop/README.md). Docker stays the reference way to run it.",
+  "readme.run.mac": "**macOS:** the app is not signed or notarized by Apple, because that needs a paid Apple Developer account, which this project does not have. So macOS blocks it the first time; [{install}]({install}) shows how to open it anyway.",
   "readme.how.title": "How it works",
   "readme.how.guide": "The full guide, with pictures, is in [{help}]({help}), the same as the Help screen in the app, and who made it and why is in [{about}]({about}). A summary:",
   "readme.how.pick": "Pick your color and the lines to drill, from all 3,865 lines of the book. Search by name, ECO or moves. Each selected line has the same chance of being drawn.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "To work with an AI coding assistant, start the session with the prompt in [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md).",
   "readme.develop.pictures": "The pictures in Help are screenshots of the app in each language. After a visible UI change, make them again against a running app (it plays and resigns games):",
   "readme.develop.docs": "`docs/HELP*.md` and `docs/ABOUT*.md` are written from the Help and About screens' strings, and `README*.md` and `HOW_TO_INSTALL*.md` from `i18n/docs/`. After changing them, run `uv run python scripts/help_docs.py` and `uv run python scripts/readme_docs.py`; a test fails while the files are out of date.",
+  "readme.bugs.title": "Report a bug",
+  "readme.bugs.text": "Found a bug, or something that does not work as it should? [Open an issue]({bug}) on GitHub with the version, the steps to make it happen and, on the desktop app, `chess-trainer.log`.",
   "readme.support.title": "Support the project",
   "readme.support.text": "The project is free and open source. Sponsorship on GitHub helps fund its development.",
   "readme.support.link": "Sponsor on GitHub",
@@ -96,7 +99,7 @@
   "install.trouble.title": "If something goes wrong",
   "install.trouble.one": "Open only one Chess Trainer at a time.",
   "install.trouble.port": "Chess Trainer uses port 47800 on your own computer. If another program uses it, Chess Trainer does not start; the reason is written in `chess-trainer.log` in the data folder.",
-  "install.trouble.report": "To report a problem, open an [issue](https://github.com/nielsencampos/chess-trainer/issues) and attach `chess-trainer.log`.",
+  "install.trouble.report": "To report a problem, open an [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) and attach `chess-trainer.log`.",
   "install.docker.title": "The other way: Docker",
   "install.docker.text": "If you already use Docker, you can run the same app without installing it: see [Run in the README]({run}). It opens in your browser at <http://127.0.0.1:8000> and keeps its data in the `data/` folder of the project."
 }

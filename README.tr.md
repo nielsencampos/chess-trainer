@@ -10,6 +10,8 @@
 
 > Bu çeviri makine tarafından yapıldı ve gözden geçirilmedi. Düzeltmeler memnuniyetle karşılanır: [düzeltme önerin](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=tr)
 
+> Bir hata mı buldunuz? [Bildirin](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Kendi bilgisayarınızda çalışan açılış antrenörü: bir bot repertuvarınızı oynar, teori bittiğinde Stockfish devralır ve her oyun incelemek için kaydedilir. Gerçek saatler, Chess960, PGN, Chess.com ve Lichess'ten içe aktarma. Çok dilli. Docker ya da masaüstü uygulaması, hesap gerekmez. Linux, Windows ve macOS'ta (amd64 veya arm64) çalışır; oynamak için internete ihtiyaç duymaz.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 Uygulamanın girişi olmadığı için yalnızca loopback üzerinde yayımlanır. Başka bir cihazdan erişmek için güvendiğiniz bir ağda `CHESS_TRAINER_BIND=0.0.0.0` ayarlayın ve açacağınız adları `CHESS_TRAINER_ALLOWED_HOSTS` içinde listeleyin (örneğin `192.168.0.10,chess.lan`): aksi hâlde uygulama yalnızca `localhost` ve `127.0.0.1` adreslerine yanıt verir. `CHESS_TRAINER_PORT` portu değiştirir.
 
 **Masaüstü uygulaması (önizleme):** Docker olmadan, kendi penceresinde aynı uygulama; Windows, macOS ve Linux için. İndirmek ve kurmak için [HOW_TO_INSTALL.tr.md](HOW_TO_INSTALL.tr.md) dosyasına bakın; nasıl derlendiği [desktop/](desktop/README.md) içindedir. Başvuru yolu Docker olmaya devam eder.
+
+**macOS:** Uygulama Apple tarafından imzalanmamış ve onaylanmamıştır (notarization), çünkü bunun için bu projenin sahip olmadığı ücretli bir Apple Developer hesabı gerekir. Bu yüzden macOS ilk açılışta uygulamayı engeller; yine de nasıl açılacağı [HOW_TO_INSTALL.tr.md](HOW_TO_INSTALL.tr.md) içinde anlatılır.
 
 ## Nasıl çalışır
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` ve `docs/ABOUT*.md`, Yardım ve Hakkında ekranlarının metinlerinden; `README*.md` ve `HOW_TO_INSTALL*.md` ise `i18n/docs/` içinden yazılır. Değiştirdikten sonra `uv run python scripts/help_docs.py` ve `uv run python scripts/readme_docs.py` çalıştırın; dosyalar güncel olmadığı sürece bir test başarısız olur.
+
+## Hata bildirin
+
+Bir hata ya da olması gerektiği gibi çalışmayan bir şey mi buldunuz? GitHub'da sürümü, hatayı tekrarlama adımlarını ve masaüstü uygulamasında `chess-trainer.log` dosyasını içeren bir [issue açın](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml).
 
 ## Projeye destek
 

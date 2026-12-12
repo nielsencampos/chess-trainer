@@ -8,6 +8,7 @@
   "readme.run.image": "クローンせずに、公開済みのイメージ（amd64 または arm64）を起動することもできます。対局は `./data` に残ります：",
   "readme.run.network": "ログイン機能がないため、アプリはループバックだけで公開されます。別の機器から開くには、信頼できるネットワークで `CHESS_TRAINER_BIND=0.0.0.0` を設定し、開くときに使う名前を `CHESS_TRAINER_ALLOWED_HOSTS` に列挙します（例：`192.168.0.10,chess.lan`）。そうしないと、アプリは `localhost` と `127.0.0.1` にしか応答しません。`CHESS_TRAINER_PORT` でポートを変えられます。",
   "readme.run.desktop": "**デスクトップアプリ（プレビュー）**：同じアプリを Docker なしで独自のウィンドウで動かせます。Windows、macOS、Linux 用です。ダウンロードとインストールの方法は [{install}]({install})、ビルド方法は [desktop/](desktop/README.md) にあります。基準となる起動方法は引き続き Docker です。",
+  "readme.run.mac": "**macOS:** このアプリは Apple による署名も公証も受けていません。それには有料の Apple Developer アカウントが必要で、このプロジェクトにはないためです。そのため macOS は初回の起動をブロックします。それでも開く方法は [{install}]({install}) にあります。",
   "readme.how.title": "しくみ",
   "readme.how.guide": "画像付きの完全なガイドは [{help}]({help}) にあり、アプリのヘルプ画面と同じ内容です。誰がなぜ作ったかは [{about}]({about}) にあります。概要：",
   "readme.how.pick": "定跡書の全 3,865 ラインから、自分の色と練習するラインを選びます。名前、ECO、指し手で検索できます。選んだ各ラインが選ばれる確率は同じです。",
@@ -37,6 +38,8 @@
   "readme.develop.session": "AI コーディングアシスタントと作業するときは、[docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md) のプロンプトでセッションを始めてください。",
   "readme.develop.pictures": "ヘルプの画像は各言語のアプリのスクリーンショットです。UI に目に見える変更をしたら、起動中のアプリに対して作り直してください（アプリが対局して投了します）：",
   "readme.develop.docs": "`docs/HELP*.md` と `docs/ABOUT*.md` はヘルプ画面と概要画面の文字列から、`README*.md` と `HOW_TO_INSTALL*.md` は `i18n/docs/` から書き出されます。変更したら `uv run python scripts/help_docs.py` と `uv run python scripts/readme_docs.py` を実行してください。ファイルが古いままだとテストが失敗します。",
+  "readme.bugs.title": "バグを報告する",
+  "readme.bugs.text": "バグや、期待どおりに動かない点を見つけましたか？ GitHub で [issue を作成]({bug})し、バージョン、再現手順、デスクトップアプリの場合は `chess-trainer.log` を添えてください。",
   "readme.support.title": "プロジェクトの支援",
   "readme.support.text": "このプロジェクトは自由なオープンソースです。GitHub でのスポンサーは開発資金の助けになります。",
   "readme.support.link": "GitHub でスポンサーになる",
@@ -96,7 +99,7 @@
   "install.trouble.title": "うまくいかないとき",
   "install.trouble.one": "Chess Trainer は一度に 1 つだけ開いてください。",
   "install.trouble.port": "Chess Trainer は自分のコンピューターのポート 47800 を使います。ほかのプログラムが使っていると Chess Trainer は起動せず、理由はデータフォルダーの `chess-trainer.log` に書かれます。",
-  "install.trouble.report": "問題を報告するには、[issue](https://github.com/nielsencampos/chess-trainer/issues) を作成して `chess-trainer.log` を添付してください。",
+  "install.trouble.report": "問題を報告するには、[issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) を作成して `chess-trainer.log` を添付してください。",
   "install.docker.title": "もう一つの方法：Docker",
   "install.docker.text": "すでに Docker を使っているなら、インストールせずに同じアプリを起動できます：[README の「起動」]({run})を参照してください。ブラウザーで <http://127.0.0.1:8000> に開き、データはプロジェクトの `data/` フォルダーに保存されます。"
 }

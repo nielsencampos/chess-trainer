@@ -10,6 +10,8 @@
 
 > Terjemahan ini dibuat oleh mesin dan belum ditinjau. Koreksi sangat diterima: [usulkan koreksi](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=id)
 
+> Menemukan masalah? [Laporkan](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Pelatih pembukaan yang Anda jalankan di komputer sendiri: bot memainkan repertoar Anda, Stockfish mengambil alih saat teori berakhir, dan setiap permainan disimpan untuk ditinjau. Jam sungguhan, Chess960, impor dari PGN, Chess.com, dan Lichess. Multibahasa. Docker atau aplikasi desktop, tanpa akun. Berjalan di Linux, Windows, dan macOS (amd64 atau arm64), tanpa internet untuk bermain.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 Aplikasi hanya diterbitkan di loopback, karena tidak memiliki login. Untuk membukanya dari perangkat lain, atur `CHESS_TRAINER_BIND=0.0.0.0` di jaringan yang Anda percayai, dan cantumkan nama yang akan Anda pakai untuk membukanya di `CHESS_TRAINER_ALLOWED_HOSTS` (misalnya `192.168.0.10,chess.lan`): jika tidak, aplikasi hanya menjawab `localhost` dan `127.0.0.1`. `CHESS_TRAINER_PORT` mengubah port.
 
 **Aplikasi desktop (pratinjau):** aplikasi yang sama di jendelanya sendiri, tanpa Docker, untuk Windows, macOS, dan Linux. Cara mengunduh dan memasangnya ada di [HOW_TO_INSTALL.id.md](HOW_TO_INSTALL.id.md); cara membuatnya ada di [desktop/](desktop/README.md). Docker tetap menjadi cara rujukan untuk menjalankannya.
+
+**macOS:** aplikasi ini tidak ditandatangani atau dinotarisasi oleh Apple, karena itu memerlukan akun Apple Developer berbayar yang tidak dimiliki proyek ini. Karena itu macOS memblokirnya saat pertama kali dibuka; [HOW_TO_INSTALL.id.md](HOW_TO_INSTALL.id.md) menjelaskan cara tetap membukanya.
 
 ## Cara kerja
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 `docs/HELP*.md` dan `docs/ABOUT*.md` ditulis dari teks layar Bantuan dan Tentang, sedangkan `README*.md` dan `HOW_TO_INSTALL*.md` dari `i18n/docs/`. Setelah mengubahnya, jalankan `uv run python scripts/help_docs.py` dan `uv run python scripts/readme_docs.py`; sebuah tes gagal selama berkas belum diperbarui.
+
+## Laporkan masalah
+
+Menemukan masalah, atau sesuatu yang tidak berjalan sebagaimana mestinya? [Buka issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) di GitHub dengan versi, langkah untuk memunculkannya, dan, di aplikasi desktop, `chess-trainer.log`.
 
 ## Dukungan untuk proyek
 

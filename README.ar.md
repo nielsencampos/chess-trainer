@@ -10,6 +10,8 @@
 
 > هذه الترجمة آلية ولم تُراجَع بعد. نرحب بالتصحيحات: [اقترح تصحيحًا](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ar)
 
+> هل وجدت خطأً؟ [أبلِغ عنه](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 مدرّب افتتاحيات يعمل على جهازك: يلعب روبوت مخزونك من الافتتاحيات، ويتولى Stockfish اللعب حين تنتهي النظرية، وتُحفظ كل مباراة لمراجعتها. ساعات حقيقية، وChess960، واستيراد من PGN وChess.com وLichess. متعدد اللغات. Docker أو تطبيق سطح مكتب، بلا حساب. يعمل على Linux وWindows وmacOS (amd64 أو arm64)، بلا حاجة إلى الإنترنت للعب.
 
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
@@ -48,6 +50,8 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 التطبيق منشور على عنوان loopback فقط، لأنه بلا تسجيل دخول. لفتحه من جهاز آخر، اضبط `CHESS_TRAINER_BIND=0.0.0.0` على شبكة تثق بها، واذكر في `CHESS_TRAINER_ALLOWED_HOSTS` الأسماء التي ستفتحه بها (مثل `192.168.0.10,chess.lan`): وإلا فلن يجيب التطبيق إلا على `localhost` و`127.0.0.1`. يغيّر `CHESS_TRAINER_PORT` المنفذ.
 
 **تطبيق سطح المكتب (معاينة):** التطبيق نفسه في نافذة خاصة به، بلا Docker، لأنظمة Windows وmacOS وLinux. طريقة تنزيله وتثبيته في [HOW_TO_INSTALL.ar.md](HOW_TO_INSTALL.ar.md)؛ وطريقة بنائه في [desktop/](desktop/README.md). يبقى Docker الطريقة المرجعية لتشغيله.
+
+**macOS:** التطبيق غير موقَّع ولا موثَّق من Apple، لأن ذلك يتطلب حساب Apple Developer مدفوعًا لا يملكه هذا المشروع. لذلك يحظره macOS في المرة الأولى؛ ويشرح [HOW_TO_INSTALL.ar.md](HOW_TO_INSTALL.ar.md) كيفية فتحه رغم ذلك.
 
 ## كيف يعمل
 
@@ -115,6 +119,10 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 ```
 
 تُكتب `docs/HELP*.md` و`docs/ABOUT*.md` من نصوص شاشتي المساعدة وحول، و`README*.md` و`HOW_TO_INSTALL*.md` من `i18n/docs/`. بعد تغييرها، شغّل `uv run python scripts/help_docs.py` و`uv run python scripts/readme_docs.py`؛ يفشل اختبار ما دامت الملفات قديمة.
+
+## الإبلاغ عن خطأ
+
+هل وجدت خطأً، أو شيئًا لا يعمل كما ينبغي؟ [افتح issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) على GitHub واذكر الإصدار وخطوات تكرار الخطأ، وأرفق `chess-trainer.log` في تطبيق سطح المكتب.
 
 ## دعم المشروع
 

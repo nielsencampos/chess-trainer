@@ -6,6 +6,8 @@
 
 > 이 번역은 기계 번역이며 아직 검토되지 않았습니다. 수정 제안을 환영합니다: [수정 제안하기](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ko)
 
+> 버그를 찾으셨나요? [알려 주세요](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## 만든 사람
 
 저는 Nielsen Campos입니다. 데이터와 백엔드 엔지니어이자 세미프로 음악가(거의 아마추어)이고, 아마추어 체스 플레이어입니다(아마 여기까지겠지만, 아닐 수도 있고, 누가 알겠어요 😂).

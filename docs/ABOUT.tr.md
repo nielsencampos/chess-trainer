@@ -6,6 +6,8 @@
 
 > Bu çeviri makine tarafından yapıldı ve gözden geçirilmedi. Düzeltmeler memnuniyetle karşılanır: [düzeltme önerin](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=tr)
 
+> Bir hata mı buldunuz? [Bildirin](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## Kim yaptı
 
 Ben Nielsen Campos: bir veri ve backend mühendisi, yarı profesyonel bir müzisyen (neredeyse amatör) ve amatör bir satranç oyuncusuyum (ve sanırım burada bitiyor, ya da belki de bitmiyor, kim bilir 😂).

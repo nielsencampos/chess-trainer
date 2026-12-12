@@ -8,6 +8,7 @@
   "readme.run.image": "או, בלי לשכפל, להריץ את התמונה שפורסמה (amd64 או arm64); המשחקים נשמרים ב-`./data`:",
   "readme.run.network": "האפליקציה מפורסמת רק ב-loopback, כי אין בה התחברות. כדי לגשת אליה ממכשיר אחר, יש להגדיר `CHESS_TRAINER_BIND=0.0.0.0` ברשת מהימנה, ולפרט ב-`CHESS_TRAINER_ALLOWED_HOSTS` את השמות שבהם תיפתח (כמו `192.168.0.10,chess.lan`): אחרת האפליקציה עונה רק ל-`localhost` ול-`127.0.0.1`. `CHESS_TRAINER_PORT` משנה את הפורט.",
   "readme.run.desktop": "**אפליקציית מחשב (תצוגה מקדימה):** אותה אפליקציה בחלון משלה, בלי Docker, ל-Windows,‏ macOS ו-Linux. איך להוריד ולהתקין אותה כתוב ב-[{install}]({install}); איך היא נבנית כתוב ב-[desktop/](desktop/README.md). ‏Docker נשאר הדרך המומלצת להריץ אותה.",
+  "readme.run.mac": "**macOS:** האפליקציה אינה חתומה או מאושרת (notarized) על ידי Apple, כי לשם כך נדרש חשבון Apple Developer בתשלום, שאין לפרויקט הזה. לכן macOS חוסם אותה בפעם הראשונה; [{install}]({install}) מסביר איך לפתוח אותה בכל זאת.",
   "readme.how.title": "איך זה עובד",
   "readme.how.guide": "המדריך המלא, עם תמונות, נמצא ב-[{help}]({help}), זהה למסך העזרה באפליקציה, ומי יצר אותה ולמה נמצא ב-[{about}]({about}). בקצרה:",
   "readme.how.pick": "לבחור צבע ואת הקווים לתרגול, מתוך כל 3,865 הקווים של הספר. לחפש לפי שם, ECO או מסעים. לכל קו שנבחר יש אותו סיכוי להיבחר בהגרלה.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "כדי לעבוד עם עוזר תכנות מבוסס בינה מלאכותית, להתחיל את השיחה עם ההנחיה שב-[docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md).",
   "readme.develop.pictures": "התמונות בעזרה הן צילומי מסך של האפליקציה בכל שפה. אחרי שינוי נראה בממשק, יש ליצור אותן מחדש מול אפליקציה פועלת (היא משחקת משחקים ונכנעת בהם):",
   "readme.develop.docs": "`docs/HELP*.md` ו-`docs/ABOUT*.md` נכתבים מהטקסטים של מסכי העזרה והאודות, ו-`README*.md` ו-`HOW_TO_INSTALL*.md` מ-`i18n/docs/`. אחרי שינוי, להריץ `uv run python scripts/help_docs.py` ו-`uv run python scripts/readme_docs.py`; בדיקה נכשלת כל עוד הקבצים לא מעודכנים.",
+  "readme.bugs.title": "דיווח על באג",
+  "readme.bugs.text": "מצאת באג, או משהו שלא עובד כמו שצריך? אפשר [לפתוח issue]({bug}) ב-GitHub עם הגרסה, השלבים שגורמים לו, ובאפליקציה למחשב גם את `chess-trainer.log`.",
   "readme.support.title": "תמיכה בפרויקט",
   "readme.support.text": "הפרויקט חופשי ובקוד פתוח. חסות דרך GitHub עוזרת לממן את הפיתוח שלו.",
   "readme.support.link": "חסות ב-GitHub",
@@ -96,7 +99,7 @@
   "install.trouble.title": "אם משהו משתבש",
   "install.trouble.one": "לפתוח רק Chess Trainer אחד בכל פעם.",
   "install.trouble.port": "Chess Trainer משתמש בפורט 47800 במחשב שלך. אם תוכנה אחרת משתמשת בו, Chess Trainer לא יעלה; הסיבה נכתבת ב-`chess-trainer.log` בתיקיית הנתונים.",
-  "install.trouble.report": "כדי לדווח על בעיה, לפתוח [issue](https://github.com/nielsencampos/chess-trainer/issues) ולצרף את `chess-trainer.log`.",
+  "install.trouble.report": "כדי לדווח על בעיה, לפתוח [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) ולצרף את `chess-trainer.log`.",
   "install.docker.title": "הדרך האחרת: Docker",
   "install.docker.text": "למי שכבר משתמש ב-Docker, אפשר להריץ את אותה אפליקציה בלי להתקין: פרטים ב[הפעלה ב-README]({run}). היא נפתחת בדפדפן בכתובת <http://127.0.0.1:8000> ושומרת את הנתונים בתיקייה `data/` של הפרויקט."
 }

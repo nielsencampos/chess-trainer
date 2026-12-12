@@ -6,6 +6,8 @@
 
 > هذه الترجمة آلية ولم تُراجَع بعد. نرحب بالتصحيحات: [اقترح تصحيحًا](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=ar)
 
+> هل وجدت خطأً؟ [أبلِغ عنه](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## من صنعه
 
 أنا نيلسن كامبوس: مهندس بيانات وواجهات خلفية، وموسيقي شبه محترف (هاوٍ تقريبًا) ولاعب شطرنج هاوٍ (وأظن أن الأمر يتوقف هنا، أو ربما لا، من يدري 😂).

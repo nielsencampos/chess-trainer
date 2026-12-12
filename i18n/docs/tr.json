@@ -8,6 +8,7 @@
   "readme.run.image": "Ya da klonlamadan yayımlanmış imajı (amd64 veya arm64) çalıştırın; oyunlarınız `./data` içinde kalır:",
   "readme.run.network": "Uygulamanın girişi olmadığı için yalnızca loopback üzerinde yayımlanır. Başka bir cihazdan erişmek için güvendiğiniz bir ağda `CHESS_TRAINER_BIND=0.0.0.0` ayarlayın ve açacağınız adları `CHESS_TRAINER_ALLOWED_HOSTS` içinde listeleyin (örneğin `192.168.0.10,chess.lan`): aksi hâlde uygulama yalnızca `localhost` ve `127.0.0.1` adreslerine yanıt verir. `CHESS_TRAINER_PORT` portu değiştirir.",
   "readme.run.desktop": "**Masaüstü uygulaması (önizleme):** Docker olmadan, kendi penceresinde aynı uygulama; Windows, macOS ve Linux için. İndirmek ve kurmak için [{install}]({install}) dosyasına bakın; nasıl derlendiği [desktop/](desktop/README.md) içindedir. Başvuru yolu Docker olmaya devam eder.",
+  "readme.run.mac": "**macOS:** Uygulama Apple tarafından imzalanmamış ve onaylanmamıştır (notarization), çünkü bunun için bu projenin sahip olmadığı ücretli bir Apple Developer hesabı gerekir. Bu yüzden macOS ilk açılışta uygulamayı engeller; yine de nasıl açılacağı [{install}]({install}) içinde anlatılır.",
   "readme.how.title": "Nasıl çalışır",
   "readme.how.guide": "Resimli tam kılavuz, uygulamadaki Yardım ekranıyla aynı olarak [{help}]({help}) içindedir; kimin ve neden yaptığı ise [{about}]({about}) içinde. Özet:",
   "readme.how.pick": "Renginizi ve çalışılacak hatları kitabın 3.865 hattının tamamından seçin. Ada, ECO koduna veya hamlelere göre arayın. Seçilen her hattın çekilme şansı aynıdır.",
@@ -37,6 +38,8 @@
   "readme.develop.session": "Bir yapay zekâ kodlama asistanıyla çalışırken oturuma [docs/SESSION_PROMPT.md](docs/SESSION_PROMPT.md) içindeki istemle başlayın.",
   "readme.develop.pictures": "Yardım'daki resimler, uygulamanın her dildeki ekran görüntüleridir. Görünür bir arayüz değişikliğinden sonra onları çalışan bir uygulamaya karşı yeniden oluşturun (uygulama oyunlar oynar ve terk eder):",
   "readme.develop.docs": "`docs/HELP*.md` ve `docs/ABOUT*.md`, Yardım ve Hakkında ekranlarının metinlerinden; `README*.md` ve `HOW_TO_INSTALL*.md` ise `i18n/docs/` içinden yazılır. Değiştirdikten sonra `uv run python scripts/help_docs.py` ve `uv run python scripts/readme_docs.py` çalıştırın; dosyalar güncel olmadığı sürece bir test başarısız olur.",
+  "readme.bugs.title": "Hata bildirin",
+  "readme.bugs.text": "Bir hata ya da olması gerektiği gibi çalışmayan bir şey mi buldunuz? GitHub'da sürümü, hatayı tekrarlama adımlarını ve masaüstü uygulamasında `chess-trainer.log` dosyasını içeren bir [issue açın]({bug}).",
   "readme.support.title": "Projeye destek",
   "readme.support.text": "Proje özgür ve açık kaynaklıdır. GitHub üzerinden sponsorluk, geliştirmesinin finansmanına yardımcı olur.",
   "readme.support.link": "GitHub'da sponsor olun",
@@ -96,7 +99,7 @@
   "install.trouble.title": "Bir sorun olursa",
   "install.trouble.one": "Aynı anda yalnızca bir Chess Trainer açın.",
   "install.trouble.port": "Chess Trainer kendi bilgisayarınızda 47800 portunu kullanır. Başka bir program bu portu kullanıyorsa Chess Trainer başlamaz; nedeni veri klasöründeki `chess-trainer.log` dosyasına yazılır.",
-  "install.trouble.report": "Bir sorunu bildirmek için bir [issue](https://github.com/nielsencampos/chess-trainer/issues) açın ve `chess-trainer.log` dosyasını ekleyin.",
+  "install.trouble.report": "Bir sorunu bildirmek için bir [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) açın ve `chess-trainer.log` dosyasını ekleyin.",
   "install.docker.title": "Diğer yol: Docker",
   "install.docker.text": "Docker'ı zaten kullanıyorsanız aynı uygulamayı kurmadan çalıştırabilirsiniz: [README'deki Çalıştırma bölümüne]({run}) bakın. Tarayıcınızda <http://127.0.0.1:8000> adresinde açılır ve verilerini projenin `data/` klasöründe tutar."
 }

@@ -6,6 +6,8 @@
 
 > Bản dịch này được tạo bằng máy và chưa được duyệt lại. Rất hoan nghênh các góp ý sửa lỗi: [đề xuất sửa](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=vi)
 
+> Bạn gặp lỗi? [Báo lỗi](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 Chess Trainer là chương trình miễn phí chạy trên máy tính của bạn. Không cần tài khoản hay internet để chơi. Các bước này mất khoảng năm phút.
 
 ## 1. Tải về
@@ -103,7 +105,7 @@ Tải phiên bản mới và cài theo cùng cách, thay cho chương trình cũ
 
 - Chỉ mở một Chess Trainer mỗi lần.
 - Chess Trainer dùng cổng 47800 trên máy của bạn. Nếu chương trình khác đang dùng cổng đó, Chess Trainer không khởi động; lý do được ghi trong `chess-trainer.log` trong thư mục dữ liệu.
-- Để báo lỗi, hãy mở một [issue](https://github.com/nielsencampos/chess-trainer/issues) và đính kèm `chess-trainer.log`.
+- Để báo lỗi, hãy mở một [issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) và đính kèm `chess-trainer.log`.
 
 ## Cách khác: Docker
 

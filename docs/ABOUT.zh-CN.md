@@ -6,6 +6,8 @@
 
 > 此翻译由机器生成，尚未经过审校。欢迎指正： [提交更正](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=zh-CN)
 
+> 发现了错误？ [报告它](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+
 ## 作者
 
 我是 Nielsen Campos：数据和后端工程师，半职业音乐人（几乎是业余的），也是业余国际象棋棋手（我想就到此为止了，也许不是，谁知道呢 😂）。
