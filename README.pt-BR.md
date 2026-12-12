@@ -122,7 +122,7 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 ## Relate um erro
 
-Encontrou um erro, ou algo que não funciona como deveria? [Abra uma issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) no GitHub com a versão, os passos para reproduzir e, no app para desktop, o `chess-trainer.log`.
+Encontrou um erro, ou algo que não funciona como deveria? [Abra uma issue](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml) no GitHub com a versão, os passos para reproduzir e, no app de desktop, o `chess-trainer.log`.
 
 ## Apoie o projeto
 

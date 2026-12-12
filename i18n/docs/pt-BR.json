@@ -39,7 +39,7 @@
   "readme.develop.pictures": "As imagens da Ajuda são capturas de tela do app em cada idioma. Depois de uma mudança visível na interface, gere-as de novo com o app rodando (ele joga e abandona partidas):",
   "readme.develop.docs": "`docs/HELP*.md` e `docs/ABOUT*.md` são gerados dos textos das telas de Ajuda e Sobre, e `README*.md` e `HOW_TO_INSTALL*.md` de `i18n/docs/`. Depois de mudá-los, rode `uv run python scripts/help_docs.py` e `uv run python scripts/readme_docs.py`; um teste falha enquanto os arquivos estiverem desatualizados.",
   "readme.bugs.title": "Relate um erro",
-  "readme.bugs.text": "Encontrou um erro, ou algo que não funciona como deveria? [Abra uma issue]({bug}) no GitHub com a versão, os passos para reproduzir e, no app para desktop, o `chess-trainer.log`.",
+  "readme.bugs.text": "Encontrou um erro, ou algo que não funciona como deveria? [Abra uma issue]({bug}) no GitHub com a versão, os passos para reproduzir e, no app de desktop, o `chess-trainer.log`.",
   "readme.support.title": "Apoie o projeto",
   "readme.support.text": "O projeto é livre e de código aberto. O patrocínio pelo GitHub ajuda a financiar o desenvolvimento.",
   "readme.support.link": "Patrocinar no GitHub",

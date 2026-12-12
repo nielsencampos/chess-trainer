@@ -6,7 +6,7 @@
 
 > Esta traducción se ha hecho de forma automática y no se ha revisado. Las correcciones son bienvenidas: [sugiere una corrección](https://github.com/nielsencampos/chess-trainer/issues/new?template=translation-fix.yml&language=es-ES)
 
-> ¿Has encontrado un error? [Infórmalo](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
+> ¿Has encontrado un error? [Avísanos](https://github.com/nielsencampos/chess-trainer/issues/new?template=bug-report.yml)
 
 ## Quién lo ha hecho
 

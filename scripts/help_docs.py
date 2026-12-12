@@ -163,7 +163,7 @@ def _other_languages(locale: str, page: str) -> str:
     return language_links(locale, lambda code: doc_path(code, page))
 
 
-def unreviewed_notice(locale: str) -> list[str]:
+def top_notices(locale: str) -> list[str]:
     """The translation and bug notices, as the Help and About pages show them.
 
     Every language invites corrections; a machine-made, unreviewed one also says so. The bug
@@ -214,7 +214,7 @@ def render(locale: str) -> str:
     ]
     for kind, key in outline():
         if kind == "title":
-            lines += [f"# {strings[key]}", "", others, "", *unreviewed_notice(locale)]
+            lines += [f"# {strings[key]}", "", others, "", *top_notices(locale)]
         elif kind == "para":
             lines += ["", strings[key], ""]
         elif kind == "notice-title":
@@ -378,7 +378,7 @@ def render_about(locale: str) -> str:
                 entry["done"] = True
         if kind == "title":
             others = _other_languages(locale, "ABOUT")
-            lines += [f"# {strings[str(value)]}", "", others, "", *unreviewed_notice(locale)]
+            lines += [f"# {strings[str(value)]}", "", others, "", *top_notices(locale)]
         elif kind == "section":
             lines += ["", f"## {strings[str(value)]}", ""]
         elif kind == "para":
