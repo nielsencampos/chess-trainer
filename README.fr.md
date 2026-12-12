@@ -116,6 +116,12 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 `docs/HELP*.md` et `docs/ABOUT*.md` sont écrits à partir des textes des écrans Aide et À propos, et `README*.md` et `HOW_TO_INSTALL*.md` à partir de `i18n/docs/`. Après une modification, lancez `uv run python scripts/help_docs.py` et `uv run python scripts/readme_docs.py` ; un test échoue tant que les fichiers ne sont pas à jour.
 
+## Soutenir le projet
+
+Le projet est libre et open source. Le parrainage sur GitHub aide à financer son développement.
+
+[♥ Parrainer sur GitHub](https://github.com/sponsors/nielsencampos)
+
 ## Licence
 
 [GPL-3.0](LICENSE). Les composants tiers sont listés dans [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

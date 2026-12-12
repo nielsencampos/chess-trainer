@@ -116,6 +116,12 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 `docs/HELP*.md` और `docs/ABOUT*.md` सहायता और परिचय स्क्रीन के पाठ से लिखे जाते हैं, और `README*.md` और `HOW_TO_INSTALL*.md` `i18n/docs/` से। बदलाव के बाद `uv run python scripts/help_docs.py` और `uv run python scripts/readme_docs.py` चलाएँ; फ़ाइलें पुरानी रहने तक एक परीक्षण विफल होता है।
 
+## परियोजना का समर्थन
+
+यह परियोजना मुक्त और ओपन सोर्स है। GitHub के ज़रिए प्रायोजन इसके विकास का खर्च उठाने में मदद करता है।
+
+[♥ GitHub पर प्रायोजित करें](https://github.com/sponsors/nielsencampos)
+
 ## लाइसेंस
 
 [GPL-3.0](LICENSE)। तृतीय-पक्ष घटकों की सूची [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) में है।

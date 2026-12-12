@@ -116,6 +116,12 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 `docs/HELP*.md` dan `docs/ABOUT*.md` ditulis dari teks layar Bantuan dan Tentang, sedangkan `README*.md` dan `HOW_TO_INSTALL*.md` dari `i18n/docs/`. Setelah mengubahnya, jalankan `uv run python scripts/help_docs.py` dan `uv run python scripts/readme_docs.py`; sebuah tes gagal selama berkas belum diperbarui.
 
+## Dukungan untuk proyek
+
+Proyek ini bebas dan bersumber terbuka. Sponsor melalui GitHub membantu mendanai pengembangannya.
+
+[♥ Jadi sponsor di GitHub](https://github.com/sponsors/nielsencampos)
+
 ## Lisensi
 
 [GPL-3.0](LICENSE). Komponen pihak ketiga tercantum di [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

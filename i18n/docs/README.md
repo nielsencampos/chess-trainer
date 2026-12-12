@@ -114,6 +114,12 @@ uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
 
 {{readme.develop.docs}}
 
+## {{readme.support.title}}
+
+{{readme.support.text}}
+
+[♥ {{readme.support.link}}](https://github.com/sponsors/nielsencampos)
+
 ## {{readme.license.title}}
 
 {{readme.license.text}}
