@@ -191,6 +191,43 @@ def test_chesscom_garbage_is_a_bad_response():
         fetch_games("chesscom", "ana", 1, web, NOW)
 
 
+@pytest.mark.parametrize(
+    ("reply", "games"),
+    [({"archives": "not a list"}, None), ({"archives": [7, None]}, 0)],
+)
+def test_chesscom_malformed_archives_never_become_a_server_error(reply, games):
+    """A malformed archive list is a bad response, and entries that are not addresses are skipped.
+
+    Args:
+        reply (dict): The archives reply.
+        games (int | None): The games expected, or None for a bad response.
+    """
+    base = "https://api.chess.com/pub/player/ana/games"
+    web = FakeWeb({f"{base}/archives": json.dumps(reply).encode()})
+    if games is None:
+        with pytest.raises(RemoteError, match="bad_response"):
+            fetch_games("chesscom", "ana", 1, web, NOW)
+    else:
+        assert fetch_games("chesscom", "ana", 1, web, NOW).games == games
+
+
+def test_chesscom_fetches_only_its_own_archive_addresses():
+    """An archive address outside Chess.com's API is never fetched."""
+    base = "https://api.chess.com/pub/player/ana/games"
+    archives = {"archives": ["file:///etc/passwd?2026/11", "https://example.com/x/2026/11"]}
+    web = FakeWeb({f"{base}/archives": json.dumps(archives).encode()})
+    fetched = fetch_games("chesscom", "ana", 1, web, NOW)
+    assert fetched.games == 0
+    assert web.asked == [f"{base}/archives"]
+
+
+def test_lichess_bytes_that_are_not_utf8_are_a_bad_response():
+    """A Lichess reply that is not UTF-8 is a bad response, not a server error."""
+    web = FakeWeb({"https://lichess.org/": b"\xff\xfe"})
+    with pytest.raises(RemoteError, match="bad_response"):
+        fetch_games("lichess", "ana", 1, web, NOW)
+
+
 def remote_import(client, web, **body):
     """Calls the remote import with the network replaced.
 
