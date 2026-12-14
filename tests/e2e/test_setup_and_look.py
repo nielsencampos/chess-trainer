@@ -5,6 +5,7 @@ import re
 import pytest
 from playwright.sync_api import Page, expect
 
+from app import __version__
 from tests.e2e.conftest import click_move, play, wait_for_your_move
 
 ALAPIN = "1. e4 c5 2. c3"
@@ -824,7 +825,7 @@ def test_footer_shows_the_engine_version(page: Page):
         page (Page): A fresh page at 1280x720; an uncaught page error fails the test.
     """
     page.goto("/")
-    expect(page.locator("#footer-versions")).to_contain_text("Chess Trainer 1.0.0")
+    expect(page.locator("#footer-versions")).to_contain_text(f"Chess Trainer {__version__}")
     expect(page.locator("#footer-versions")).to_contain_text("Stockfish")
 
 
