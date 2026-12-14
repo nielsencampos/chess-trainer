@@ -7,7 +7,7 @@
   "readme.run.open": "Ouvrez <http://127.0.0.1:8000>.",
   "readme.run.image": "Ou, sans cloner, lancez l'image publiée (amd64 ou arm64) ; vos parties restent dans `./data` :",
   "readme.run.network": "L'application n'est publiée qu'en loopback, car elle n'a pas de connexion. Pour y accéder depuis un autre appareil, définissez `CHESS_TRAINER_BIND=0.0.0.0`, sur un réseau de confiance, et indiquez dans `CHESS_TRAINER_ALLOWED_HOSTS` les noms par lesquels vous l'ouvrirez (comme `192.168.0.10,chess.lan`) : sinon, l'application ne répond qu'à `localhost` et `127.0.0.1`. `CHESS_TRAINER_PORT` change le port.",
-  "readme.run.desktop": "**Application de bureau (aperçu) :** la même application dans sa propre fenêtre, sans Docker, pour Windows, macOS et Linux. Pour la télécharger et l'installer, voyez [{install}]({install}) ; sa fabrication est décrite dans [desktop/](desktop/README.md). Docker reste la façon de référence de la lancer.",
+  "readme.run.desktop": "**Application de bureau :** la même application dans sa propre fenêtre, sans Docker, pour Windows, macOS et Linux. Pour la télécharger et l'installer, voyez [{install}]({install}) ; sa fabrication est décrite dans [desktop/](desktop/README.md). Docker reste la façon de référence de la lancer.",
   "readme.run.mac": "**macOS :** l'application n'est ni signée ni notariée par Apple, car cela demande un compte développeur Apple payant, que ce projet n'a pas. macOS la bloque donc la première fois ; [{install}]({install}) explique comment l'ouvrir quand même.",
   "readme.how.title": "Fonctionnement",
   "readme.how.guide": "Le guide complet, avec images, est dans [{help}]({help}), le même que l'écran Aide de l'application, et qui l'a fait et pourquoi est dans [{about}]({about}). En résumé :",

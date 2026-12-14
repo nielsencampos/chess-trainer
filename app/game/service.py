@@ -193,6 +193,8 @@ class GameService:
         """
         if chess960_position is not None and (from_game is not None or variant_ids):
             raise InvalidSetupError("a Chess960 game has no opening lines")
+        if from_game is not None and variant_ids:
+            raise InvalidSetupError("a game from a saved game has no opening lines")
         if chess960_position is None and from_game is None and not variant_ids:
             raise InvalidSetupError("select at least one variation")
         if level not in self.levels:

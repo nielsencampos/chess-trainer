@@ -627,6 +627,26 @@ def test_bad_start_points_are_refused(client, options):
     assert new_from(client, **{"game_id": payload.pop("game_id"), **payload}).status_code == 422
 
 
+def test_a_game_from_a_saved_game_has_no_opening_lines(client):
+    """A game from a saved game refuses opening lines instead of ignoring them.
+
+    Args:
+        client (TestClient): The API on a fresh copy of the database, with the fake engine.
+    """
+    response = client.post(
+        "/api/games",
+        json={
+            "color": "white",
+            "variant_ids": [alapin_id(client)],
+            "from_game": {"game_id": imported_id(client)},
+            "level": "club",
+            "pace": "instant",
+            "time_control": "none",
+        },
+    )
+    assert response.status_code == 422
+
+
 def test_chess960_games_cannot_be_played_from_yet(client):
     """Chess960 games cannot be played from yet.
 

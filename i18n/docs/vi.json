@@ -7,7 +7,7 @@
   "readme.run.open": "Mở <http://127.0.0.1:8000>.",
   "readme.run.image": "Hoặc, không cần clone, chạy image đã phát hành (amd64 hoặc arm64); các ván cờ của bạn nằm trong `./data`:",
   "readme.run.network": "Ứng dụng chỉ được phát hành trên loopback, vì nó không có đăng nhập. Để mở từ thiết bị khác, hãy đặt `CHESS_TRAINER_BIND=0.0.0.0` trên một mạng bạn tin cậy, và liệt kê các tên bạn sẽ dùng để mở nó trong `CHESS_TRAINER_ALLOWED_HOSTS` (ví dụ `192.168.0.10,chess.lan`): nếu không, ứng dụng chỉ trả lời `localhost` và `127.0.0.1`. `CHESS_TRAINER_PORT` đổi cổng.",
-  "readme.run.desktop": "**Ứng dụng máy tính (bản xem trước):** cùng ứng dụng đó trong cửa sổ riêng, không cần Docker, cho Windows, macOS và Linux. Cách tải và cài đặt có trong [{install}]({install}); cách xây dựng có trong [desktop/](desktop/README.md). Docker vẫn là cách chạy chuẩn.",
+  "readme.run.desktop": "**Ứng dụng máy tính:** cùng ứng dụng đó trong cửa sổ riêng, không cần Docker, cho Windows, macOS và Linux. Cách tải và cài đặt có trong [{install}]({install}); cách xây dựng có trong [desktop/](desktop/README.md). Docker vẫn là cách chạy chuẩn.",
   "readme.run.mac": "**macOS:** ứng dụng không được Apple ký hay công chứng (notarize), vì việc đó cần một tài khoản Apple Developer trả phí mà dự án này không có. Vì vậy macOS chặn ứng dụng ở lần mở đầu tiên; [{install}]({install}) hướng dẫn cách vẫn mở được.",
   "readme.how.title": "Cách hoạt động",
   "readme.how.guide": "Hướng dẫn đầy đủ, có hình ảnh, nằm trong [{help}]({help}), giống màn hình Trợ giúp trong ứng dụng, còn ai làm ra nó và vì sao nằm trong [{about}]({about}). Tóm tắt:",

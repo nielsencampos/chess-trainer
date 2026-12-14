@@ -7,7 +7,7 @@
   "readme.run.open": "Åpne <http://127.0.0.1:8000>.",
   "readme.run.image": "Eller, uten å klone, kjør det publiserte imaget (amd64 eller arm64); partiene dine blir i `./data`:",
   "readme.run.network": "Appen er bare publisert på loopback, fordi den ikke har innlogging. For å nå den fra en annen enhet, sett `CHESS_TRAINER_BIND=0.0.0.0` på et nettverk du stoler på, og list opp navnene du åpner den med i `CHESS_TRAINER_ALLOWED_HOSTS` (for eksempel `192.168.0.10,chess.lan`): ellers svarer appen bare på `localhost` og `127.0.0.1`. `CHESS_TRAINER_PORT` endrer porten.",
-  "readme.run.desktop": "**Skrivebordsapp (forhåndsversjon):** den samme appen i sitt eget vindu, uten Docker, for Windows, macOS og Linux. Hvordan du laster ned og installerer den, står i [{install}]({install}); hvordan den bygges, står i [desktop/](desktop/README.md). Docker er fortsatt referansemåten å kjøre den på.",
+  "readme.run.desktop": "**Skrivebordsapp:** den samme appen i sitt eget vindu, uten Docker, for Windows, macOS og Linux. Hvordan du laster ned og installerer den, står i [{install}]({install}); hvordan den bygges, står i [desktop/](desktop/README.md). Docker er fortsatt referansemåten å kjøre den på.",
   "readme.run.mac": "**macOS:** appen er ikke signert eller notarisert av Apple, fordi det krever en betalt Apple Developer-konto, som dette prosjektet ikke har. Derfor blokkerer macOS den første gangen; [{install}]({install}) viser hvordan du åpner den likevel.",
   "readme.how.title": "Slik virker det",
   "readme.how.guide": "Hele veiledningen, med bilder, står i [{help}]({help}), den samme som Hjelp-skjermen i appen, og hvem som laget den og hvorfor, står i [{about}]({about}). Kort fortalt:",

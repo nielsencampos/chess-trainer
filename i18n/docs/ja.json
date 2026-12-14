@@ -7,7 +7,7 @@
   "readme.run.open": "<http://127.0.0.1:8000> を開きます。",
   "readme.run.image": "クローンせずに、公開済みのイメージ（amd64 または arm64）を起動することもできます。対局は `./data` に残ります：",
   "readme.run.network": "ログイン機能がないため、アプリはループバックだけで公開されます。別の機器から開くには、信頼できるネットワークで `CHESS_TRAINER_BIND=0.0.0.0` を設定し、開くときに使う名前を `CHESS_TRAINER_ALLOWED_HOSTS` に列挙します（例：`192.168.0.10,chess.lan`）。そうしないと、アプリは `localhost` と `127.0.0.1` にしか応答しません。`CHESS_TRAINER_PORT` でポートを変えられます。",
-  "readme.run.desktop": "**デスクトップアプリ（プレビュー）**：同じアプリを Docker なしで独自のウィンドウで動かせます。Windows、macOS、Linux 用です。ダウンロードとインストールの方法は [{install}]({install})、ビルド方法は [desktop/](desktop/README.md) にあります。基準となる起動方法は引き続き Docker です。",
+  "readme.run.desktop": "**デスクトップアプリ**：同じアプリを Docker なしで独自のウィンドウで動かせます。Windows、macOS、Linux 用です。ダウンロードとインストールの方法は [{install}]({install})、ビルド方法は [desktop/](desktop/README.md) にあります。基準となる起動方法は引き続き Docker です。",
   "readme.run.mac": "**macOS:** このアプリは Apple による署名も公証も受けていません。それには有料の Apple Developer アカウントが必要で、このプロジェクトにはないためです。そのため macOS は初回の起動をブロックします。それでも開く方法は [{install}]({install}) にあります。",
   "readme.how.title": "しくみ",
   "readme.how.guide": "画像付きの完全なガイドは [{help}]({help}) にあり、アプリのヘルプ画面と同じ内容です。誰がなぜ作ったかは [{about}]({about}) にあります。概要：",

@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 ログイン機能がないため、アプリはループバックだけで公開されます。別の機器から開くには、信頼できるネットワークで `CHESS_TRAINER_BIND=0.0.0.0` を設定し、開くときに使う名前を `CHESS_TRAINER_ALLOWED_HOSTS` に列挙します（例：`192.168.0.10,chess.lan`）。そうしないと、アプリは `localhost` と `127.0.0.1` にしか応答しません。`CHESS_TRAINER_PORT` でポートを変えられます。
 
-**デスクトップアプリ（プレビュー）**：同じアプリを Docker なしで独自のウィンドウで動かせます。Windows、macOS、Linux 用です。ダウンロードとインストールの方法は [HOW_TO_INSTALL.ja.md](HOW_TO_INSTALL.ja.md)、ビルド方法は [desktop/](desktop/README.md) にあります。基準となる起動方法は引き続き Docker です。
+**デスクトップアプリ**：同じアプリを Docker なしで独自のウィンドウで動かせます。Windows、macOS、Linux 用です。ダウンロードとインストールの方法は [HOW_TO_INSTALL.ja.md](HOW_TO_INSTALL.ja.md)、ビルド方法は [desktop/](desktop/README.md) にあります。基準となる起動方法は引き続き Docker です。
 
 **macOS:** このアプリは Apple による署名も公証も受けていません。それには有料の Apple Developer アカウントが必要で、このプロジェクトにはないためです。そのため macOS は初回の起動をブロックします。それでも開く方法は [HOW_TO_INSTALL.ja.md](HOW_TO_INSTALL.ja.md) にあります。
 

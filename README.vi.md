@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 Ứng dụng chỉ được phát hành trên loopback, vì nó không có đăng nhập. Để mở từ thiết bị khác, hãy đặt `CHESS_TRAINER_BIND=0.0.0.0` trên một mạng bạn tin cậy, và liệt kê các tên bạn sẽ dùng để mở nó trong `CHESS_TRAINER_ALLOWED_HOSTS` (ví dụ `192.168.0.10,chess.lan`): nếu không, ứng dụng chỉ trả lời `localhost` và `127.0.0.1`. `CHESS_TRAINER_PORT` đổi cổng.
 
-**Ứng dụng máy tính (bản xem trước):** cùng ứng dụng đó trong cửa sổ riêng, không cần Docker, cho Windows, macOS và Linux. Cách tải và cài đặt có trong [HOW_TO_INSTALL.vi.md](HOW_TO_INSTALL.vi.md); cách xây dựng có trong [desktop/](desktop/README.md). Docker vẫn là cách chạy chuẩn.
+**Ứng dụng máy tính:** cùng ứng dụng đó trong cửa sổ riêng, không cần Docker, cho Windows, macOS và Linux. Cách tải và cài đặt có trong [HOW_TO_INSTALL.vi.md](HOW_TO_INSTALL.vi.md); cách xây dựng có trong [desktop/](desktop/README.md). Docker vẫn là cách chạy chuẩn.
 
 **macOS:** ứng dụng không được Apple ký hay công chứng (notarize), vì việc đó cần một tài khoản Apple Developer trả phí mà dự án này không có. Vì vậy macOS chặn ứng dụng ở lần mở đầu tiên; [HOW_TO_INSTALL.vi.md](HOW_TO_INSTALL.vi.md) hướng dẫn cách vẫn mở được.
 

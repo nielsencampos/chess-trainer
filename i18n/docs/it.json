@@ -7,7 +7,7 @@
   "readme.run.open": "Apri <http://127.0.0.1:8000>.",
   "readme.run.image": "Oppure, senza clonare, avvia l'immagine pubblicata (amd64 o arm64); le tue partite restano in `./data`:",
   "readme.run.network": "L'app è pubblicata solo sul loopback, perché non ha un accesso con login. Per raggiungerla da un altro dispositivo, imposta `CHESS_TRAINER_BIND=0.0.0.0`, su una rete di cui ti fidi, ed elenca in `CHESS_TRAINER_ALLOWED_HOSTS` i nomi con cui la aprirai (come `192.168.0.10,chess.lan`): altrimenti l'app risponde solo a `localhost` e `127.0.0.1`. `CHESS_TRAINER_PORT` cambia la porta.",
-  "readme.run.desktop": "**App desktop (anteprima):** la stessa app in una finestra sua, senza Docker, per Windows, macOS e Linux. Per scaricarla e installarla, vedi [{install}]({install}); come viene costruita è in [desktop/](desktop/README.md). Docker resta il modo di riferimento.",
+  "readme.run.desktop": "**App desktop:** la stessa app in una finestra sua, senza Docker, per Windows, macOS e Linux. Per scaricarla e installarla, vedi [{install}]({install}); come viene costruita è in [desktop/](desktop/README.md). Docker resta il modo di riferimento.",
   "readme.run.mac": "**macOS:** l'app non è firmata né autenticata da Apple, perché serve un account sviluppatore Apple a pagamento, che questo progetto non ha. Per questo macOS la blocca la prima volta; [{install}]({install}) spiega come aprirla comunque.",
   "readme.how.title": "Come funziona",
   "readme.how.guide": "La guida completa, con immagini, è in [{help}]({help}), la stessa della schermata Guida dell'app, e chi l'ha fatta e perché è in [{about}]({about}). In breve:",

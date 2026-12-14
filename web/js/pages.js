@@ -22,7 +22,8 @@ const byId = (id) => /** @type {any} */ (document.getElementById(id));
  */
 export function localizeHelpImages() {
   for (const image of document.querySelectorAll("img[data-help-img]")) {
-    const name = image.getAttribute("data-help-img");
+    // Encoded: the name comes from the page and only ever names a file.
+    const name = encodeURIComponent(image.getAttribute("data-help-img") ?? "");
     image.addEventListener("error", () => {
       const english = `help/${DEFAULT_LOCALE}/${name}.webp`;
       if (!image.src.endsWith(english)) image.src = english;

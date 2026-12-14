@@ -26,6 +26,7 @@ USER_AGENT = f"chess-trainer/{__version__} (+https://github.com/nielsencampos/ch
 # Lichess perf types the app can import: every standard speed, and Chess960.
 LICHESS_PERFS = "ultraBullet,bullet,blitz,rapid,classical,correspondence,chess960"
 CHESSCOM_RULES = {"chess", "chess960"}
+CHESSCOM_ARCHIVES = "https://api.chess.com/pub/player/"
 TIMEOUT_S = 120
 
 
@@ -152,7 +153,10 @@ def _lichess(username: str, since: datetime, fetch: FetchUrl) -> Fetched:
         }
     )
     url = f"https://lichess.org/api/games/user/{username}?{query}"
-    text = fetch(url, "application/x-chess-pgn").decode("utf-8")
+    try:
+        text = fetch(url, "application/x-chess-pgn").decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise RemoteError("bad_response") from error
     games = re.split(r"\n\n(?=\[Event )", text.strip()) if text.strip() else []
     kept = games[:MAX_GAMES]
     return Fetched("\n\n".join(kept), len(kept), len(games) > MAX_GAMES)
@@ -172,14 +176,27 @@ def _chesscom(username: str, since: datetime, fetch: FetchUrl) -> Fetched:
     base = f"https://api.chess.com/pub/player/{username.lower()}/games"
     archives = _json(fetch(f"{base}/archives", "application/json")).get("archives", [])
     oldest = f"{since.year:04d}/{since.month:02d}"
-    wanted = sorted((url for url in archives if url[-7:] >= oldest), reverse=True)
+    if not isinstance(archives, list):
+        raise RemoteError("bad_response")
+    # Only Chess.com's own archive addresses are fetched, whatever the reply lists.
+    wanted = sorted(
+        (
+            url
+            for url in archives
+            if isinstance(url, str) and url.startswith(CHESSCOM_ARCHIVES) and url[-7:] >= oldest
+        ),
+        reverse=True,
+    )
 
     pgns: list[str] = []
     truncated = False
     for url in wanted:  # newest month first, one request at a time as the API asks
         month = _json(fetch(url, "application/json")).get("games", [])
-        for game in sorted(month, key=lambda g: g.get("end_time", 0), reverse=True):
-            if game.get("rules") not in CHESSCOM_RULES or not game.get("pgn"):
+        if not isinstance(month, list):
+            raise RemoteError("bad_response")
+        month = [game for game in month if isinstance(game, dict)]
+        for game in sorted(month, key=lambda g: g.get("end_time") or 0, reverse=True):
+            if game.get("rules") not in CHESSCOM_RULES or not isinstance(game.get("pgn"), str):
                 continue
             if len(pgns) == MAX_GAMES:
                 truncated = True

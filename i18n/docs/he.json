@@ -7,7 +7,7 @@
   "readme.run.open": "לפתוח את <http://127.0.0.1:8000>.",
   "readme.run.image": "או, בלי לשכפל, להריץ את התמונה שפורסמה (amd64 או arm64); המשחקים נשמרים ב-`./data`:",
   "readme.run.network": "האפליקציה מפורסמת רק ב-loopback, כי אין בה התחברות. כדי לגשת אליה ממכשיר אחר, יש להגדיר `CHESS_TRAINER_BIND=0.0.0.0` ברשת מהימנה, ולפרט ב-`CHESS_TRAINER_ALLOWED_HOSTS` את השמות שבהם תיפתח (כמו `192.168.0.10,chess.lan`): אחרת האפליקציה עונה רק ל-`localhost` ול-`127.0.0.1`. `CHESS_TRAINER_PORT` משנה את הפורט.",
-  "readme.run.desktop": "**אפליקציית מחשב (תצוגה מקדימה):** אותה אפליקציה בחלון משלה, בלי Docker, ל-Windows,‏ macOS ו-Linux. איך להוריד ולהתקין אותה כתוב ב-[{install}]({install}); איך היא נבנית כתוב ב-[desktop/](desktop/README.md). ‏Docker נשאר הדרך המומלצת להריץ אותה.",
+  "readme.run.desktop": "**אפליקציית מחשב:** אותה אפליקציה בחלון משלה, בלי Docker, ל-Windows,‏ macOS ו-Linux. איך להוריד ולהתקין אותה כתוב ב-[{install}]({install}); איך היא נבנית כתוב ב-[desktop/](desktop/README.md). ‏Docker נשאר הדרך המומלצת להריץ אותה.",
   "readme.run.mac": "**macOS:** האפליקציה אינה חתומה או מאושרת (notarized) על ידי Apple, כי לשם כך נדרש חשבון Apple Developer בתשלום, שאין לפרויקט הזה. לכן macOS חוסם אותה בפעם הראשונה; [{install}]({install}) מסביר איך לפתוח אותה בכל זאת.",
   "readme.how.title": "איך זה עובד",
   "readme.how.guide": "המדריך המלא, עם תמונות, נמצא ב-[{help}]({help}), זהה למסך העזרה באפליקציה, ומי יצר אותה ולמה נמצא ב-[{about}]({about}). בקצרה:",

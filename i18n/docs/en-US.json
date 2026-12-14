@@ -7,7 +7,7 @@
   "readme.run.open": "Open <http://127.0.0.1:8000>.",
   "readme.run.image": "Or, without cloning, run the published image (amd64 or arm64); your games stay in `./data`:",
   "readme.run.network": "The app is published on loopback only, because it has no login. To reach it from another device, set `CHESS_TRAINER_BIND=0.0.0.0`, on a network you trust, and list the names you will open it by in `CHESS_TRAINER_ALLOWED_HOSTS` (such as `192.168.0.10,chess.lan`): the app answers only to `localhost` and `127.0.0.1` otherwise. `CHESS_TRAINER_PORT` changes the port.",
-  "readme.run.desktop": "**Desktop app (preview):** the same app in its own window, without Docker, for Windows, macOS and Linux. To download and install it, see [{install}]({install}); how it is built is in [desktop/](desktop/README.md). Docker stays the reference way to run it.",
+  "readme.run.desktop": "**Desktop app:** the same app in its own window, without Docker, for Windows, macOS and Linux. To download and install it, see [{install}]({install}); how it is built is in [desktop/](desktop/README.md). Docker stays the reference way to run it.",
   "readme.run.mac": "**macOS:** the app is not signed or notarized by Apple, because that needs a paid Apple Developer account, which this project does not have. So macOS blocks it the first time; [{install}]({install}) shows how to open it anyway.",
   "readme.how.title": "How it works",
   "readme.how.guide": "The full guide, with pictures, is in [{help}]({help}), the same as the Help screen in the app, and who made it and why is in [{about}]({about}). A summary:",

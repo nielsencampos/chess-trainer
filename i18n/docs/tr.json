@@ -7,7 +7,7 @@
   "readme.run.open": "<http://127.0.0.1:8000> adresini açın.",
   "readme.run.image": "Ya da klonlamadan yayımlanmış imajı (amd64 veya arm64) çalıştırın; oyunlarınız `./data` içinde kalır:",
   "readme.run.network": "Uygulamanın girişi olmadığı için yalnızca loopback üzerinde yayımlanır. Başka bir cihazdan erişmek için güvendiğiniz bir ağda `CHESS_TRAINER_BIND=0.0.0.0` ayarlayın ve açacağınız adları `CHESS_TRAINER_ALLOWED_HOSTS` içinde listeleyin (örneğin `192.168.0.10,chess.lan`): aksi hâlde uygulama yalnızca `localhost` ve `127.0.0.1` adreslerine yanıt verir. `CHESS_TRAINER_PORT` portu değiştirir.",
-  "readme.run.desktop": "**Masaüstü uygulaması (önizleme):** Docker olmadan, kendi penceresinde aynı uygulama; Windows, macOS ve Linux için. İndirmek ve kurmak için [{install}]({install}) dosyasına bakın; nasıl derlendiği [desktop/](desktop/README.md) içindedir. Başvuru yolu Docker olmaya devam eder.",
+  "readme.run.desktop": "**Masaüstü uygulaması:** Docker olmadan, kendi penceresinde aynı uygulama; Windows, macOS ve Linux için. İndirmek ve kurmak için [{install}]({install}) dosyasına bakın; nasıl derlendiği [desktop/](desktop/README.md) içindedir. Başvuru yolu Docker olmaya devam eder.",
   "readme.run.mac": "**macOS:** Uygulama Apple tarafından imzalanmamış ve onaylanmamıştır (notarization), çünkü bunun için bu projenin sahip olmadığı ücretli bir Apple Developer hesabı gerekir. Bu yüzden macOS ilk açılışta uygulamayı engeller; yine de nasıl açılacağı [{install}]({install}) içinde anlatılır.",
   "readme.how.title": "Nasıl çalışır",
   "readme.how.guide": "Resimli tam kılavuz, uygulamadaki Yardım ekranıyla aynı olarak [{help}]({help}) içindedir; kimin ve neden yaptığı ise [{about}]({about}) içinde. Özet:",

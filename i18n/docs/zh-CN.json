@@ -7,7 +7,7 @@
   "readme.run.open": "打开 <http://127.0.0.1:8000>。",
   "readme.run.image": "也可以不克隆仓库，直接运行已发布的镜像（amd64 或 arm64）；你的对局保存在 `./data` 中：",
   "readme.run.network": "由于没有登录功能，应用只在回环地址上发布。要从其他设备访问，请在你信任的网络中设置 `CHESS_TRAINER_BIND=0.0.0.0`，并在 `CHESS_TRAINER_ALLOWED_HOSTS` 中列出你访问它时用的名称（例如 `192.168.0.10,chess.lan`）：否则应用只响应 `localhost` 和 `127.0.0.1`。`CHESS_TRAINER_PORT` 用于更改端口。",
-  "readme.run.desktop": "**桌面应用（预览版）**：同一个应用，在独立窗口中运行，无需 Docker，支持 Windows、macOS 和 Linux。下载和安装方法见 [{install}]({install})；构建方法见 [desktop/](desktop/README.md)。Docker 仍是推荐的运行方式。",
+  "readme.run.desktop": "**桌面应用**：同一个应用，在独立窗口中运行，无需 Docker，支持 Windows、macOS 和 Linux。下载和安装方法见 [{install}]({install})；构建方法见 [desktop/](desktop/README.md)。Docker 仍是推荐的运行方式。",
   "readme.run.mac": "**macOS**：本应用没有经过 Apple 签名或公证，因为这需要付费的 Apple Developer 账户，而本项目没有。因此 macOS 会在第一次打开时阻止它；[{install}]({install}) 说明了如何仍然打开它。",
   "readme.how.title": "工作原理",
   "readme.how.guide": "带图片的完整指南在 [{help}]({help})，与应用中的帮助页面相同；谁做了它、为什么做，见 [{about}]({about})。简要说明：",
