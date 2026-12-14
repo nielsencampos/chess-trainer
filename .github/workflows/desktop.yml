@@ -44,10 +44,11 @@ jobs:
           # The oldest supported LTS, so the build runs on any glibc from 2.35 up.
           - name: linux-x86_64
             runner: ubuntu-22.04
+          # Fixed images, not -latest, so a build never changes system without a commit.
           - name: windows-x64
-            runner: windows-latest
+            runner: windows-2025
           - name: macos-arm64
-            runner: macos-latest
+            runner: macos-26
           - name: macos-intel
             runner: macos-15-intel
     name: ${{ matrix.name }}
