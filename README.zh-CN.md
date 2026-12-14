@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 由于没有登录功能，应用只在回环地址上发布。要从其他设备访问，请在你信任的网络中设置 `CHESS_TRAINER_BIND=0.0.0.0`，并在 `CHESS_TRAINER_ALLOWED_HOSTS` 中列出你访问它时用的名称（例如 `192.168.0.10,chess.lan`）：否则应用只响应 `localhost` 和 `127.0.0.1`。`CHESS_TRAINER_PORT` 用于更改端口。
 
-**桌面应用（预览版）**：同一个应用，在独立窗口中运行，无需 Docker，支持 Windows、macOS 和 Linux。下载和安装方法见 [HOW_TO_INSTALL.zh-CN.md](HOW_TO_INSTALL.zh-CN.md)；构建方法见 [desktop/](desktop/README.md)。Docker 仍是推荐的运行方式。
+**桌面应用**：同一个应用，在独立窗口中运行，无需 Docker，支持 Windows、macOS 和 Linux。下载和安装方法见 [HOW_TO_INSTALL.zh-CN.md](HOW_TO_INSTALL.zh-CN.md)；构建方法见 [desktop/](desktop/README.md)。Docker 仍是推荐的运行方式。
 
 **macOS**：本应用没有经过 Apple 签名或公证，因为这需要付费的 Apple Developer 账户，而本项目没有。因此 macOS 会在第一次打开时阻止它；[HOW_TO_INSTALL.zh-CN.md](HOW_TO_INSTALL.zh-CN.md) 说明了如何仍然打开它。
 

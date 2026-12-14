@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 برنامه فقط روی loopback منتشر می‌شود، چون ورود به حساب ندارد. برای باز کردن آن از دستگاهی دیگر، در شبکه‌ای که به آن اعتماد دارید `CHESS_TRAINER_BIND=0.0.0.0` را تنظیم کنید و نام‌هایی را که با آن‌ها برنامه را باز می‌کنید در `CHESS_TRAINER_ALLOWED_HOSTS` بنویسید (مثل `192.168.0.10,chess.lan`): در غیر این صورت برنامه فقط به `localhost` و `127.0.0.1` پاسخ می‌دهد. `CHESS_TRAINER_PORT` درگاه را تغییر می‌دهد.
 
-**برنامه دسکتاپ (پیش‌نمایش):** همان برنامه در پنجره‌ای جداگانه، بدون Docker، برای Windows، macOS و Linux. روش دانلود و نصب آن در [HOW_TO_INSTALL.fa.md](HOW_TO_INSTALL.fa.md) است؛ روش ساخت آن در [desktop/](desktop/README.md). Docker همچنان روش مرجع اجرای آن است.
+**برنامه دسکتاپ:** همان برنامه در پنجره‌ای جداگانه، بدون Docker، برای Windows، macOS و Linux. روش دانلود و نصب آن در [HOW_TO_INSTALL.fa.md](HOW_TO_INSTALL.fa.md) است؛ روش ساخت آن در [desktop/](desktop/README.md). Docker همچنان روش مرجع اجرای آن است.
 
 **macOS:** این برنامه از سوی Apple امضا یا تأیید (notarize) نشده است، چون این کار به حساب پولی Apple Developer نیاز دارد که این پروژه ندارد. به همین دلیل macOS بار اول آن را مسدود می‌کند؛ [HOW_TO_INSTALL.fa.md](HOW_TO_INSTALL.fa.md) نشان می‌دهد چطور آن را با این حال باز کنید.
 

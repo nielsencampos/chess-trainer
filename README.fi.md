@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 Sovellus on julkaistu vain loopbackiin, koska siinä ei ole kirjautumista. Jos haluat avata sen toiselta laitteelta, aseta `CHESS_TRAINER_BIND=0.0.0.0` luotettavassa verkossa ja luettele nimet, joilla avaat sen, muuttujaan `CHESS_TRAINER_ALLOWED_HOSTS` (esimerkiksi `192.168.0.10,chess.lan`): muuten sovellus vastaa vain osoitteisiin `localhost` ja `127.0.0.1`. `CHESS_TRAINER_PORT` vaihtaa portin.
 
-**Työpöytäsovellus (esiversio):** sama sovellus omassa ikkunassaan, ilman Dockeria, Windowsille, macOS:lle ja Linuxille. Lataus- ja asennusohjeet ovat tiedostossa [HOW_TO_INSTALL.fi.md](HOW_TO_INSTALL.fi.md); miten se rakennetaan, kerrotaan hakemistossa [desktop/](desktop/README.md). Docker on edelleen suositeltu tapa.
+**Työpöytäsovellus:** sama sovellus omassa ikkunassaan, ilman Dockeria, Windowsille, macOS:lle ja Linuxille. Lataus- ja asennusohjeet ovat tiedostossa [HOW_TO_INSTALL.fi.md](HOW_TO_INSTALL.fi.md); miten se rakennetaan, kerrotaan hakemistossa [desktop/](desktop/README.md). Docker on edelleen suositeltu tapa.
 
 **macOS:** Apple ei ole allekirjoittanut eikä notarisoinut sovellusta, koska se vaatii maksullisen Apple Developer -tilin, jota tällä projektilla ei ole. Siksi macOS estää sen ensimmäisellä kerralla; [HOW_TO_INSTALL.fi.md](HOW_TO_INSTALL.fi.md) kertoo, miten sen voi silti avata.
 

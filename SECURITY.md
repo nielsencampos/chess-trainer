@@ -4,7 +4,8 @@
 
 If you discover a security vulnerability, please do not open a public issue.
 
-Instead, report it privately by contacting the repository owner.
+Instead, report it privately through
+[GitHub private vulnerability reporting](https://github.com/nielsencampos/chess-trainer/security/advisories/new).
 
 Please include:
 - A clear description of the issue

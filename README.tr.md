@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 Uygulamanın girişi olmadığı için yalnızca loopback üzerinde yayımlanır. Başka bir cihazdan erişmek için güvendiğiniz bir ağda `CHESS_TRAINER_BIND=0.0.0.0` ayarlayın ve açacağınız adları `CHESS_TRAINER_ALLOWED_HOSTS` içinde listeleyin (örneğin `192.168.0.10,chess.lan`): aksi hâlde uygulama yalnızca `localhost` ve `127.0.0.1` adreslerine yanıt verir. `CHESS_TRAINER_PORT` portu değiştirir.
 
-**Masaüstü uygulaması (önizleme):** Docker olmadan, kendi penceresinde aynı uygulama; Windows, macOS ve Linux için. İndirmek ve kurmak için [HOW_TO_INSTALL.tr.md](HOW_TO_INSTALL.tr.md) dosyasına bakın; nasıl derlendiği [desktop/](desktop/README.md) içindedir. Başvuru yolu Docker olmaya devam eder.
+**Masaüstü uygulaması:** Docker olmadan, kendi penceresinde aynı uygulama; Windows, macOS ve Linux için. İndirmek ve kurmak için [HOW_TO_INSTALL.tr.md](HOW_TO_INSTALL.tr.md) dosyasına bakın; nasıl derlendiği [desktop/](desktop/README.md) içindedir. Başvuru yolu Docker olmaya devam eder.
 
 **macOS:** Uygulama Apple tarafından imzalanmamış ve onaylanmamıştır (notarization), çünkü bunun için bu projenin sahip olmadığı ücretli bir Apple Developer hesabı gerekir. Bu yüzden macOS ilk açılışta uygulamayı engeller; yine de nasıl açılacağı [HOW_TO_INSTALL.tr.md](HOW_TO_INSTALL.tr.md) içinde anlatılır.
 

@@ -7,7 +7,7 @@
   "readme.run.open": "Open <http://127.0.0.1:8000>.",
   "readme.run.image": "Of start zonder te klonen de gepubliceerde image (amd64 of arm64); je partijen blijven in `./data`:",
   "readme.run.network": "De app is alleen via loopback bereikbaar, omdat hij geen login heeft. Om hem vanaf een ander apparaat te openen, zet je `CHESS_TRAINER_BIND=0.0.0.0`, op een netwerk dat je vertrouwt, en zet je de namen waarmee je hem opent in `CHESS_TRAINER_ALLOWED_HOSTS` (zoals `192.168.0.10,chess.lan`): anders antwoordt de app alleen op `localhost` en `127.0.0.1`. `CHESS_TRAINER_PORT` verandert de poort.",
-  "readme.run.desktop": "**Desktop-app (preview):** dezelfde app in een eigen venster, zonder Docker, voor Windows, macOS en Linux. Hoe je hem downloadt en installeert, staat in [{install}]({install}); hoe hij gebouwd wordt, in [desktop/](desktop/README.md). Docker blijft de standaardmanier.",
+  "readme.run.desktop": "**Desktop-app:** dezelfde app in een eigen venster, zonder Docker, voor Windows, macOS en Linux. Hoe je hem downloadt en installeert, staat in [{install}]({install}); hoe hij gebouwd wordt, in [desktop/](desktop/README.md). Docker blijft de standaardmanier.",
   "readme.run.mac": "**macOS:** de app is niet ondertekend of genotariseerd door Apple, omdat daarvoor een betaald ontwikkelaarsaccount van Apple nodig is, dat dit project niet heeft. Daarom blokkeert macOS de app de eerste keer; [{install}]({install}) laat zien hoe je hem toch opent.",
   "readme.how.title": "Hoe het werkt",
   "readme.how.guide": "De volledige handleiding, met afbeeldingen, staat in [{help}]({help}), dezelfde als het Hulp-scherm in de app, en wie het maakte en waarom staat in [{about}]({about}). Samengevat:",

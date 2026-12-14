@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 Appen er kun udgivet på loopback, fordi den ikke har login. For at nå den fra en anden enhed skal du sætte `CHESS_TRAINER_BIND=0.0.0.0` på et netværk, du stoler på, og angive de navne, du åbner den med, i `CHESS_TRAINER_ALLOWED_HOSTS` (fx `192.168.0.10,chess.lan`): ellers svarer appen kun på `localhost` og `127.0.0.1`. `CHESS_TRAINER_PORT` ændrer porten.
 
-**Skrivebordsapp (prøveversion):** den samme app i sit eget vindue, uden Docker, til Windows, macOS og Linux. Hvordan du henter og installerer den, står i [HOW_TO_INSTALL.da.md](HOW_TO_INSTALL.da.md); hvordan den bygges, står i [desktop/](desktop/README.md). Docker er fortsat referencemåden at køre den på.
+**Skrivebordsapp:** den samme app i sit eget vindue, uden Docker, til Windows, macOS og Linux. Hvordan du henter og installerer den, står i [HOW_TO_INSTALL.da.md](HOW_TO_INSTALL.da.md); hvordan den bygges, står i [desktop/](desktop/README.md). Docker er fortsat referencemåden at køre den på.
 
 **macOS:** appen er ikke signeret eller notariseret af Apple, fordi det kræver en betalt Apple Developer-konto, som dette projekt ikke har. Derfor blokerer macOS den første gang; [HOW_TO_INSTALL.da.md](HOW_TO_INSTALL.da.md) viser, hvordan du åbner den alligevel.
 

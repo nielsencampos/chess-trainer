@@ -49,7 +49,7 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
 
 L'app è pubblicata solo sul loopback, perché non ha un accesso con login. Per raggiungerla da un altro dispositivo, imposta `CHESS_TRAINER_BIND=0.0.0.0`, su una rete di cui ti fidi, ed elenca in `CHESS_TRAINER_ALLOWED_HOSTS` i nomi con cui la aprirai (come `192.168.0.10,chess.lan`): altrimenti l'app risponde solo a `localhost` e `127.0.0.1`. `CHESS_TRAINER_PORT` cambia la porta.
 
-**App desktop (anteprima):** la stessa app in una finestra sua, senza Docker, per Windows, macOS e Linux. Per scaricarla e installarla, vedi [HOW_TO_INSTALL.it.md](HOW_TO_INSTALL.it.md); come viene costruita è in [desktop/](desktop/README.md). Docker resta il modo di riferimento.
+**App desktop:** la stessa app in una finestra sua, senza Docker, per Windows, macOS e Linux. Per scaricarla e installarla, vedi [HOW_TO_INSTALL.it.md](HOW_TO_INSTALL.it.md); come viene costruita è in [desktop/](desktop/README.md). Docker resta il modo di riferimento.
 
 **macOS:** l'app non è firmata né autenticata da Apple, perché serve un account sviluppatore Apple a pagamento, che questo progetto non ha. Per questo macOS la blocca la prima volta; [HOW_TO_INSTALL.it.md](HOW_TO_INSTALL.it.md) spiega come aprirla comunque.
 
