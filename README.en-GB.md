@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-The app is published on loopback only, because it has no login. To reach it from another device, set `CHESS_TRAINER_BIND=0.0.0.0`, on a network you trust, and list the names you will open it by in `CHESS_TRAINER_ALLOWED_HOSTS` (such as `192.168.0.10,chess.lan`): the app answers only to `localhost` and `127.0.0.1` otherwise. `CHESS_TRAINER_PORT` changes the port.
+To update it, run the commands below and then the same `docker run` as above, from the same folder; your games stay in `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+The app is published on loopback only, because it has no login. Open it to other devices only on a network you trust, and list the names you will open it by in `CHESS_TRAINER_ALLOWED_HOSTS` (such as `192.168.0.10,chess.lan`): the app answers only to `localhost` and `127.0.0.1` otherwise.
+
+With Docker Compose, `CHESS_TRAINER_BIND` opens the app to the network and `CHESS_TRAINER_PORT` changes the port:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+With `docker run`, those two variables do nothing: change `-p`, whose first number is the port, and pass the names with `-e`. If the container already exists, stop it and remove it first, as in the update:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Desktop app:** the same app in its own window, without Docker, for Windows, macOS and Linux. To download and install it, see [HOW_TO_INSTALL.en-GB.md](HOW_TO_INSTALL.en-GB.md); how it is built is in [desktop/](desktop/README.md). Docker stays the reference way to run it.
 

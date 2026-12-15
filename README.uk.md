@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Застосунок доступний лише через loopback, бо в ньому немає входу з паролем. Щоб відкрити його з іншого пристрою, задайте `CHESS_TRAINER_BIND=0.0.0.0` у мережі, якій ви довіряєте, і перелічіть у `CHESS_TRAINER_ALLOWED_HOSTS` імена, за якими його відкриватимете (наприклад, `192.168.0.10,chess.lan`): інакше застосунок відповідає лише на `localhost` і `127.0.0.1`. `CHESS_TRAINER_PORT` змінює порт.
+Щоб оновити його, виконайте команди нижче, а потім ту саму команду `docker run`, що й вище, у тій самій теці; ваші партії лишаються в `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Застосунок доступний лише через loopback, бо в ньому немає входу з паролем. Відкривайте його для інших пристроїв лише в мережі, якій ви довіряєте, і перелічіть у `CHESS_TRAINER_ALLOWED_HOSTS` імена, за якими його відкриватимете (наприклад, `192.168.0.10,chess.lan`): інакше застосунок відповідає лише на `localhost` і `127.0.0.1`.
+
+У Docker Compose `CHESS_TRAINER_BIND` відкриває застосунок для мережі, а `CHESS_TRAINER_PORT` змінює порт:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Для `docker run` ці дві змінні нічого не роблять: змініть `-p`, де перше число — це порт, і передайте імена через `-e`. Якщо контейнер уже існує, спершу зупиніть і видаліть його, як під час оновлення:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Настільний застосунок:** той самий застосунок в окремому вікні, без Docker, для Windows, macOS і Linux. Як його завантажити й установити, описано в [HOW_TO_INSTALL.uk.md](HOW_TO_INSTALL.uk.md); як його зібрано — у [desktop/](desktop/README.md). Основним способом запуску лишається Docker.
 

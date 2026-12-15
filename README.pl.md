@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Aplikacja jest dostępna tylko przez loopback, bo nie ma logowania. Aby otworzyć ją z innego urządzenia, ustaw `CHESS_TRAINER_BIND=0.0.0.0` w sieci, której ufasz, i wypisz w `CHESS_TRAINER_ALLOWED_HOSTS` nazwy, pod którymi będziesz ją otwierać (np. `192.168.0.10,chess.lan`): w przeciwnym razie aplikacja odpowiada tylko na `localhost` i `127.0.0.1`. `CHESS_TRAINER_PORT` zmienia port.
+Aby go zaktualizować, uruchom poniższe polecenia, a potem w tym samym folderze jeszcze raz `docker run` podane wyżej; twoje partie zostają w `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Aplikacja jest dostępna tylko przez loopback, bo nie ma logowania. Udostępniaj ją innym urządzeniom tylko w sieci, której ufasz, i wypisz w `CHESS_TRAINER_ALLOWED_HOSTS` nazwy, pod którymi będziesz ją otwierać (np. `192.168.0.10,chess.lan`): w przeciwnym razie aplikacja odpowiada tylko na `localhost` i `127.0.0.1`.
+
+W Docker Compose `CHESS_TRAINER_BIND` udostępnia aplikację w sieci, a `CHESS_TRAINER_PORT` zmienia port:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Przy `docker run` te dwie zmienne nic nie robią: zmień `-p`, w którym pierwsza liczba to port, i podaj nazwy przez `-e`. Jeśli kontener już istnieje, najpierw go zatrzymaj i usuń, jak przy aktualizacji:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Aplikacja na komputer:** ta sama aplikacja we własnym oknie, bez Dockera, dla Windows, macOS i Linuxa. Jak ją pobrać i zainstalować, opisuje [HOW_TO_INSTALL.pl.md](HOW_TO_INSTALL.pl.md); jak jest budowana, opisuje [desktop/](desktop/README.md). Docker pozostaje podstawowym sposobem uruchamiania.
 

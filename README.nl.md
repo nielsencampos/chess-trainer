@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-De app is alleen via loopback bereikbaar, omdat hij geen login heeft. Om hem vanaf een ander apparaat te openen, zet je `CHESS_TRAINER_BIND=0.0.0.0`, op een netwerk dat je vertrouwt, en zet je de namen waarmee je hem opent in `CHESS_TRAINER_ALLOWED_HOSTS` (zoals `192.168.0.10,chess.lan`): anders antwoordt de app alleen op `localhost` en `127.0.0.1`. `CHESS_TRAINER_PORT` verandert de poort.
+Om hem bij te werken, voer je de onderstaande opdrachten uit en daarna in dezelfde map opnieuw de `docker run` van hierboven; je partijen blijven in `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+De app is alleen via loopback bereikbaar, omdat hij geen login heeft. Stel hem alleen open voor andere apparaten op een netwerk dat je vertrouwt, en zet de namen waarmee je hem opent in `CHESS_TRAINER_ALLOWED_HOSTS` (zoals `192.168.0.10,chess.lan`): anders antwoordt de app alleen op `localhost` en `127.0.0.1`.
+
+Met Docker Compose stelt `CHESS_TRAINER_BIND` de app open voor het netwerk en verandert `CHESS_TRAINER_PORT` de poort:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Bij `docker run` doen die twee variabelen niets: verander `-p`, waarvan het eerste getal de poort is, en geef de namen door met `-e`. Als de container al bestaat, stop en verwijder hem dan eerst, zoals bij het bijwerken:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Desktop-app:** dezelfde app in een eigen venster, zonder Docker, voor Windows, macOS en Linux. Hoe je hem downloadt en installeert, staat in [HOW_TO_INSTALL.nl.md](HOW_TO_INSTALL.nl.md); hoe hij gebouwd wordt, in [desktop/](desktop/README.md). Docker blijft de standaardmanier.
 

@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Uygulamanın girişi olmadığı için yalnızca loopback üzerinde yayımlanır. Başka bir cihazdan erişmek için güvendiğiniz bir ağda `CHESS_TRAINER_BIND=0.0.0.0` ayarlayın ve açacağınız adları `CHESS_TRAINER_ALLOWED_HOSTS` içinde listeleyin (örneğin `192.168.0.10,chess.lan`): aksi hâlde uygulama yalnızca `localhost` ve `127.0.0.1` adreslerine yanıt verir. `CHESS_TRAINER_PORT` portu değiştirir.
+Güncellemek için aşağıdaki komutları, ardından aynı klasörde yukarıdaki `docker run` komutunu yeniden çalıştırın; oyunlarınız `./data` içinde kalır:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Uygulamanın girişi olmadığı için yalnızca loopback üzerinde yayımlanır. Uygulamayı diğer cihazlara yalnızca güvendiğiniz bir ağda açın ve açarken kullanacağınız adları `CHESS_TRAINER_ALLOWED_HOSTS` içinde listeleyin (örneğin `192.168.0.10,chess.lan`): aksi hâlde uygulama yalnızca `localhost` ve `127.0.0.1` adreslerine yanıt verir.
+
+Docker Compose ile `CHESS_TRAINER_BIND` uygulamayı ağa açar, `CHESS_TRAINER_PORT` ise portu değiştirir:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+`docker run` ile bu iki değişkenin etkisi yoktur: ilk sayısı port olan `-p` değerini değiştirin ve adları `-e` ile verin. Konteyner zaten varsa, güncellemede olduğu gibi önce onu durdurup kaldırın:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Masaüstü uygulaması:** Docker olmadan, kendi penceresinde aynı uygulama; Windows, macOS ve Linux için. İndirmek ve kurmak için [HOW_TO_INSTALL.tr.md](HOW_TO_INSTALL.tr.md) dosyasına bakın; nasıl derlendiği [desktop/](desktop/README.md) içindedir. Başvuru yolu Docker olmaya devam eder.
 

@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-ログイン機能がないため、アプリはループバックだけで公開されます。別の機器から開くには、信頼できるネットワークで `CHESS_TRAINER_BIND=0.0.0.0` を設定し、開くときに使う名前を `CHESS_TRAINER_ALLOWED_HOSTS` に列挙します（例：`192.168.0.10,chess.lan`）。そうしないと、アプリは `localhost` と `127.0.0.1` にしか応答しません。`CHESS_TRAINER_PORT` でポートを変えられます。
+更新するには、次のコマンドを実行してから、同じフォルダーで上の `docker run` をもう一度実行します。対局は `./data` に残ります：
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+ログイン機能がないため、アプリはループバックだけで公開されます。ほかの機器に公開するのは信頼できるネットワークだけにし、開くときに使う名前を `CHESS_TRAINER_ALLOWED_HOSTS` に列挙します（例：`192.168.0.10,chess.lan`）。そうしないと、アプリは `localhost` と `127.0.0.1` にしか応答しません。
+
+Docker Compose では、`CHESS_TRAINER_BIND` でアプリをネットワークに公開し、`CHESS_TRAINER_PORT` でポートを変えます：
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+`docker run` では、この 2 つの変数は効果がありません。代わりに `-p` を変え（最初の数字がポートです）、名前を `-e` で渡します。コンテナがすでにある場合は、更新のときと同じように、先に停止して削除します：
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **デスクトップアプリ**：同じアプリを Docker なしで独自のウィンドウで動かせます。Windows、macOS、Linux 用です。ダウンロードとインストールの方法は [HOW_TO_INSTALL.ja.md](HOW_TO_INSTALL.ja.md)、ビルド方法は [desktop/](desktop/README.md) にあります。基準となる起動方法は引き続き Docker です。
 

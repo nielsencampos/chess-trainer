@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-A aplicação só é publicada no loopback, porque não tem início de sessão. Para a abrir noutro dispositivo, defina `CHESS_TRAINER_BIND=0.0.0.0`, numa rede de confiança, e indique em `CHESS_TRAINER_ALLOWED_HOSTS` os nomes com que a vai abrir (como `192.168.0.10,chess.lan`): caso contrário, a aplicação só responde a `localhost` e `127.0.0.1`. `CHESS_TRAINER_PORT` muda a porta.
+Para atualizar, execute os comandos abaixo e depois o mesmo `docker run` de cima, na mesma pasta; as suas partidas continuam em `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+A aplicação só é publicada no loopback, porque não tem início de sessão. Abra o acesso a outros dispositivos apenas numa rede de confiança, e indique em `CHESS_TRAINER_ALLOWED_HOSTS` os nomes com que a vai abrir (como `192.168.0.10,chess.lan`): caso contrário, a aplicação só responde a `localhost` e `127.0.0.1`.
+
+Com o Docker Compose, `CHESS_TRAINER_BIND` abre a aplicação à rede e `CHESS_TRAINER_PORT` muda a porta:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Com `docker run`, essas duas variáveis não fazem nada: altere o `-p`, em que o primeiro número é a porta, e passe os nomes com `-e`. Se o contentor já existir, pare-o e remova-o antes, como na atualização:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Aplicação para computador:** a mesma aplicação numa janela própria, sem Docker, para Windows, macOS e Linux. Para a transferir e instalar, consulte [HOW_TO_INSTALL.pt-PT.md](HOW_TO_INSTALL.pt-PT.md); como é feita está em [desktop/](desktop/README.md). O Docker continua a ser a forma de referência.
 

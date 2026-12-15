@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Aplikasi hanya diterbitkan di loopback, karena tidak memiliki login. Untuk membukanya dari perangkat lain, atur `CHESS_TRAINER_BIND=0.0.0.0` di jaringan yang Anda percayai, dan cantumkan nama yang akan Anda pakai untuk membukanya di `CHESS_TRAINER_ALLOWED_HOSTS` (misalnya `192.168.0.10,chess.lan`): jika tidak, aplikasi hanya menjawab `localhost` dan `127.0.0.1`. `CHESS_TRAINER_PORT` mengubah port.
+Untuk memperbaruinya, jalankan perintah di bawah ini, lalu `docker run` yang sama seperti di atas, dari folder yang sama; permainan Anda tetap ada di `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Aplikasi hanya diterbitkan di loopback, karena tidak memiliki login. Buka aksesnya untuk perangkat lain hanya di jaringan yang Anda percayai, dan cantumkan nama yang akan Anda pakai untuk membukanya di `CHESS_TRAINER_ALLOWED_HOSTS` (misalnya `192.168.0.10,chess.lan`): jika tidak, aplikasi hanya menjawab `localhost` dan `127.0.0.1`.
+
+Dengan Docker Compose, `CHESS_TRAINER_BIND` membuka aplikasi ke jaringan dan `CHESS_TRAINER_PORT` mengubah port:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Dengan `docker run`, kedua variabel itu tidak berpengaruh: ubah `-p`, yang angka pertamanya adalah port, dan berikan nama-namanya dengan `-e`. Jika kontainer sudah ada, hentikan dan hapus dulu, seperti saat memperbarui:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Aplikasi desktop:** aplikasi yang sama di jendelanya sendiri, tanpa Docker, untuk Windows, macOS, dan Linux. Cara mengunduh dan memasangnya ada di [HOW_TO_INSTALL.id.md](HOW_TO_INSTALL.id.md); cara membuatnya ada di [desktop/](desktop/README.md). Docker tetap menjadi cara rujukan untuk menjalankannya.
 

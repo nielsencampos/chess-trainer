@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-ऐप केवल loopback पर उपलब्ध है, क्योंकि इसमें लॉगिन नहीं है। किसी दूसरे डिवाइस से खोलने के लिए, किसी भरोसेमंद नेटवर्क पर `CHESS_TRAINER_BIND=0.0.0.0` सेट करें, और जिन नामों से आप इसे खोलेंगे उन्हें `CHESS_TRAINER_ALLOWED_HOSTS` में लिखें (जैसे `192.168.0.10,chess.lan`): वरना ऐप केवल `localhost` और `127.0.0.1` को जवाब देता है। `CHESS_TRAINER_PORT` पोर्ट बदलता है।
+इसे अपडेट करने के लिए, नीचे के कमांड चलाएँ और फिर उसी फ़ोल्डर में ऊपर वाला `docker run` दोबारा चलाएँ; आपके खेल `./data` में रहते हैं:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+ऐप केवल loopback पर उपलब्ध है, क्योंकि इसमें लॉगिन नहीं है। इसे दूसरे डिवाइसों के लिए केवल किसी भरोसेमंद नेटवर्क पर खोलें, और जिन नामों से आप इसे खोलेंगे उन्हें `CHESS_TRAINER_ALLOWED_HOSTS` में लिखें (जैसे `192.168.0.10,chess.lan`): वरना ऐप केवल `localhost` और `127.0.0.1` को जवाब देता है।
+
+Docker Compose के साथ, `CHESS_TRAINER_BIND` ऐप को नेटवर्क के लिए खोलता है और `CHESS_TRAINER_PORT` पोर्ट बदलता है:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+`docker run` के साथ इन दोनों वेरिएबल का कोई असर नहीं होता: `-p` बदलें, जिसकी पहली संख्या पोर्ट है, और नाम `-e` से दें। अगर कंटेनर पहले से मौजूद है, तो पहले उसे रोककर हटाएँ, जैसे अपडेट में:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **डेस्कटॉप ऐप:** वही ऐप अपनी अलग विंडो में, Docker के बिना, Windows, macOS और Linux के लिए। इसे डाउनलोड और इंस्टॉल करने का तरीक़ा [HOW_TO_INSTALL.hi.md](HOW_TO_INSTALL.hi.md) में है; यह कैसे बनता है, वह [desktop/](desktop/README.md) में है। इसे चलाने का मानक तरीक़ा Docker ही है।
 

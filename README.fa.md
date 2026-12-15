@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-برنامه فقط روی loopback منتشر می‌شود، چون ورود به حساب ندارد. برای باز کردن آن از دستگاهی دیگر، در شبکه‌ای که به آن اعتماد دارید `CHESS_TRAINER_BIND=0.0.0.0` را تنظیم کنید و نام‌هایی را که با آن‌ها برنامه را باز می‌کنید در `CHESS_TRAINER_ALLOWED_HOSTS` بنویسید (مثل `192.168.0.10,chess.lan`): در غیر این صورت برنامه فقط به `localhost` و `127.0.0.1` پاسخ می‌دهد. `CHESS_TRAINER_PORT` درگاه را تغییر می‌دهد.
+برای به‌روزرسانی، دستورهای زیر و سپس همان `docker run` بالا را در همان پوشه اجرا کنید؛ بازی‌هایتان در `./data` می‌مانند:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+برنامه فقط روی loopback منتشر می‌شود، چون ورود به حساب ندارد. آن را فقط در شبکه‌ای که به آن اعتماد دارید برای دستگاه‌های دیگر باز کنید و نام‌هایی را که با آن‌ها برنامه را باز می‌کنید در `CHESS_TRAINER_ALLOWED_HOSTS` بنویسید (مثل `192.168.0.10,chess.lan`): در غیر این صورت برنامه فقط به `localhost` و `127.0.0.1` پاسخ می‌دهد.
+
+با Docker Compose، متغیر `CHESS_TRAINER_BIND` برنامه را به روی شبکه باز می‌کند و `CHESS_TRAINER_PORT` درگاه را تغییر می‌دهد:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+با `docker run` این دو متغیر اثری ندارند: `-p` را تغییر دهید که عدد اولش درگاه است، و نام‌ها را با `-e` بدهید. اگر کانتینر از قبل وجود دارد، ابتدا مانند به‌روزرسانی آن را متوقف و حذف کنید:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **برنامه دسکتاپ:** همان برنامه در پنجره‌ای جداگانه، بدون Docker، برای Windows، macOS و Linux. روش دانلود و نصب آن در [HOW_TO_INSTALL.fa.md](HOW_TO_INSTALL.fa.md) است؛ روش ساخت آن در [desktop/](desktop/README.md). Docker همچنان روش مرجع اجرای آن است.
 

@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Ứng dụng chỉ được phát hành trên loopback, vì nó không có đăng nhập. Để mở từ thiết bị khác, hãy đặt `CHESS_TRAINER_BIND=0.0.0.0` trên một mạng bạn tin cậy, và liệt kê các tên bạn sẽ dùng để mở nó trong `CHESS_TRAINER_ALLOWED_HOSTS` (ví dụ `192.168.0.10,chess.lan`): nếu không, ứng dụng chỉ trả lời `localhost` và `127.0.0.1`. `CHESS_TRAINER_PORT` đổi cổng.
+Để cập nhật, hãy chạy các lệnh dưới đây rồi chạy lại đúng lệnh `docker run` ở trên, trong cùng thư mục; các ván cờ của bạn vẫn nằm trong `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Ứng dụng chỉ được phát hành trên loopback, vì nó không có đăng nhập. Chỉ mở nó cho thiết bị khác trên một mạng bạn tin cậy, và liệt kê các tên bạn sẽ dùng để mở nó trong `CHESS_TRAINER_ALLOWED_HOSTS` (ví dụ `192.168.0.10,chess.lan`): nếu không, ứng dụng chỉ trả lời `localhost` và `127.0.0.1`.
+
+Với Docker Compose, `CHESS_TRAINER_BIND` mở ứng dụng ra mạng và `CHESS_TRAINER_PORT` đổi cổng:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Với `docker run`, hai biến đó không có tác dụng: hãy đổi `-p`, trong đó số đầu tiên là cổng, và truyền các tên bằng `-e`. Nếu container đã tồn tại, hãy dừng và xóa nó trước, như khi cập nhật:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Ứng dụng máy tính:** cùng ứng dụng đó trong cửa sổ riêng, không cần Docker, cho Windows, macOS và Linux. Cách tải và cài đặt có trong [HOW_TO_INSTALL.vi.md](HOW_TO_INSTALL.vi.md); cách xây dựng có trong [desktop/](desktop/README.md). Docker vẫn là cách chạy chuẩn.
 

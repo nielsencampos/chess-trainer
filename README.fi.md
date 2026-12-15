@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Sovellus on julkaistu vain loopbackiin, koska siinä ei ole kirjautumista. Jos haluat avata sen toiselta laitteelta, aseta `CHESS_TRAINER_BIND=0.0.0.0` luotettavassa verkossa ja luettele nimet, joilla avaat sen, muuttujaan `CHESS_TRAINER_ALLOWED_HOSTS` (esimerkiksi `192.168.0.10,chess.lan`): muuten sovellus vastaa vain osoitteisiin `localhost` ja `127.0.0.1`. `CHESS_TRAINER_PORT` vaihtaa portin.
+Päivitä se ajamalla alla olevat komennot ja sitten sama `docker run` kuin yllä samassa kansiossa; pelisi pysyvät hakemistossa `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Sovellus on julkaistu vain loopbackiin, koska siinä ei ole kirjautumista. Avaa se muille laitteille vain luotettavassa verkossa ja luettele nimet, joilla avaat sen, muuttujaan `CHESS_TRAINER_ALLOWED_HOSTS` (esimerkiksi `192.168.0.10,chess.lan`): muuten sovellus vastaa vain osoitteisiin `localhost` ja `127.0.0.1`.
+
+Docker Composessa `CHESS_TRAINER_BIND` avaa sovelluksen verkkoon ja `CHESS_TRAINER_PORT` vaihtaa portin:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Komennossa `docker run` nämä kaksi muuttujaa eivät vaikuta mihinkään: muuta valitsinta `-p`, jonka ensimmäinen luku on portti, ja anna nimet valitsimella `-e`. Jos kontti on jo olemassa, pysäytä ja poista se ensin kuten päivityksessä:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Työpöytäsovellus:** sama sovellus omassa ikkunassaan, ilman Dockeria, Windowsille, macOS:lle ja Linuxille. Lataus- ja asennusohjeet ovat tiedostossa [HOW_TO_INSTALL.fi.md](HOW_TO_INSTALL.fi.md); miten se rakennetaan, kerrotaan hakemistossa [desktop/](desktop/README.md). Docker on edelleen suositeltu tapa.
 
