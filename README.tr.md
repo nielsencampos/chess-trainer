@@ -39,6 +39,13 @@ docker compose up --build
 
 <http://127.0.0.1:8000> adresini açın.
 
+Uygulamayı daha sonra güncellemek için bu komutları aynı klasörde çalıştırın; oyunlarınız `./data` içinde kalır:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Ya da klonlamadan yayımlanmış imajı (amd64 veya arm64) çalıştırın; oyunlarınız `./data` içinde kalır:
 
 ```bash
@@ -107,6 +114,8 @@ Botun kitabı `openings/` içindedir; her açılış ailesi için bir JSON dosya
 Veritabanı, konteynerin UID 1000 olarak yazdığı `./data` içindedir. Yedeklemek için uygulamayı durdurun ve dosyayı kopyalayın. Her hamle oraya kaydedilir; bu yüzden bitmemiş bir oyun, yeniden başlatmadan sonra bile sayfayı tekrar açtığınızda devam eder. Uygulama kapalıyken saatler durur.
 
 ## Stockfish'i güncelleme
+
+Bu bölümdeki komutlar, klonlanmış depo içindir. Yayımlanmış imaj yeni bir Stockfish'i yalnızca uygulamanın yeni bir sürümüyle alır: imajı [Çalıştırma](README.tr.md#çalıştırma) bölümünde gösterildiği gibi güncelleyin.
 
 İmaj, derleme anında Stockfish'in en son resmî sürümünü kullanır. Güncellemek için:
 

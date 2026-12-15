@@ -39,6 +39,13 @@ docker compose up --build
 
 Avaa <http://127.0.0.1:8000>.
 
+Päivitä sovellus myöhemmin ajamalla nämä komennot samassa kansiossa; pelisi pysyvät hakemistossa `./data`:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Tai käynnistä julkaistu image kloonaamatta (amd64 tai arm64); pelisi pysyvät hakemistossa `./data`:
 
 ```bash
@@ -107,6 +114,8 @@ Botin kirja on hakemistossa `openings/`, yksi JSON-tiedosto avausperhettä kohde
 Tietokanta on hakemistossa `./data`, johon kontti kirjoittaa UID:llä 1000. Varmuuskopioi pysäyttämällä sovellus ja kopioimalla tiedosto. Jokainen siirto tallennetaan sinne, joten kesken jäänyt peli jatkuu, kun avaat sivun uudelleen, myös uudelleenkäynnistyksen jälkeen. Kellot pysähtyvät, kun sovellus on suljettu.
 
 ## Stockfishin päivitys
+
+Tämän osion komennot on tarkoitettu kloonatulle repositoriolle. Julkaistu image saa uuden Stockfishin vain sovelluksen uuden version mukana: päivitä se osion [Käynnistys](README.fi.md#käynnistys) ohjeen mukaan.
 
 Image käyttää rakennushetken uusinta virallista Stockfish-julkaisua. Päivitä näin:
 

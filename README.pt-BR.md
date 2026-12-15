@@ -39,6 +39,13 @@ docker compose up --build
 
 Depois abra <http://127.0.0.1:8000>.
 
+Para atualizar o app depois, rode estes comandos na mesma pasta; suas partidas continuam em `./data`:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Ou, sem clonar, rode a imagem publicada (amd64 ou arm64); suas partidas ficam em `./data`:
 
 ```bash
@@ -107,6 +114,8 @@ O livro do bot fica em `openings/`, um arquivo JSON por família de aberturas, c
 O banco fica em `./data`, que o contêiner grava como UID 1000. Para fazer backup, pare o app e copie o arquivo. Todo lance é salvo ali, então uma partida não terminada continua quando você reabre a página, mesmo depois de reiniciar. Os relógios param enquanto o app está fechado.
 
 ## Para atualizar o Stockfish
+
+Os comandos desta seção são para quem clonou o repositório. A imagem publicada só recebe um Stockfish novo com uma versão nova do app: atualize a imagem como mostra a seção [Para rodar](README.pt-BR.md#para-rodar).
 
 A imagem usa a última versão oficial do Stockfish na hora de gerar a imagem. Para atualizar:
 

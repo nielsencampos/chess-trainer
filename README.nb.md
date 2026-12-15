@@ -39,6 +39,13 @@ docker compose up --build
 
 Åpne <http://127.0.0.1:8000>.
 
+For å oppdatere appen senere kjører du disse kommandoene i samme mappe; partiene dine blir i `./data`:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Eller, uten å klone, kjør det publiserte imaget (amd64 eller arm64); partiene dine blir i `./data`:
 
 ```bash
@@ -107,6 +114,8 @@ Botens bok ligger i `openings/`, én JSON-fil per åpningsfamilie, som lastes in
 Databasen ligger i `./data`, som containeren skriver til som UID 1000. Stopp appen og kopier filen for å ta sikkerhetskopi. Hvert trekk lagres der, så et uferdig parti fortsetter når du åpner siden igjen, også etter en omstart. Klokkene står stille mens appen er lukket.
 
 ## Oppdater Stockfish
+
+Kommandoene i denne delen gjelder et klonet repo. Det publiserte imaget får bare en ny Stockfish med en ny versjon av appen: oppdater det som vist i delen [Kjør](README.nb.md#kjør).
 
 Imaget bruker den nyeste offisielle Stockfish-utgaven når det bygges. For å oppdatere:
 

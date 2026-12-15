@@ -39,6 +39,13 @@ docker compose up --build
 
 Buka <http://127.0.0.1:8000>.
 
+Untuk memperbarui aplikasi nanti, jalankan perintah ini di folder yang sama; permainan Anda tetap ada di `./data`:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Atau, tanpa clone, jalankan image yang sudah diterbitkan (amd64 atau arm64); permainan Anda tetap ada di `./data`:
 
 ```bash
@@ -107,6 +114,8 @@ Buku bot ada di `openings/`, satu berkas JSON per keluarga pembukaan, dimuat ke 
 Basis data ada di `./data`, yang ditulis kontainer sebagai UID 1000. Untuk mencadangkannya, hentikan aplikasi dan salin berkasnya. Setiap langkah disimpan di sana, jadi permainan yang belum selesai berlanjut saat Anda membuka halaman lagi, bahkan setelah dimulai ulang. Jam berhenti selama aplikasi ditutup.
 
 ## Memperbarui Stockfish
+
+Perintah di bagian ini berlaku untuk repositori yang sudah di-clone. Image yang diterbitkan hanya mendapat Stockfish baru bersama versi baru aplikasi: perbarui seperti yang ditunjukkan di bagian [Menjalankan](README.id.md#menjalankan).
 
 Image memakai rilis resmi Stockfish terbaru saat build. Untuk memperbarui:
 

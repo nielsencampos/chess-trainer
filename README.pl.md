@@ -39,6 +39,13 @@ docker compose up --build
 
 Otwórz <http://127.0.0.1:8000>.
 
+Aby później zaktualizować aplikację, uruchom te polecenia w tym samym folderze; twoje partie zostają w `./data`:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Albo, bez klonowania, uruchom opublikowany obraz (amd64 lub arm64); twoje partie zostają w `./data`:
 
 ```bash
@@ -107,6 +114,8 @@ Książka bota jest w `openings/`, jeden plik JSON na rodzinę otwarć, ładowan
 Baza danych jest w `./data`, do którego kontener zapisuje jako UID 1000. Aby zrobić kopię zapasową, zatrzymaj aplikację i skopiuj plik. Każde posunięcie jest tam zapisywane, więc niedokończona partia toczy się dalej, gdy znowu otworzysz stronę, nawet po restarcie. Zegary stoją, gdy aplikacja jest zamknięta.
 
 ## Aktualizacja Stockfisha
+
+Polecenia z tej sekcji dotyczą sklonowanego repozytorium. Opublikowany obraz dostaje nowego Stockfisha tylko z nową wersją aplikacji: zaktualizuj go tak, jak pokazano w sekcji [Uruchomienie](README.pl.md#uruchomienie).
 
 Obraz używa najnowszego oficjalnego wydania Stockfisha z chwili budowania. Aby zaktualizować:
 
