@@ -72,7 +72,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 ## 你的对局和变化保存在哪里
 
-你保存的对局、导入的对局和你的变化都在这个文件夹中的一个文件 `chess-trainer.duckdb` 里。该文件夹还存放日志（`chess-trainer.log`）以及 `webview` 中的显示偏好（主题、语言、棋盘）。
+你保存的对局、导入的对局和你的变化都在这个文件夹中的一个文件 `chess-trainer.duckdb` 里。该文件夹还存放日志（`chess-trainer.log`）以及 `webview`（macOS：`~/Library/WebKit/io.github.nielsencampos.chess-trainer`） 中的显示偏好（主题、语言、棋盘）。
 
 | 系统 | 文件夹 |
 |---|---|
@@ -97,7 +97,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 1. 删除程序：
    - **Windows**：**设置** → **应用** → **已安装的应用** → **Chess Trainer** → **卸载**。如果你用的是 zip 文件，删除它的文件夹即可。
-   - **macOS**：把 **Chess Trainer** 从“应用程序”拖到废纸篓。
+   - **macOS**：把 **Chess Trainer** 从“应用程序”拖到废纸篓。显示偏好和窗口缓存会留在 `~/Library/WebKit/io.github.nielsencampos.chess-trainer` 和 `~/Library/Caches/io.github.nielsencampos.chess-trainer` 中：如果需要，也可以删除这两个文件夹。
    - **Linux**：运行 `~/.local/opt/chess-trainer/install.sh --uninstall`。
 2. 只有在你也想删除对局和变化时：删除上面列出的数据文件夹。此操作无法撤销，如果以后可能还需要，请先备份。
 

@@ -72,7 +72,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 ## بازی‌ها و خط‌های شما کجا نگه داشته می‌شوند
 
-بازی‌های ذخیره‌شده، بازی‌های واردشده و خط‌های شما در یک فایل، `chess-trainer.duckdb`، در این پوشه‌اند. این پوشه گزارش (`chess-trainer.log`) و ترجیحات نمایش (پوسته، زبان، صفحه) را هم در `webview` نگه می‌دارد.
+بازی‌های ذخیره‌شده، بازی‌های واردشده و خط‌های شما در یک فایل، `chess-trainer.duckdb`، در این پوشه‌اند. این پوشه گزارش (`chess-trainer.log`) و ترجیحات نمایش (پوسته، زبان، صفحه) را هم در `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`) نگه می‌دارد.
 
 | سیستم | پوشه |
 |---|---|
@@ -97,7 +97,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 1. برنامه را حذف کنید:
    - **Windows:** **Settings** ← **Apps** ← **Installed apps** ← **Chess Trainer** ← **Uninstall**. اگر از zip استفاده کرده‌اید، پوشه آن را پاک کنید.
-   - **macOS:** **Chess Trainer** را از Applications به سطل زباله بکشید.
+   - **macOS:** **Chess Trainer** را از Applications به سطل زباله بکشید. ترجیحات نمایش و حافظه نهان پنجره در `~/Library/WebKit/io.github.nielsencampos.chess-trainer` و `~/Library/Caches/io.github.nielsencampos.chess-trainer` می‌مانند: اگر خواستید این دو پوشه را هم حذف کنید.
    - **Linux:** `~/.local/opt/chess-trainer/install.sh --uninstall` را اجرا کنید.
 2. فقط اگر می‌خواهید بازی‌ها و خط‌هایتان را هم پاک کنید: پوشه داده بالا را حذف کنید. این کار برگشت‌پذیر نیست، پس اگر ممکن است بعداً لازمشان داشته باشید، اول پشتیبان بگیرید.
 

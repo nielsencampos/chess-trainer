@@ -38,7 +38,8 @@ support), Windows, macOS on Apple Silicon and macOS on Intel. On a `v*` tag it u
 to a draft GitHub Release, published by hand:
 
 - `chess-trainer-<tag>-linux-x86_64.tar.gz`: the folder plus `install.sh`, which copies it to
-  `~/.local/opt/chess-trainer` and writes the `.desktop` entry (`--uninstall` removes both).
+  `~/.local/opt/chess-trainer` and writes the `.desktop` entry (`--uninstall` removes both, and
+  the window's cache in `~/.cache/chess-trainer`).
 - `chess-trainer-<tag>-windows-x64-setup.exe`: a per-user installer (Inno Setup,
   `windows/chess-trainer.iss`) into `%LOCALAPPDATA%\Programs\Chess Trainer`, with a Start menu
   entry and an uninstaller that leaves the data alone. CI installs it, runs the smoke check on
@@ -58,7 +59,10 @@ Nothing is signed with a paid certificate, so SmartScreen and Gatekeeper warn on
 
 - Database, log and window storage: the user's data folder (`~/.local/share/chess-trainer` on
   Linux, `~/Library/Application Support/chess-trainer` on macOS, `%LOCALAPPDATA%\chess-trainer`
-  on Windows).
+  on Windows). On macOS the window's storage is not there: WKWebView keeps the screen preferences in
+  `~/Library/WebKit/io.github.nielsencampos.chess-trainer` and its cache in
+  `~/Library/Caches/io.github.nielsencampos.chess-trainer`. On Linux Qt's cache is in
+  `~/.cache/chess-trainer`.
 - `CHESS_TRAINER_PORT`, `CHESS_TRAINER_DB` and `STOCKFISH_PATH` override the defaults.
 - On Linux, `qt_window.py` saves downloads and prints, which pywebview's Qt backend does not do
   with Qt 6. On Windows (WebView2) and macOS (WKWebView) pywebview handles both: a download asks

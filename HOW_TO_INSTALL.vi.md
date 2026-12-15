@@ -72,7 +72,7 @@ Nếu cửa sổ không mở trên màn hình X11, hãy cài gói `libxcb-cursor
 
 ## Nơi lưu các ván cờ và diễn biến của bạn
 
-Các ván đã lưu, ván đã nhập và các diễn biến của bạn nằm trong một tệp duy nhất, `chess-trainer.duckdb`, trong thư mục này. Thư mục cũng chứa nhật ký (`chess-trainer.log`) và tùy chọn hiển thị (giao diện, ngôn ngữ, bàn cờ) trong `webview`.
+Các ván đã lưu, ván đã nhập và các diễn biến của bạn nằm trong một tệp duy nhất, `chess-trainer.duckdb`, trong thư mục này. Thư mục cũng chứa nhật ký (`chess-trainer.log`) và tùy chọn hiển thị (giao diện, ngôn ngữ, bàn cờ) trong `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | Hệ điều hành | Thư mục |
 |---|---|
@@ -97,7 +97,7 @@ Tải phiên bản mới và cài theo cùng cách, thay cho chương trình cũ
 
 1. Gỡ chương trình:
    - **Windows:** **Cài đặt** → **Ứng dụng** → **Ứng dụng đã cài đặt** → **Chess Trainer** → **Gỡ cài đặt**. Nếu bạn dùng tệp zip, hãy xóa thư mục của nó.
-   - **macOS:** kéo **Chess Trainer** từ Ứng dụng vào Thùng rác.
+   - **macOS:** kéo **Chess Trainer** từ Ứng dụng vào Thùng rác. Tùy chọn hiển thị và bộ nhớ đệm của cửa sổ vẫn còn trong `~/Library/WebKit/io.github.nielsencampos.chess-trainer` và `~/Library/Caches/io.github.nielsencampos.chess-trainer`: hãy xóa cả hai thư mục này nếu bạn muốn.
    - **Linux:** chạy `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Chỉ khi bạn cũng muốn xóa các ván cờ và diễn biến: xóa thư mục dữ liệu ở trên. Việc này không thể hoàn tác, nên hãy sao lưu trước nếu sau này bạn có thể cần đến.
 

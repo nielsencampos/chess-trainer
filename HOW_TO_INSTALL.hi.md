@@ -72,7 +72,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 ## आपके खेल और लाइनें कहाँ रखी जाती हैं
 
-आपके सहेजे गए खेल, आयात किए गए खेल और आपकी लाइनें इस फ़ोल्डर में एक ही फ़ाइल `chess-trainer.duckdb` में हैं। फ़ोल्डर में लॉग (`chess-trainer.log`) और स्क्रीन की पसंद (थीम, भाषा, बोर्ड) `webview` में भी रहती हैं।
+आपके सहेजे गए खेल, आयात किए गए खेल और आपकी लाइनें इस फ़ोल्डर में एक ही फ़ाइल `chess-trainer.duckdb` में हैं। फ़ोल्डर में लॉग (`chess-trainer.log`) और स्क्रीन की पसंद (थीम, भाषा, बोर्ड) `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`) में भी रहती हैं।
 
 | सिस्टम | फ़ोल्डर |
 |---|---|
@@ -97,7 +97,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 1. प्रोग्राम हटाएँ:
    - **Windows:** **Settings** → **Apps** → **Installed apps** → **Chess Trainer** → **Uninstall**। अगर आपने zip इस्तेमाल किया था, तो उसका फ़ोल्डर मिटाएँ।
-   - **macOS:** **Chess Trainer** को Applications से Trash में खींचें।
+   - **macOS:** **Chess Trainer** को Applications से Trash में खींचें। स्क्रीन की पसंद और विंडो का कैश `~/Library/WebKit/io.github.nielsencampos.chess-trainer` और `~/Library/Caches/io.github.nielsencampos.chess-trainer` में रह जाते हैं: चाहें तो ये दोनों फ़ोल्डर भी मिटाएँ।
    - **Linux:** `~/.local/opt/chess-trainer/install.sh --uninstall` चलाएँ।
 2. केवल तभी, जब आप अपने खेल और लाइनें भी मिटाना चाहें: ऊपर दिया डेटा फ़ोल्डर मिटाएँ। इसे वापस नहीं किया जा सकता, इसलिए अगर बाद में उनकी ज़रूरत हो सकती है तो पहले बैकअप लें।
 

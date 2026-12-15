@@ -72,7 +72,7 @@ X11 デスクトップでウィンドウが開かない場合は、`libxcb-curso
 
 ## 対局とラインの保存場所
 
-保存した対局、取り込んだ対局、ラインは、このフォルダーの 1 つのファイル `chess-trainer.duckdb` にあります。フォルダーにはログ（`chess-trainer.log`）と、`webview` 内の表示設定（テーマ、言語、盤）もあります。
+保存した対局、取り込んだ対局、ラインは、このフォルダーの 1 つのファイル `chess-trainer.duckdb` にあります。フォルダーにはログ（`chess-trainer.log`）と、`webview`（macOS：`~/Library/WebKit/io.github.nielsencampos.chess-trainer`）内の表示設定（テーマ、言語、盤）もあります。
 
 | システム | フォルダー |
 |---|---|
@@ -97,7 +97,7 @@ X11 デスクトップでウィンドウが開かない場合は、`libxcb-curso
 
 1. プログラムを削除します：
    - **Windows**：**設定** → **アプリ** → **インストールされているアプリ** → **Chess Trainer** → **アンインストール**。zip を使った場合は、そのフォルダーを削除します。
-   - **macOS**：**Chess Trainer** をアプリケーションからゴミ箱にドラッグします。
+   - **macOS**：**Chess Trainer** をアプリケーションからゴミ箱にドラッグします。表示設定とウィンドウのキャッシュは `~/Library/WebKit/io.github.nielsencampos.chess-trainer` と `~/Library/Caches/io.github.nielsencampos.chess-trainer` に残ります。必要なら、この 2 つのフォルダーも削除してください。
    - **Linux：**`~/.local/opt/chess-trainer/install.sh --uninstall` を実行します。
 2. 対局とラインも消したい場合だけ：上記のデータフォルダーを削除します。元に戻せないので、後で必要になりそうならまずバックアップしてください。
 

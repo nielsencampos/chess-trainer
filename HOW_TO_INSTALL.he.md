@@ -72,7 +72,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 ## איפה נשמרים המשחקים והקווים
 
-המשחקים השמורים, המשחקים המיובאים והקווים נמצאים בקובץ אחד, `chess-trainer.duckdb`, בתיקייה הזאת. בתיקייה נמצאים גם היומן (`chess-trainer.log`) והעדפות התצוגה (ערכת נושא, שפה, לוח) ב-`webview`.
+המשחקים השמורים, המשחקים המיובאים והקווים נמצאים בקובץ אחד, `chess-trainer.duckdb`, בתיקייה הזאת. בתיקייה נמצאים גם היומן (`chess-trainer.log`) והעדפות התצוגה (ערכת נושא, שפה, לוח) ב-`webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | מערכת | תיקייה |
 |---|---|
@@ -97,7 +97,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 1. להסיר את התוכנה:
    - **Windows:** **הגדרות** ← **אפליקציות** ← **אפליקציות מותקנות** ← **Chess Trainer** ← **הסר התקנה**. אם השתמשת ב-zip, למחוק את התיקייה שלו.
-   - **macOS:** לגרור את **Chess Trainer** מיישומים לפח.
+   - **macOS:** לגרור את **Chess Trainer** מיישומים לפח. העדפות התצוגה והמטמון של החלון נשארים ב-`~/Library/WebKit/io.github.nielsencampos.chess-trainer` וב-`~/Library/Caches/io.github.nielsencampos.chess-trainer`: אפשר למחוק גם את שתי התיקיות האלה.
    - **Linux:** להריץ `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. רק אם רוצים למחוק גם את המשחקים והקווים: למחוק את תיקיית הנתונים שלמעלה. אי אפשר לבטל את זה, אז כדאי לגבות קודם אם ייתכן שיהיה בהם צורך בהמשך.
 

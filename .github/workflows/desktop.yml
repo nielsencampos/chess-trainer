@@ -112,6 +112,8 @@ jobs:
           codesign --force --deep --sign - "build/dist/Chess Trainer.app"
           codesign --verify --deep --strict "build/dist/Chess Trainer.app"
           uv run --no-project python scripts/desktop_smoke.py "build/dist/Chess Trainer.app/Contents/MacOS/chess-trainer"
+          # The two folders HOW_TO_INSTALL names for a full uninstall.
+          ls -d ~/Library/{WebKit,Caches}/io.github.nielsencampos.chess-trainer
 
       - name: macOS Stockfish report
         if: runner.os == 'macOS' && failure()

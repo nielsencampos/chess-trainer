@@ -72,7 +72,7 @@ Opent het venster niet op een X11-bureaublad, installeer dan het pakket `libxcb-
 
 ## Waar je partijen en lijnen staan
 
-Je opgeslagen partijen, geïmporteerde partijen en je lijnen staan in één bestand, `chess-trainer.duckdb`, in deze map. De map bevat ook het logboek (`chess-trainer.log`) en de weergavevoorkeuren (thema, taal, bord) in `webview`.
+Je opgeslagen partijen, geïmporteerde partijen en je lijnen staan in één bestand, `chess-trainer.duckdb`, in deze map. De map bevat ook het logboek (`chess-trainer.log`) en de weergavevoorkeuren (thema, taal, bord) in `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | Systeem | Map |
 |---|---|
@@ -97,7 +97,7 @@ Download de nieuwe versie en installeer die op dezelfde manier, in plaats van he
 
 1. Verwijder het programma:
    - **Windows:** **Instellingen** → **Apps** → **Geïnstalleerde apps** → **Chess Trainer** → **Verwijderen**. Heb je de zip gebruikt, verwijder dan de map ervan.
-   - **macOS:** sleep **Chess Trainer** van Apps naar de Prullenmand.
+   - **macOS:** sleep **Chess Trainer** van Apps naar de Prullenmand. De weergavevoorkeuren en de cache van het venster blijven in `~/Library/WebKit/io.github.nielsencampos.chess-trainer` en `~/Library/Caches/io.github.nielsencampos.chess-trainer` staan: verwijder ook deze twee mappen als je wilt.
    - **Linux:** voer `~/.local/opt/chess-trainer/install.sh --uninstall` uit.
 2. Alleen als je ook je partijen en lijnen wilt wissen: verwijder de gegevensmap hierboven. Dat kan niet ongedaan worden gemaakt, dus maak eerst een back-up als je ze later misschien nog wilt.
 

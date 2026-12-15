@@ -72,7 +72,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 ## Где хранятся ваши партии и линии
 
-Сохранённые партии, импортированные партии и ваши линии хранятся в одном файле, `chess-trainer.duckdb`, в этой папке. Там же лежат журнал (`chess-trainer.log`) и настройки экрана (тема, язык, доска) в `webview`.
+Сохранённые партии, импортированные партии и ваши линии хранятся в одном файле, `chess-trainer.duckdb`, в этой папке. Там же лежат журнал (`chess-trainer.log`) и настройки экрана (тема, язык, доска) в `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | Система | Папка |
 |---|---|
@@ -97,7 +97,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 1. Удалите программу:
    - **Windows:** **Параметры** → **Приложения** → **Установленные приложения** → **Chess Trainer** → **Удалить**. Если вы пользовались zip-файлом, удалите его папку.
-   - **macOS:** перетащите **Chess Trainer** из «Программ» в Корзину.
+   - **macOS:** перетащите **Chess Trainer** из «Программ» в Корзину. Настройки экрана и кэш окна остаются в `~/Library/WebKit/io.github.nielsencampos.chess-trainer` и `~/Library/Caches/io.github.nielsencampos.chess-trainer`: при желании удалите и эти две папки.
    - **Linux:** выполните `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Только если вы хотите стереть и свои партии и линии: удалите папку данных, указанную выше. Это нельзя отменить, поэтому сначала сделайте резервную копию, если они могут понадобиться позже.
 

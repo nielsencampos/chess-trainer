@@ -72,7 +72,7 @@ If the window does not open on an X11 desktop, install the `libxcb-cursor0` pack
 
 ## Where your games and lines are kept
 
-Your saved games, imported games and your lines are in one file, `chess-trainer.duckdb`, in this folder. The folder also holds the log (`chess-trainer.log`) and the screen preferences (theme, language, board) in `webview`.
+Your saved games, imported games and your lines are in one file, `chess-trainer.duckdb`, in this folder. The folder also holds the log (`chess-trainer.log`) and the screen preferences (theme, language, board) in `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | System | Folder |
 |---|---|

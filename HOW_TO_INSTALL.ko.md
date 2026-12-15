@@ -72,7 +72,7 @@ X11 데스크톱에서 창이 열리지 않으면 `libxcb-cursor0` 패키지를 
 
 ## 대국과 라인이 보관되는 곳
 
-저장한 대국, 가져온 대국, 내 라인은 이 폴더의 파일 하나 `chess-trainer.duckdb`에 있습니다. 이 폴더에는 로그(`chess-trainer.log`)와 `webview` 안의 화면 설정(테마, 언어, 체스판)도 있습니다.
+저장한 대국, 가져온 대국, 내 라인은 이 폴더의 파일 하나 `chess-trainer.duckdb`에 있습니다. 이 폴더에는 로그(`chess-trainer.log`)와 `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`) 안의 화면 설정(테마, 언어, 체스판)도 있습니다.
 
 | 시스템 | 폴더 |
 |---|---|
@@ -97,7 +97,7 @@ X11 데스크톱에서 창이 열리지 않으면 `libxcb-cursor0` 패키지를 
 
 1. 프로그램을 지우세요:
    - **Windows:** **설정** → **앱** → **설치된 앱** → **Chess Trainer** → **제거**. zip을 썼다면 그 폴더를 지우세요.
-   - **macOS:** **Chess Trainer**를 응용 프로그램에서 휴지통으로 드래그하세요.
+   - **macOS:** **Chess Trainer**를 응용 프로그램에서 휴지통으로 드래그하세요. 화면 설정과 창의 캐시는 `~/Library/WebKit/io.github.nielsencampos.chess-trainer` 및 `~/Library/Caches/io.github.nielsencampos.chess-trainer`에 남습니다. 원하면 이 두 폴더도 지우세요.
    - **Linux:** `~/.local/opt/chess-trainer/install.sh --uninstall`을 실행하세요.
 2. 대국과 라인도 지우고 싶을 때만: 위의 데이터 폴더를 지우세요. 되돌릴 수 없으니 나중에 필요할 수도 있다면 먼저 백업하세요.
 

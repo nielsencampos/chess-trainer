@@ -72,7 +72,7 @@ Pencere bir X11 masaüstünde açılmazsa `libxcb-cursor0` paketini kurun (örne
 
 ## Oyunlarınızın ve hatlarınızın saklandığı yer
 
-Kayıtlı oyunlarınız, içe aktarılan oyunlar ve hatlarınız bu klasördeki tek bir dosyadadır: `chess-trainer.duckdb`. Klasör ayrıca günlüğü (`chess-trainer.log`) ve ekran tercihlerini (tema, dil, tahta) `webview` içinde tutar.
+Kayıtlı oyunlarınız, içe aktarılan oyunlar ve hatlarınız bu klasördeki tek bir dosyadadır: `chess-trainer.duckdb`. Klasör ayrıca günlüğü (`chess-trainer.log`) ve ekran tercihlerini (tema, dil, tahta) `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`) içinde tutar.
 
 | Sistem | Klasör |
 |---|---|
@@ -97,7 +97,7 @@ Yeni sürümü indirin ve eski programın yerine aynı şekilde kurun (Windows: 
 
 1. Programı kaldırın:
    - **Windows:** **Ayarlar** → **Uygulamalar** → **Yüklü uygulamalar** → **Chess Trainer** → **Kaldır**. Zip dosyasını kullandıysanız onun klasörünü silin.
-   - **macOS:** **Chess Trainer**'ı Uygulamalar'dan Çöp Sepeti'ne sürükleyin.
+   - **macOS:** **Chess Trainer**'ı Uygulamalar'dan Çöp Sepeti'ne sürükleyin. Ekran tercihleri ve pencerenin önbelleği `~/Library/WebKit/io.github.nielsencampos.chess-trainer` ve `~/Library/Caches/io.github.nielsencampos.chess-trainer` içinde kalır: isterseniz bu iki klasörü de silin.
    - **Linux:** `~/.local/opt/chess-trainer/install.sh --uninstall` çalıştırın.
 2. Yalnızca oyunlarınızı ve hatlarınızı da silmek istiyorsanız: yukarıda belirtilen veri klasörünü silin. Bu geri alınamaz; daha sonra isteyebilecekseniz önce yedek alın.
 

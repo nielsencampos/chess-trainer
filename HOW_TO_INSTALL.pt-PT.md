@@ -72,7 +72,7 @@ Se a janela não abrir num ambiente de trabalho X11, instale o pacote `libxcb-cu
 
 ## Onde ficam as suas partidas e linhas
 
-As partidas guardadas, as importadas e as suas linhas estão num único ficheiro, `chess-trainer.duckdb`, nesta pasta. A pasta tem também o registo (`chess-trainer.log`) e as preferências de ecrã (tema, idioma, tabuleiro) em `webview`.
+As partidas guardadas, as importadas e as suas linhas estão num único ficheiro, `chess-trainer.duckdb`, nesta pasta. A pasta tem também o registo (`chess-trainer.log`) e as preferências de ecrã (tema, idioma, tabuleiro) em `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | Sistema | Pasta |
 |---|---|
@@ -97,7 +97,7 @@ Transfira a nova versão e instale-a da mesma forma, substituindo o programa ant
 
 1. Remova o programa:
    - **Windows:** **Definições** → **Aplicações** → **Aplicações instaladas** → **Chess Trainer** → **Desinstalar**. Se usou o zip, apague a pasta dele.
-   - **macOS:** arraste o **Chess Trainer** de Aplicações para o Lixo.
+   - **macOS:** arraste o **Chess Trainer** de Aplicações para o Lixo. As preferências de ecrã e os ficheiros temporários da janela ficam em `~/Library/WebKit/io.github.nielsencampos.chess-trainer` e `~/Library/Caches/io.github.nielsencampos.chess-trainer`: se quiser, apague também as duas pastas.
    - **Linux:** execute `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Só se quiser apagar também as suas partidas e linhas: apague a pasta de dados indicada acima. Não é possível anular, por isso faça antes uma cópia de segurança se as puder querer mais tarde.
 

@@ -72,7 +72,7 @@ Hvis vinduet ikke åbner på et X11-skrivebord, så installer pakken `libxcb-cur
 
 ## Hvor dine partier og varianter gemmes
 
-Dine gemte partier, importerede partier og dine varianter ligger i én fil, `chess-trainer.duckdb`, i denne mappe. Mappen indeholder også loggen (`chess-trainer.log`) og visningsindstillingerne (tema, sprog, bræt) i `webview`.
+Dine gemte partier, importerede partier og dine varianter ligger i én fil, `chess-trainer.duckdb`, i denne mappe. Mappen indeholder også loggen (`chess-trainer.log`) og visningsindstillingerne (tema, sprog, bræt) i `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | System | Mappe |
 |---|---|
@@ -97,7 +97,7 @@ Hent den nye version, og installer den på samme måde i stedet for det gamle pr
 
 1. Fjern programmet:
    - **Windows:** **Indstillinger** → **Apps** → **Installerede apps** → **Chess Trainer** → **Fjern**. Brugte du zip-filen, så slet dens mappe.
-   - **macOS:** træk **Chess Trainer** fra Programmer til papirkurven.
+   - **macOS:** træk **Chess Trainer** fra Programmer til papirkurven. Visningsindstillingerne og vinduets cache bliver liggende i `~/Library/WebKit/io.github.nielsencampos.chess-trainer` og `~/Library/Caches/io.github.nielsencampos.chess-trainer`: slet også de to mapper, hvis du vil.
    - **Linux:** kør `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Kun hvis du også vil slette dine partier og varianter: slet datamappen ovenfor. Det kan ikke fortrydes, så tag en sikkerhedskopi først, hvis du måske vil have dem senere.
 

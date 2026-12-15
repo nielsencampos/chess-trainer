@@ -72,7 +72,7 @@ If the window does not open on an X11 desktop, install the `libxcb-cursor0` pack
 
 ## Where your games and lines are kept
 
-Your saved games, imported games and your lines are in one file, `chess-trainer.duckdb`, in this folder. The folder also holds the log (`chess-trainer.log`) and the screen preferences (theme, language, board) in `webview`.
+Your saved games, imported games and your lines are in one file, `chess-trainer.duckdb`, in this folder. The folder also holds the log (`chess-trainer.log`) and the screen preferences (theme, language, board) in `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | System | Folder |
 |---|---|
@@ -97,7 +97,7 @@ Download the new version and install it the same way, replacing the old program 
 
 1. Remove the program:
    - **Windows:** **Settings** → **Apps** → **Installed apps** → **Chess Trainer** → **Uninstall**. If you used the zip instead, delete its folder.
-   - **macOS:** drag **Chess Trainer** from Applications to the Trash.
+   - **macOS:** drag **Chess Trainer** from Applications to the Trash. The screen preferences and the window's cache stay in `~/Library/WebKit/io.github.nielsencampos.chess-trainer` and `~/Library/Caches/io.github.nielsencampos.chess-trainer`: delete these two folders too if you want.
    - **Linux:** run `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Only if you also want to erase your games and lines: delete the data folder listed above. This cannot be undone, so make a backup first if you may want them later.
 

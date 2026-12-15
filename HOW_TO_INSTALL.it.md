@@ -72,7 +72,7 @@ Se la finestra non si apre su un desktop X11, installa il pacchetto `libxcb-curs
 
 ## Dove sono conservate le tue partite e linee
 
-Le partite salvate, quelle importate e le tue linee sono in un unico file, `chess-trainer.duckdb`, in questa cartella. La cartella contiene anche il log (`chess-trainer.log`) e le preferenze di visualizzazione (tema, lingua, scacchiera) in `webview`.
+Le partite salvate, quelle importate e le tue linee sono in un unico file, `chess-trainer.duckdb`, in questa cartella. La cartella contiene anche il log (`chess-trainer.log`) e le preferenze di visualizzazione (tema, lingua, scacchiera) in `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | Sistema | Cartella |
 |---|---|
@@ -97,7 +97,7 @@ Scarica la nuova versione e installala allo stesso modo, al posto del vecchio pr
 
 1. Rimuovi il programma:
    - **Windows:** **Impostazioni** → **App** → **App installate** → **Chess Trainer** → **Disinstalla**. Se hai usato lo zip, elimina la sua cartella.
-   - **macOS:** trascina **Chess Trainer** da Applicazioni nel Cestino.
+   - **macOS:** trascina **Chess Trainer** da Applicazioni nel Cestino. Le preferenze di visualizzazione e i file temporanei della finestra restano in `~/Library/WebKit/io.github.nielsencampos.chess-trainer` e `~/Library/Caches/io.github.nielsencampos.chess-trainer`: elimina anche queste due cartelle, se vuoi.
    - **Linux:** esegui `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Solo se vuoi cancellare anche le tue partite e linee: elimina la cartella dei dati indicata sopra. Non si può annullare, quindi fai prima un backup se pensi di volerle in futuro.
 
