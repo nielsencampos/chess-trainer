@@ -62,6 +62,14 @@ UNUSED_QT = re.compile(
 a.binaries = [b for b in a.binaries if not UNUSED_QT.search(b[0].replace("\\", "/"))]
 a.datas = [d for d in a.datas if not UNUSED_QT.search(d[0].replace("\\", "/"))]
 
+# Linux takes these from the system, as its video driver does. The build system's are older than a
+# newer distribution's driver needs: next to the bundled libstdc++ (Ubuntu 22.04) Ubuntu 26.04's Mesa
+# did not load, for lack of GLIBCXX_3.4.31, and the app aborted before its window opened (1.0.1).
+# The bundled libgbm did not work with that Mesa either, so the window drew without the GPU.
+SYSTEM_LIBS = {"libstdc++.so.6", "libgcc_s.so.1", "libgbm.so.1"}
+if sys.platform == "linux":
+    a.binaries = [b for b in a.binaries if Path(b[0]).name not in SYSTEM_LIBS]
+
 pyz = PYZ(a.pure)
 exe = EXE(
     pyz,

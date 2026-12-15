@@ -23,6 +23,10 @@ build/dist/chess-trainer/chess-trainer
 The result is a folder of about 625 MB on Linux, most of it Qt WebEngine (the window's browser
 engine), Stockfish and DuckDB. On macOS PyInstaller also makes `build/dist/Chess Trainer.app`.
 
+On Linux the package leaves out `libstdc++`, `libgcc_s` and `libgbm`: the video driver needs the
+system's own, which may be newer than the build system's (`SYSTEM_LIBS` in the spec). A build made on
+your machine does not show this problem; the CI package on a newer distribution does.
+
 On macOS, where nobody here can try it by hand, CI also runs `scripts/desktop_webview_check.py`:
 from source, it exports a PGN and prints the Scoresheet in the real WKWebView window, with only the
 save and print panels replaced (by a fixed path and a print to PDF), and checks the files. The PGN
