@@ -14,6 +14,8 @@
 
 Avausvalmentaja, jota käytät omalla koneellasi: botti pelaa repertuaariasi, Stockfish jatkaa, kun teoria loppuu, ja jokainen peli tallennetaan läpikäyntiä varten. Oikeat kellot, Chess960, tuonti PGN:stä, Chess.comista ja Lichessistä. Monikielinen. Docker tai työpöytäsovellus, ilman tiliä. Toimii Linuxissa, Windowsissa ja macOS:ssä (amd64 tai arm64) ilman internetiä pelaamiseen.
 
+Kuvitettu opas ja projektin tarina ovat myös verkossa, [projektin sivustolla](https://nielsencampos.github.io/chess-trainer/fi/).
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

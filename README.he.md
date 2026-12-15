@@ -14,6 +14,8 @@
 
 מאמן פתיחות שרץ על המחשב שלך: בוט משחק את הרפרטואר שלך, Stockfish ממשיך כשהתאוריה נגמרת, וכל משחק נשמר לסקירה. שעונים אמיתיים, Chess960, ייבוא מ-PGN,‏ Chess.com ו-Lichess. רב-לשוני. Docker או אפליקציית שולחן עבודה, בלי חשבון. עובד על Linux,‏ Windows ו-macOS (amd64 או arm64), בלי צורך באינטרנט כדי לשחק.
 
+המדריך, עם תמונות, וסיפור הפרויקט נמצאים גם ברשת, ב[אתר הפרויקט](https://nielsencampos.github.io/chess-trainer/he/).
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

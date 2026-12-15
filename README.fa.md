@@ -14,6 +14,8 @@
 
 مربی گشایش که روی رایانه خودتان اجرا می‌شود: یک ربات رپرتوار شما را بازی می‌کند، وقتی نظریه تمام شود Stockfish ادامه می‌دهد، و هر بازی برای مرور ذخیره می‌شود. ساعت واقعی، Chess960، وارد کردن از PGN، Chess.com و Lichess. چندزبانه. Docker یا برنامه دسکتاپ، بدون حساب کاربری. روی Linux،‏ Windows و macOS (amd64 یا arm64) کار می‌کند، بدون نیاز به اینترنت برای بازی.
 
+راهنما، با تصویر، و داستان پروژه به‌صورت آنلاین نیز در [سایت پروژه](https://nielsencampos.github.io/chess-trainer/fa/) هست.
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

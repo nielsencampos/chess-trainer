@@ -14,6 +14,8 @@
 
 Тренажёр дебютов на вашем собственном компьютере: бот играет ваш репертуар, Stockfish вступает в игру, когда заканчивается теория, и каждая партия сохраняется для разбора. Настоящие часы, Chess960, импорт из PGN, Chess.com и Lichess. Многоязычный. Docker или настольное приложение, без учётной записи. Работает на Linux, Windows и macOS (amd64 или arm64), без интернета для игры.
 
+Руководство с картинками и история проекта есть и в интернете, на [сайте проекта](https://nielsencampos.github.io/chess-trainer/ru/).
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

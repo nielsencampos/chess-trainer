@@ -1,6 +1,7 @@
 {
   "readme.logo": "Chess Trainer 标志：四个棋盘格，上面有 C、T、一支笔和一个钟",
   "readme.intro": "在你自己的电脑上使用的开局训练器：机器人按你的开局库走棋，理论走完后由 Stockfish 接手，每盘对局都会保存以便复盘。真实棋钟、Chess960，可从 PGN、Chess.com 和 Lichess 导入。支持多种语言。Docker 或桌面应用，无需账号。可在 Linux、Windows 和 macOS（amd64 或 arm64）上运行，下棋无需联网。",
+  "readme.site": "带图片的指南和项目的故事也可以在线阅读，见[项目网站]({site})。",
   "readme.reviewed": "只有美式英语、巴西葡萄牙语和拉丁美洲西班牙语经过审校。其他所有语言（包括英式英语）都是机器翻译，未经审校。欢迎指正：请提交 [Translation fix issue]({fix})。",
   "readme.run.title": "运行",
   "readme.run.needs": "你需要带 Compose 的 Docker。",
