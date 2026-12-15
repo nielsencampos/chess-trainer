@@ -70,6 +70,35 @@ Rules that are easy to break:
 - User-facing text goes through i18n (web/i18n, i18n/docs), with en-US as the only fallback. A
   machine-made translation says it is unreviewed (brief §8).
 
+Publishing the site (https://nielsencampos.github.io/chess-trainer/):
+- It is a copy of Help and About in every language: web/index.html, web/i18n and web/help, through
+  scripts/build_site.py. It has no text of its own, and its HTML is not committed.
+- .github/workflows/pages.yml publishes it on every merge to main that changes its content, generator
+  or workflow: nothing to run. By hand: gh workflow run pages.yml --ref main.
+- After changing Help or About: uv run python scripts/help_docs.py. After a visible UI change, make
+  the Help pictures again (scripts/help_media.py). After a README or install guide string:
+  uv run python scripts/readme_docs.py. To look at the site first, see CLAUDE.md.
+
+Releasing version X.Y.Z (each step only when I ask for it):
+1. On a branch from an up-to-date main, change the version in app/__init__.py, pyproject.toml,
+   uv.lock (uv lock), .github/ISSUE_TEMPLATE/bug-report.yml (its example) and
+   desktop/windows/chess-trainer.iss (the command in its header). The release workflows stop if the
+   tag differs from the first two.
+2. Make the Help pictures again, in every language, against a freshly built image and an empty
+   database, and look at them. Without a volume the container starts with a new database:
+     docker compose down && docker build --pull -t chess-trainer:local .
+     docker run --rm -d --name help-media -p 127.0.0.1:8000:8000 chess-trainer:local
+     uv run python scripts/help_media.py --base-url http://127.0.0.1:8000
+     docker stop help-media
+3. Run every check under Testing, then commit, push and open the PR.
+4. After the merge, check that main has it and its CI passed, then push the tag: git tag vX.Y.Z
+   origin/main && git push origin vX.Y.Z. desktop.yml builds the Windows, macOS and Linux packages into
+   a draft Release, and image.yml publishes the amd64 and arm64 image to ghcr.io, as X.Y.Z, X.Y
+   and latest.
+5. Check that the draft has every package and SHA256SUMS, that the image runs with the new version
+   (/api/health), and that the site is up to date.
+6. Write the release notes in the draft. I publish it, as Latest.
+
 Open work: the open issues on GitHub (gh issue list) and the delivery phases in the brief (§12). Check them
 before relying on anything else.
 

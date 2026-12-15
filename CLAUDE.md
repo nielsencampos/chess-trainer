@@ -42,6 +42,8 @@ E2E_BASE_URL=http://127.0.0.1:8000 uv run pytest -m e2e   # Playwright, desktop
 uv run python scripts/help_media.py                       # Help pictures, after a visible UI change
 uv run python scripts/help_docs.py                        # docs/HELP*.md, after a Help text change
 uv run python scripts/readme_docs.py                      # README*.md, HOW_TO_INSTALL*.md, after an i18n/docs change
+uv run python scripts/build_site.py                        # the GitHub Pages site, into build/site
+python3 -m http.server 8080 -d build/site -b 127.0.0.1     # look at it: http://127.0.0.1:8080
 ```
 
 Before calling UI work done, test it in a browser at 1280x720 and state what was tested. HD is
@@ -52,7 +54,8 @@ the smallest supported screen, and mobile is out of scope.
 - Code, identifiers, comments, commits and docs are in English.
 - User-facing text goes through i18n: `web/i18n/{locale}.json` keys, never hard-coded strings. The
   README and the install guide are generated from `i18n/docs/` in every language, and `docs/HELP*.md` and
-  `docs/ABOUT*.md` from the Help and About strings; edit those, not the `.md`.
+  `docs/ABOUT*.md` from the Help and About strings; edit those, not the `.md`. The GitHub Pages site is built from
+  the same Help and About (`scripts/build_site.py`, brief §8) and has no text of its own.
   Per-locale settings live in `i18n/locales.toml`, chess terms in `i18n/glossary/`, and where each
   localized opening name came from in `i18n/names/` (brief §8). The fallback is always `en-US`.
 - PGN, imports, stored moves and `openings/*.json` are always English SAN, in every language. The
