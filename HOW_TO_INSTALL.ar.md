@@ -72,7 +72,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 ## أين تُحفظ مبارياتك وخطوطك
 
-مبارياتك المحفوظة والمستوردة وخطوطك في ملف واحد، `chess-trainer.duckdb`، في هذا المجلد. ويضم المجلد أيضًا السجل (`chess-trainer.log`) وتفضيلات العرض (السمة واللغة والرقعة) في `webview`.
+مبارياتك المحفوظة والمستوردة وخطوطك في ملف واحد، `chess-trainer.duckdb`، في هذا المجلد. ويضم المجلد أيضًا السجل (`chess-trainer.log`) وتفضيلات العرض (السمة واللغة والرقعة) في `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | النظام | المجلد |
 |---|---|
@@ -97,7 +97,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 1. أزل البرنامج:
    - **Windows:** **الإعدادات** ← **التطبيقات** ← **التطبيقات المثبتة** ← **Chess Trainer** ← **إلغاء التثبيت**. إن استخدمت ملف zip، فاحذف مجلده.
-   - **macOS:** اسحب **Chess Trainer** من التطبيقات إلى سلة المهملات.
+   - **macOS:** اسحب **Chess Trainer** من التطبيقات إلى سلة المهملات. تبقى تفضيلات العرض وذاكرة التخزين المؤقت للنافذة في `~/Library/WebKit/io.github.nielsencampos.chess-trainer` و `~/Library/Caches/io.github.nielsencampos.chess-trainer`: احذف هذين المجلدين أيضًا إن أردت.
    - **Linux:** شغّل `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. فقط إن أردت أيضًا محو مبارياتك وخطوطك: احذف مجلد البيانات المذكور أعلاه. لا يمكن التراجع عن ذلك، فخذ نسخة احتياطية أولًا إن كنت قد تحتاج إليها لاحقًا.
 

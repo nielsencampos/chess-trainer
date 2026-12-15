@@ -72,7 +72,7 @@ Jika jendela tidak terbuka di desktop X11, pasang paket `libxcb-cursor0` (misaln
 
 ## Tempat permainan dan lini Anda disimpan
 
-Permainan tersimpan, permainan impor, dan lini Anda ada dalam satu berkas, `chess-trainer.duckdb`, di folder ini. Folder ini juga menyimpan log (`chess-trainer.log`) dan preferensi tampilan (tema, bahasa, papan) di `webview`.
+Permainan tersimpan, permainan impor, dan lini Anda ada dalam satu berkas, `chess-trainer.duckdb`, di folder ini. Folder ini juga menyimpan log (`chess-trainer.log`) dan preferensi tampilan (tema, bahasa, papan) di `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | Sistem | Folder |
 |---|---|
@@ -97,7 +97,7 @@ Unduh versi baru dan pasang dengan cara yang sama, menggantikan program lama (Wi
 
 1. Hapus program:
    - **Windows:** **Pengaturan** → **Aplikasi** → **Aplikasi yang diinstal** → **Chess Trainer** → **Hapus instalan**. Jika Anda memakai zip, hapus foldernya.
-   - **macOS:** seret **Chess Trainer** dari Aplikasi ke Tempat Sampah.
+   - **macOS:** seret **Chess Trainer** dari Aplikasi ke Tempat Sampah. Preferensi tampilan dan cache jendela tetap ada di `~/Library/WebKit/io.github.nielsencampos.chess-trainer` dan `~/Library/Caches/io.github.nielsencampos.chess-trainer`: hapus juga kedua folder ini jika Anda mau.
    - **Linux:** jalankan `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Hanya jika Anda juga ingin menghapus permainan dan lini Anda: hapus folder data di atas. Ini tidak bisa dibatalkan, jadi buat cadangan dulu jika mungkin Anda menginginkannya nanti.
 

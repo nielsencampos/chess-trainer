@@ -72,7 +72,7 @@ xattr -dr com.apple.quarantine "/Applications/Chess Trainer.app"
 
 ## Wo deine Partien und Abspiele liegen
 
-Deine gespeicherten Partien, importierten Partien und deine Abspiele liegen in einer Datei, `chess-trainer.duckdb`, in diesem Ordner. Dort liegen auch das Protokoll (`chess-trainer.log`) und die Anzeigeeinstellungen (Design, Sprache, Brett) in `webview`.
+Deine gespeicherten Partien, importierten Partien und deine Abspiele liegen in einer Datei, `chess-trainer.duckdb`, in diesem Ordner. Dort liegen auch das Protokoll (`chess-trainer.log`) und die Anzeigeeinstellungen (Design, Sprache, Brett) in `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | System | Ordner |
 |---|---|
@@ -97,7 +97,7 @@ Lade die neue Version herunter und installiere sie genauso, anstelle des alten P
 
 1. Entferne das Programm:
    - **Windows:** **Einstellungen** → **Apps** → **Installierte Apps** → **Chess Trainer** → **Deinstallieren**. Hast du stattdessen die ZIP-Datei benutzt, lösche ihren Ordner.
-   - **macOS:** Zieh **Chess Trainer** aus Programme in den Papierkorb.
+   - **macOS:** Zieh **Chess Trainer** aus Programme in den Papierkorb. Die Anzeigeeinstellungen und der Cache des Fensters bleiben in `~/Library/WebKit/io.github.nielsencampos.chess-trainer` und `~/Library/Caches/io.github.nielsencampos.chess-trainer`: Lösche auch diese beiden Ordner, wenn du willst.
    - **Linux:** Führe `~/.local/opt/chess-trainer/install.sh --uninstall` aus.
 2. Nur wenn du auch deine Partien und Abspiele löschen willst: Lösche den Datenordner von oben. Das lässt sich nicht rückgängig machen, also mach vorher ein Backup, falls du sie später noch willst.
 

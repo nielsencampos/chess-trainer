@@ -72,7 +72,7 @@ Om fönstret inte öppnas på ett X11-skrivbord, installera paketet `libxcb-curs
 
 ## Var dina partier och varianter sparas
 
-Dina sparade partier, importerade partier och dina varianter ligger i en enda fil, `chess-trainer.duckdb`, i den här mappen. Mappen innehåller också loggen (`chess-trainer.log`) och visningsinställningarna (tema, språk, bräde) i `webview`.
+Dina sparade partier, importerade partier och dina varianter ligger i en enda fil, `chess-trainer.duckdb`, i den här mappen. Mappen innehåller också loggen (`chess-trainer.log`) och visningsinställningarna (tema, språk, bräde) i `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | System | Mapp |
 |---|---|
@@ -97,7 +97,7 @@ Ladda ner den nya versionen och installera den på samma sätt, i stället för 
 
 1. Ta bort programmet:
    - **Windows:** **Inställningar** → **Appar** → **Installerade appar** → **Chess Trainer** → **Avinstallera**. Om du använde zip-filen, ta bort dess mapp.
-   - **macOS:** dra **Chess Trainer** från Program till papperskorgen.
+   - **macOS:** dra **Chess Trainer** från Program till papperskorgen. Visningsinställningarna och fönstrets cache ligger kvar i `~/Library/WebKit/io.github.nielsencampos.chess-trainer` och `~/Library/Caches/io.github.nielsencampos.chess-trainer`: ta bort även de två mapparna om du vill.
    - **Linux:** kör `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Bara om du även vill radera dina partier och varianter: ta bort datamappen ovan. Det går inte att ångra, så säkerhetskopiera först om du kanske vill ha dem senare.
 

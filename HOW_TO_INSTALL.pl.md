@@ -72,7 +72,7 @@ Jeśli okno nie otwiera się na pulpicie X11, zainstaluj pakiet `libxcb-cursor0`
 
 ## Gdzie są przechowywane twoje partie i linie
 
-Zapisane partie, zaimportowane partie i twoje linie są w jednym pliku, `chess-trainer.duckdb`, w tym folderze. Folder zawiera też dziennik (`chess-trainer.log`) i preferencje wyświetlania (motyw, język, szachownica) w `webview`.
+Zapisane partie, zaimportowane partie i twoje linie są w jednym pliku, `chess-trainer.duckdb`, w tym folderze. Folder zawiera też dziennik (`chess-trainer.log`) i preferencje wyświetlania (motyw, język, szachownica) w `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | System | Folder |
 |---|---|
@@ -97,7 +97,7 @@ Pobierz nową wersję i zainstaluj ją tak samo, w miejsce starego programu (Win
 
 1. Usuń program:
    - **Windows:** **Ustawienia** → **Aplikacje** → **Zainstalowane aplikacje** → **Chess Trainer** → **Odinstaluj**. Jeśli używałeś pliku zip, usuń jego folder.
-   - **macOS:** przeciągnij **Chess Trainer** z Aplikacji do Kosza.
+   - **macOS:** przeciągnij **Chess Trainer** z Aplikacji do Kosza. Preferencje wyświetlania i pamięć podręczna okna zostają w `~/Library/WebKit/io.github.nielsencampos.chess-trainer` i `~/Library/Caches/io.github.nielsencampos.chess-trainer`: jeśli chcesz, usuń też te dwa foldery.
    - **Linux:** uruchom `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Tylko jeśli chcesz też skasować swoje partie i linie: usuń folder danych podany wyżej. Tego nie da się cofnąć, więc najpierw zrób kopię zapasową, jeśli mogą ci się później przydać.
 

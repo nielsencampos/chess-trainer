@@ -72,7 +72,7 @@ Jos ikkuna ei aukea X11-työpöydällä, asenna paketti `libxcb-cursor0` (esimer
 
 ## Missä pelisi ja linjasi säilytetään
 
-Tallennetut pelisi, tuodut pelit ja linjasi ovat yhdessä tiedostossa, `chess-trainer.duckdb`, tässä kansiossa. Kansiossa ovat myös loki (`chess-trainer.log`) ja näyttöasetukset (teema, kieli, lauta) hakemistossa `webview`.
+Tallennetut pelisi, tuodut pelit ja linjasi ovat yhdessä tiedostossa, `chess-trainer.duckdb`, tässä kansiossa. Kansiossa ovat myös loki (`chess-trainer.log`) ja näyttöasetukset (teema, kieli, lauta) hakemistossa `webview` (macOS: `~/Library/WebKit/io.github.nielsencampos.chess-trainer`).
 
 | Järjestelmä | Kansio |
 |---|---|
@@ -97,7 +97,7 @@ Lataa uusi versio ja asenna se samalla tavalla vanhan ohjelman tilalle (Windows:
 
 1. Poista ohjelma:
    - **Windows:** **Asetukset** → **Sovellukset** → **Asennetut sovellukset** → **Chess Trainer** → **Poista asennus**. Jos käytit zip-tiedostoa, poista sen kansio.
-   - **macOS:** vedä **Chess Trainer** Ohjelmat-kansiosta Roskakoriin.
+   - **macOS:** vedä **Chess Trainer** Ohjelmat-kansiosta Roskakoriin. Näyttöasetukset ja ikkunan välimuisti jäävät kansioihin `~/Library/WebKit/io.github.nielsencampos.chess-trainer` ja `~/Library/Caches/io.github.nielsencampos.chess-trainer`: poista halutessasi myös nämä kaksi kansiota.
    - **Linux:** aja `~/.local/opt/chess-trainer/install.sh --uninstall`.
 2. Vain jos haluat poistaa myös pelisi ja linjasi: poista yllä mainittu datakansio. Sitä ei voi perua, joten tee ensin varmuuskopio, jos saatat tarvita niitä myöhemmin.
 
