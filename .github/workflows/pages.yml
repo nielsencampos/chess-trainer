@@ -1,0 +1,56 @@
+name: Pages
+
+# Builds the GitHub Pages site (https://nielsencampos.github.io/chess-trainer/), a copy of the
+# app's Help and About pages in every language (scripts/build_site.py), and publishes it from main.
+# It runs only when something the site is made of changes. A pull request builds it without
+# publishing; ci.yml tests the generator on every pull request.
+on:
+  push:
+    branches: [main]
+    paths: &site
+      - web/index.html
+      - web/i18n/**
+      - web/help/**
+      - web/css/**
+      - web/fonts/**
+      - web/logo.*
+      - i18n/locales.toml
+      - app/locales.py
+      - scripts/help_docs.py
+      - scripts/build_site.py
+      - site/**
+      - .github/workflows/pages.yml
+  pull_request:
+    paths: *site
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the site
+        run: python3 scripts/build_site.py  # the standard library is enough
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: build/site
+
+  deploy:
+    if: github.ref == 'refs/heads/main'  # never from a pull request or another branch
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency: pages
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
