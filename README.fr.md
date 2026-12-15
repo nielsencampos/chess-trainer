@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-L'application n'est publiée qu'en loopback, car elle n'a pas de connexion. Pour y accéder depuis un autre appareil, définissez `CHESS_TRAINER_BIND=0.0.0.0`, sur un réseau de confiance, et indiquez dans `CHESS_TRAINER_ALLOWED_HOSTS` les noms par lesquels vous l'ouvrirez (comme `192.168.0.10,chess.lan`) : sinon, l'application ne répond qu'à `localhost` et `127.0.0.1`. `CHESS_TRAINER_PORT` change le port.
+Pour la mettre à jour, exécutez les commandes ci-dessous, puis le même `docker run` que plus haut, dans le même dossier ; vos parties restent dans `./data` :
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+L'application n'est publiée qu'en loopback, car elle n'a pas de connexion. Ne l'ouvrez à d'autres appareils que sur un réseau de confiance, et indiquez dans `CHESS_TRAINER_ALLOWED_HOSTS` les noms par lesquels vous l'ouvrirez (comme `192.168.0.10,chess.lan`) : sinon, l'application ne répond qu'à `localhost` et `127.0.0.1`.
+
+Avec Docker Compose, `CHESS_TRAINER_BIND` ouvre l'application au réseau et `CHESS_TRAINER_PORT` change le port :
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Avec `docker run`, ces deux variables n'ont aucun effet : modifiez `-p`, dont le premier nombre est le port, et passez les noms avec `-e`. Si le conteneur existe déjà, arrêtez-le et supprimez-le d'abord, comme pour la mise à jour :
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Application de bureau :** la même application dans sa propre fenêtre, sans Docker, pour Windows, macOS et Linux. Pour la télécharger et l'installer, voyez [HOW_TO_INSTALL.fr.md](HOW_TO_INSTALL.fr.md) ; sa fabrication est décrite dans [desktop/](desktop/README.md). Docker reste la façon de référence de la lancer.
 

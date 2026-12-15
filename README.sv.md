@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Appen publiceras bara på loopback, eftersom den saknar inloggning. För att nå den från en annan enhet, sätt `CHESS_TRAINER_BIND=0.0.0.0` på ett nätverk du litar på, och lista namnen du öppnar den med i `CHESS_TRAINER_ALLOWED_HOSTS` (till exempel `192.168.0.10,chess.lan`): annars svarar appen bara på `localhost` och `127.0.0.1`. `CHESS_TRAINER_PORT` ändrar porten.
+För att uppdatera den kör du kommandona nedan och sedan samma `docker run` som ovan, i samma mapp; dina partier stannar i `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Appen publiceras bara på loopback, eftersom den saknar inloggning. Öppna den för andra enheter bara på ett nätverk du litar på, och lista namnen du öppnar den med i `CHESS_TRAINER_ALLOWED_HOSTS` (till exempel `192.168.0.10,chess.lan`): annars svarar appen bara på `localhost` och `127.0.0.1`.
+
+Med Docker Compose öppnar `CHESS_TRAINER_BIND` appen för nätverket och `CHESS_TRAINER_PORT` ändrar porten:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Med `docker run` gör de två variablerna ingenting: ändra `-p`, där det första talet är porten, och skicka med namnen med `-e`. Om containern redan finns, stoppa och ta bort den först, som vid uppdateringen:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Skrivbordsapp:** samma app i ett eget fönster, utan Docker, för Windows, macOS och Linux. Hur du laddar ner och installerar den står i [HOW_TO_INSTALL.sv.md](HOW_TO_INSTALL.sv.md); hur den byggs står i [desktop/](desktop/README.md). Docker förblir referenssättet att köra den.
 

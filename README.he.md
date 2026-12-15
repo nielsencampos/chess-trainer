@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-האפליקציה מפורסמת רק ב-loopback, כי אין בה התחברות. כדי לגשת אליה ממכשיר אחר, יש להגדיר `CHESS_TRAINER_BIND=0.0.0.0` ברשת מהימנה, ולפרט ב-`CHESS_TRAINER_ALLOWED_HOSTS` את השמות שבהם תיפתח (כמו `192.168.0.10,chess.lan`): אחרת האפליקציה עונה רק ל-`localhost` ול-`127.0.0.1`. `CHESS_TRAINER_PORT` משנה את הפורט.
+כדי לעדכן, יש להריץ את הפקודות שלמטה ואחריהן שוב את אותה פקודת `docker run` שלמעלה, מאותה תיקייה; המשחקים נשארים ב-`./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+האפליקציה מפורסמת רק ב-loopback, כי אין בה התחברות. יש לפתוח אותה למכשירים אחרים רק ברשת מהימנה, ולפרט ב-`CHESS_TRAINER_ALLOWED_HOSTS` את השמות שבהם תיפתח (כמו `192.168.0.10,chess.lan`): אחרת האפליקציה עונה רק ל-`localhost` ול-`127.0.0.1`.
+
+עם Docker Compose, המשתנה `CHESS_TRAINER_BIND` פותח את האפליקציה לרשת ו-`CHESS_TRAINER_PORT` משנה את הפורט:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+עם `docker run`, לשני המשתנים האלה אין השפעה: יש לשנות את `-p`, שהמספר הראשון בו הוא הפורט, ולהעביר את השמות עם `-e`. אם הקונטיינר כבר קיים, יש לעצור ולהסיר אותו קודם, כמו בעדכון:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **אפליקציית מחשב:** אותה אפליקציה בחלון משלה, בלי Docker, ל-Windows,‏ macOS ו-Linux. איך להוריד ולהתקין אותה כתוב ב-[HOW_TO_INSTALL.he.md](HOW_TO_INSTALL.he.md); איך היא נבנית כתוב ב-[desktop/](desktop/README.md). ‏Docker נשאר הדרך המומלצת להריץ אותה.
 

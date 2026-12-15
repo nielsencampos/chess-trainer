@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-التطبيق منشور على عنوان loopback فقط، لأنه بلا تسجيل دخول. لفتحه من جهاز آخر، اضبط `CHESS_TRAINER_BIND=0.0.0.0` على شبكة تثق بها، واذكر في `CHESS_TRAINER_ALLOWED_HOSTS` الأسماء التي ستفتحه بها (مثل `192.168.0.10,chess.lan`): وإلا فلن يجيب التطبيق إلا على `localhost` و`127.0.0.1`. يغيّر `CHESS_TRAINER_PORT` المنفذ.
+لتحديثها، شغّل الأوامر أدناه ثم أمر `docker run` نفسه المذكور أعلاه، من المجلد نفسه؛ تبقى مبارياتك في `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+التطبيق منشور على عنوان loopback فقط، لأنه بلا تسجيل دخول. لا تفتحه لأجهزة أخرى إلا على شبكة تثق بها، واذكر في `CHESS_TRAINER_ALLOWED_HOSTS` الأسماء التي ستفتحه بها (مثل `192.168.0.10,chess.lan`): وإلا فلن يجيب التطبيق إلا على `localhost` و`127.0.0.1`.
+
+مع Docker Compose، يفتح `CHESS_TRAINER_BIND` التطبيق للشبكة ويغيّر `CHESS_TRAINER_PORT` المنفذ:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+مع `docker run`، لا أثر لهذين المتغيرين: غيّر `-p`، ورقمه الأول هو المنفذ، ومرّر الأسماء باستخدام `-e`. إذا كانت الحاوية موجودة من قبل، فأوقفها واحذفها أولًا، كما في التحديث:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **تطبيق سطح المكتب:** التطبيق نفسه في نافذة خاصة به، بلا Docker، لأنظمة Windows وmacOS وLinux. طريقة تنزيله وتثبيته في [HOW_TO_INSTALL.ar.md](HOW_TO_INSTALL.ar.md)؛ وطريقة بنائه في [desktop/](desktop/README.md). يبقى Docker الطريقة المرجعية لتشغيله.
 

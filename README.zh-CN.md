@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-由于没有登录功能，应用只在回环地址上发布。要从其他设备访问，请在你信任的网络中设置 `CHESS_TRAINER_BIND=0.0.0.0`，并在 `CHESS_TRAINER_ALLOWED_HOSTS` 中列出你访问它时用的名称（例如 `192.168.0.10,chess.lan`）：否则应用只响应 `localhost` 和 `127.0.0.1`。`CHESS_TRAINER_PORT` 用于更改端口。
+要更新，请运行下面的命令，然后在同一文件夹中再次运行上面的 `docker run`；你的对局仍保存在 `./data` 中：
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+由于没有登录功能，应用只在回环地址上发布。请只在你信任的网络中向其他设备开放，并在 `CHESS_TRAINER_ALLOWED_HOSTS` 中列出你访问它时用的名称（例如 `192.168.0.10,chess.lan`）：否则应用只响应 `localhost` 和 `127.0.0.1`。
+
+使用 Docker Compose 时，`CHESS_TRAINER_BIND` 让应用对网络开放，`CHESS_TRAINER_PORT` 用于更改端口：
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+使用 `docker run` 时，这两个变量不起作用：请修改 `-p`（第一个数字是端口），并用 `-e` 传入名称。如果容器已经存在，请先像更新时那样停止并删除它：
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **桌面应用**：同一个应用，在独立窗口中运行，无需 Docker，支持 Windows、macOS 和 Linux。下载和安装方法见 [HOW_TO_INSTALL.zh-CN.md](HOW_TO_INSTALL.zh-CN.md)；构建方法见 [desktop/](desktop/README.md)。Docker 仍是推荐的运行方式。
 

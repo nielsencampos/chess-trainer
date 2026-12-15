@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Die App ist nur auf Loopback erreichbar, weil sie keine Anmeldung hat. Um sie von einem anderen Gerät zu öffnen, setze `CHESS_TRAINER_BIND=0.0.0.0` in einem Netz, dem du vertraust, und trage in `CHESS_TRAINER_ALLOWED_HOSTS` die Namen ein, unter denen du sie öffnest (etwa `192.168.0.10,chess.lan`): sonst antwortet die App nur auf `localhost` und `127.0.0.1`. `CHESS_TRAINER_PORT` ändert den Port.
+Zum Aktualisieren führe die folgenden Befehle aus und danach im selben Ordner noch einmal das `docker run` von oben; deine Partien bleiben in `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Die App ist nur auf Loopback erreichbar, weil sie keine Anmeldung hat. Öffne sie für andere Geräte nur in einem Netz, dem du vertraust, und trage in `CHESS_TRAINER_ALLOWED_HOSTS` die Namen ein, unter denen du sie öffnest (etwa `192.168.0.10,chess.lan`): sonst antwortet die App nur auf `localhost` und `127.0.0.1`.
+
+Mit Docker Compose öffnet `CHESS_TRAINER_BIND` die App für das Netz, und `CHESS_TRAINER_PORT` ändert den Port:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Bei `docker run` bewirken diese beiden Variablen nichts: Ändere `-p`, dessen erste Zahl der Port ist, und übergib die Namen mit `-e`. Wenn der Container schon existiert, stoppe und entferne ihn zuerst, wie beim Aktualisieren:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Desktop-App:** dieselbe App in einem eigenen Fenster, ohne Docker, für Windows, macOS und Linux. Wie du sie herunterlädst und installierst, steht in [HOW_TO_INSTALL.de.md](HOW_TO_INSTALL.de.md); wie sie gebaut wird, in [desktop/](desktop/README.md). Docker bleibt der Referenzweg.
 

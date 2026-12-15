@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-Приложение доступно только через loopback, потому что в нём нет входа по паролю. Чтобы открыть его с другого устройства, задайте `CHESS_TRAINER_BIND=0.0.0.0` в сети, которой вы доверяете, и перечислите в `CHESS_TRAINER_ALLOWED_HOSTS` имена, по которым будете его открывать (например, `192.168.0.10,chess.lan`): иначе приложение отвечает только на `localhost` и `127.0.0.1`. `CHESS_TRAINER_PORT` меняет порт.
+Чтобы обновить его, выполните команды ниже, а затем ту же команду `docker run`, что и выше, в той же папке; ваши партии остаются в `./data`:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+Приложение доступно только через loopback, потому что в нём нет входа по паролю. Открывайте его для других устройств только в сети, которой вы доверяете, и перечислите в `CHESS_TRAINER_ALLOWED_HOSTS` имена, по которым будете его открывать (например, `192.168.0.10,chess.lan`): иначе приложение отвечает только на `localhost` и `127.0.0.1`.
+
+В Docker Compose `CHESS_TRAINER_BIND` открывает приложение для сети, а `CHESS_TRAINER_PORT` меняет порт:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+Для `docker run` эти две переменные ничего не делают: измените `-p`, где первое число — это порт, и передайте имена через `-e`. Если контейнер уже существует, сначала остановите и удалите его, как при обновлении:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **Настольное приложение:** то же приложение в отдельном окне, без Docker, для Windows, macOS и Linux. Как его скачать и установить, описано в [HOW_TO_INSTALL.ru.md](HOW_TO_INSTALL.ru.md); как оно собирается, — в [desktop/](desktop/README.md). Основным способом запуска остаётся Docker.
 

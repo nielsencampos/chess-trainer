@@ -47,7 +47,29 @@ docker run -d --init --name chess-trainer -p 127.0.0.1:8000:8000 \
   -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
 ```
 
-로그인 기능이 없어서 앱은 루프백에만 게시됩니다. 다른 기기에서 열려면 신뢰하는 네트워크에서 `CHESS_TRAINER_BIND=0.0.0.0`을 설정하고, 열 때 쓸 이름을 `CHESS_TRAINER_ALLOWED_HOSTS`에 나열하세요(예: `192.168.0.10,chess.lan`). 그러지 않으면 앱은 `localhost`와 `127.0.0.1`에만 응답합니다. `CHESS_TRAINER_PORT`로 포트를 바꿀 수 있습니다.
+업데이트하려면 아래 명령을 실행한 다음, 같은 폴더에서 위의 `docker run`을 다시 실행하세요. 대국은 `./data`에 남습니다:
+
+```bash
+docker pull ghcr.io/nielsencampos/chess-trainer:latest
+docker stop chess-trainer
+docker rm chess-trainer
+```
+
+로그인 기능이 없어서 앱은 루프백에만 게시됩니다. 신뢰하는 네트워크에서만 다른 기기에 공개하고, 열 때 쓸 이름을 `CHESS_TRAINER_ALLOWED_HOSTS`에 나열하세요(예: `192.168.0.10,chess.lan`). 그러지 않으면 앱은 `localhost`와 `127.0.0.1`에만 응답합니다.
+
+Docker Compose에서는 `CHESS_TRAINER_BIND`로 앱을 네트워크에 공개하고 `CHESS_TRAINER_PORT`로 포트를 바꿉니다:
+
+```bash
+CHESS_TRAINER_BIND=0.0.0.0 CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan docker compose up -d
+```
+
+`docker run`에서는 이 두 변수가 아무 효과가 없습니다. 대신 첫 번째 숫자가 포트인 `-p`를 바꾸고, 이름은 `-e`로 전달하세요. 컨테이너가 이미 있으면 업데이트할 때처럼 먼저 중지하고 삭제하세요:
+
+```bash
+docker run -d --init --name chess-trainer -p 8000:8000 \
+  -e CHESS_TRAINER_ALLOWED_HOSTS=192.168.0.10,chess.lan \
+  -v "$PWD/data:/app/data" ghcr.io/nielsencampos/chess-trainer:latest
+```
 
 **데스크톱 앱:** 같은 앱을 Docker 없이 별도 창에서 실행하며, Windows, macOS, Linux를 지원합니다. 내려받아 설치하는 방법은 [HOW_TO_INSTALL.ko.md](HOW_TO_INSTALL.ko.md)에, 빌드 방법은 [desktop/](desktop/README.md)에 있습니다. 기준이 되는 실행 방법은 여전히 Docker입니다.
 
