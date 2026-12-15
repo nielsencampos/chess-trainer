@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="$locale" dir="$dir"$unreviewed>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>$title · Chess Trainer</title>
+    <meta name="description" content="$description" />
+    <link rel="icon" href="../logo.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="../logo.png" />
+    $alternates
+    <link rel="stylesheet" href="../css/tokens.css" />
+    <link rel="stylesheet" href="../css/base.css" />
+    <link rel="stylesheet" href="../css/pages.css" />
+    <link rel="stylesheet" href="../css/site.css" />
+    <script type="module" src="../js/page.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <img src="../logo.svg" alt="" width="48" height="48" />
+      <h1>Chess Trainer</h1>
+      <nav>
+        $nav
+      </nav>
+      <select id="locale-picker" class="locale-picker" aria-label="$picker" data-file="$file" autocomplete="off">
+        $options
+      </select>
+    </header>
+    <main class="page-view">
+      $article
+    </main>
+  </body>
+</html>

@@ -14,6 +14,8 @@
 
 आपके अपने कंप्यूटर पर चलने वाला उद्घाटन ट्रेनर: एक बॉट आपका रिपर्टॉयर खेलता है, सिद्धांत ख़त्म होने पर Stockfish कमान संभालता है, और हर खेल समीक्षा के लिए सहेजा जाता है। असली घड़ियाँ, Chess960, PGN, Chess.com और Lichess से आयात। कई भाषाओं में। Docker या डेस्कटॉप ऐप, बिना खाते के। यह Linux, Windows और macOS (amd64 या arm64) पर चलता है, खेलने के लिए इंटरनेट की ज़रूरत नहीं।
 
+चित्रों के साथ गाइड और प्रोजेक्ट की कहानी ऑनलाइन भी है, [प्रोजेक्ट की साइट](https://nielsencampos.github.io/chess-trainer/hi/) पर।
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

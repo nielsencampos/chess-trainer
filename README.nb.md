@@ -14,6 +14,8 @@
 
 Åpningstrener du kjører på din egen maskin: en bot spiller repertoaret ditt, Stockfish tar over når teorien slutter, og hvert parti lagres for gjennomgang. Ekte klokker, Chess960, import fra PGN, Chess.com og Lichess. På mange språk. Docker eller skrivebordsapp, uten konto. Den kjører på Linux, Windows og macOS (amd64 eller arm64), uten internett for å spille.
 
+Veiledningen, med bilder, og historien om prosjektet ligger også på nettet, på [prosjektets nettsted](https://nielsencampos.github.io/chess-trainer/nb/).
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

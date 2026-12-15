@@ -14,6 +14,8 @@
 
 Phần mềm luyện khai cuộc chạy trên máy tính của bạn: một bot chơi theo bộ khai cuộc của bạn, Stockfish tiếp quản khi hết lý thuyết, và mọi ván cờ đều được lưu để xem lại. Đồng hồ thật, Chess960, nhập từ PGN, Chess.com và Lichess. Đa ngôn ngữ. Docker hoặc ứng dụng máy tính, không cần tài khoản. Hoạt động trên Linux, Windows và macOS (amd64 hoặc arm64), không cần internet để chơi.
 
+Hướng dẫn, có hình ảnh, và câu chuyện của dự án cũng có trên mạng, tại [trang web của dự án](https://nielsencampos.github.io/chess-trainer/vi/).
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

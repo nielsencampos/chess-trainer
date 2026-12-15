@@ -1,6 +1,7 @@
 {
   "readme.logo": "Logo van Chess Trainer: vier velden van een schaakbord met C, T, een pen en een klok",
   "readme.intro": "Openingstrainer die op je eigen computer draait: een bot speelt je repertoire, Stockfish neemt het over als de theorie ophoudt, en elke partij wordt bewaard om terug te kijken. Echte klokken, Chess960, import uit PGN, Chess.com en Lichess. Meertalig. Docker of desktopprogramma, zonder account. Het werkt op Linux, Windows en macOS (amd64 of arm64), zonder internet om te spelen.",
+  "readme.site": "De handleiding, met afbeeldingen, en het verhaal van het project staan ook online, op de [site van het project]({site}).",
   "readme.reviewed": "Alleen Amerikaans-Engels, Braziliaans-Portugees en Latijns-Amerikaans Spaans zijn nagekeken. Alle andere talen, Brits-Engels inbegrepen, zijn machinaal vertaald en niet nagekeken. Verbeteringen zijn welkom: open een [Translation fix-issue]({fix}).",
   "readme.run.title": "Starten",
   "readme.run.needs": "Je hebt Docker met Compose nodig.",

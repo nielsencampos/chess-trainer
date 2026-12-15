@@ -14,6 +14,8 @@
 
 Pelatih pembukaan yang Anda jalankan di komputer sendiri: bot memainkan repertoar Anda, Stockfish mengambil alih saat teori berakhir, dan setiap permainan disimpan untuk ditinjau. Jam sungguhan, Chess960, impor dari PGN, Chess.com, dan Lichess. Multibahasa. Docker atau aplikasi desktop, tanpa akun. Berjalan di Linux, Windows, dan macOS (amd64 atau arm64), tanpa internet untuk bermain.
 
+Panduan, dengan gambar, dan kisah proyek ini juga tersedia daring, di [situs proyek](https://nielsencampos.github.io/chess-trainer/id/).
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

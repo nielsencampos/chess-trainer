@@ -1,6 +1,7 @@
 {
   "readme.logo": "Chess Trainer logo: four board squares with C, T, a pen and a clock",
   "readme.intro": "Opening trainer you run on your own computer: a bot plays your repertoire, Stockfish takes over when theory ends, and every game is saved to review. Real clocks, Chess960, PGN, Chess.com and Lichess import. Multilingual. Docker or desktop app, no accounts. It runs on Linux, Windows and macOS (amd64 or arm64), with no internet needed to play.",
+  "readme.site": "The guide, with pictures, and the story of the project are also online, on the [project's site]({site}).",
   "readme.reviewed": "Only US English, Brazilian Portuguese and Latin American Spanish are reviewed. Every other language, English (UK) included, is machine-made and unreviewed. Corrections are welcome. Open a [Translation fix issue]({fix}).",
   "readme.run.title": "Run",
   "readme.run.needs": "You need Docker with Compose.",

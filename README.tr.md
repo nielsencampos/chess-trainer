@@ -14,6 +14,8 @@
 
 Kendi bilgisayarınızda çalışan açılış antrenörü: bir bot repertuvarınızı oynar, teori bittiğinde Stockfish devralır ve her oyun incelemek için kaydedilir. Gerçek saatler, Chess960, PGN, Chess.com ve Lichess'ten içe aktarma. Çok dilli. Docker ya da masaüstü uygulaması, hesap gerekmez. Linux, Windows ve macOS'ta (amd64 veya arm64) çalışır; oynamak için internete ihtiyaç duymaz.
 
+Resimli kılavuz ve projenin hikâyesi çevrimiçi olarak da [projenin sitesinde](https://nielsencampos.github.io/chess-trainer/tr/) yer alır.
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

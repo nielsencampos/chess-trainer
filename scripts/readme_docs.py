@@ -6,8 +6,8 @@ Each doc has one template, `i18n/docs/<DOC>.md`, which holds what is the same in
 the other languages and `{{notice}}` the notices at the top (corrections are welcome; a
 machine-made language also says it is unreviewed, brief §8; then a link to the Bug report form).
 A string may name per-language targets: `{help}`, `{about}`, `{install}`, `{run}` (the README's
-Run section), `{fix}` (the Translation fix form for that language), `{bug}` (the Bug report form)
-and `{count}` (how many languages).
+Run section), `{fix}` (the Translation fix form for that language), `{bug}` (the Bug report form),
+`{site}` (the GitHub Pages site in that language) and `{count}` (how many languages).
 Like the UI, a language without a key shows the `en-US` text. Run it after changing a template
 or a string; a test fails while the files are out of date.
 
@@ -27,6 +27,7 @@ from scripts.help_docs import (  # noqa: E402
     BUG_URL,
     FIX_URL,
     LOCALES,
+    SITE_URL,
     doc_path,
     language_links,
     top_notices,
@@ -35,7 +36,7 @@ from scripts.help_docs import (  # noqa: E402
 SOURCE = ROOT / "i18n" / "docs"
 DOCS = ("README", "HOW_TO_INSTALL")
 TEMPLATE_KEY = re.compile(r"\{\{([\w.]+)\}\}")
-TOKEN = re.compile(r"\{(help|about|install|run|fix|bug|count)\}")
+TOKEN = re.compile(r"\{(help|about|install|run|fix|bug|site|count)\}")
 
 
 def path_of(doc: str, locale: str) -> Path:
@@ -102,6 +103,7 @@ def _fill(text: str, locale: str, texts: dict[str, str]) -> str:
         "run": f"{path_of('README', locale).name}#{anchor(texts['readme.run.title'])}",
         "fix": f"{FIX_URL}&language={locale}",
         "bug": BUG_URL,
+        "site": f"{SITE_URL}{locale}/",
         "count": str(len(LOCALES)),
     }
     return TOKEN.sub(lambda match: targets[match.group(1)], text)

@@ -1,6 +1,7 @@
 {
   "readme.logo": "Logo Chess Trainer: empat petak papan dengan C, T, sebuah pena, dan sebuah jam",
   "readme.intro": "Pelatih pembukaan yang Anda jalankan di komputer sendiri: bot memainkan repertoar Anda, Stockfish mengambil alih saat teori berakhir, dan setiap permainan disimpan untuk ditinjau. Jam sungguhan, Chess960, impor dari PGN, Chess.com, dan Lichess. Multibahasa. Docker atau aplikasi desktop, tanpa akun. Berjalan di Linux, Windows, dan macOS (amd64 atau arm64), tanpa internet untuk bermain.",
+  "readme.site": "Panduan, dengan gambar, dan kisah proyek ini juga tersedia daring, di [situs proyek]({site}).",
   "readme.reviewed": "Hanya bahasa Inggris AS, Portugis Brasil, dan Spanyol Amerika Latin yang sudah ditinjau. Semua bahasa lain, termasuk Inggris Britania, diterjemahkan oleh mesin dan belum ditinjau. Koreksi sangat diterima: buka [issue Translation fix]({fix}).",
   "readme.run.title": "Menjalankan",
   "readme.run.needs": "Anda memerlukan Docker dengan Compose.",

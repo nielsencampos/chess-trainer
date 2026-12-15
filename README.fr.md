@@ -14,6 +14,8 @@
 
 Entraîneur d'ouvertures qui tourne sur votre propre ordinateur : un bot joue votre répertoire, Stockfish prend le relais quand la théorie s'arrête, et chaque partie est enregistrée pour être revue. Vraies pendules, Chess960, import depuis PGN, Chess.com et Lichess. Multilingue. Docker ou application de bureau, sans compte. Il fonctionne sous Linux, Windows et macOS (amd64 ou arm64), sans internet pour jouer.
 
+Le guide, avec images, et l'histoire du projet sont aussi en ligne, sur le [site du projet](https://nielsencampos.github.io/chess-trainer/fr/).
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

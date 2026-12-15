@@ -1,6 +1,7 @@
 {
   "readme.logo": "Chess Trainers logo: fire felter på et skakbræt med C, T, en pen og et ur",
   "readme.intro": "Åbningstræner, du kører på din egen computer: en bot spiller dit repertoire, Stockfish tager over, når teorien slutter, og hvert parti gemmes til gennemgang. Rigtige ure, Chess960, import fra PGN, Chess.com og Lichess. På mange sprog. Docker eller skrivebordsapp, uden konto. Det kører på Linux, Windows og macOS (amd64 eller arm64), uden internet for at spille.",
+  "readme.site": "Vejledningen, med billeder, og historien om projektet er også online, på [projektets hjemmeside]({site}).",
   "readme.reviewed": "Kun amerikansk engelsk, brasiliansk portugisisk og latinamerikansk spansk er gennemgået. Alle andre sprog, britisk engelsk medregnet, er maskinoversat og ikke gennemgået. Rettelser er velkomne: opret et [Translation fix-issue]({fix}).",
   "readme.run.title": "Kør",
   "readme.run.needs": "Du skal bruge Docker med Compose.",

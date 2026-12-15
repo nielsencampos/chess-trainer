@@ -13,6 +13,7 @@ import pytest
 WEB = Path(__file__).resolve().parents[2] / "web"
 PHYSICAL_FILES = {"board.css", "board.js"}
 STYLESHEETS = sorted(p for p in (WEB / "css").glob("*.css") if p.name not in PHYSICAL_FILES)
+STYLESHEETS.append(WEB.parent / "site" / "site.css")  # the GitHub Pages site mirrors too
 SCRIPTS = sorted(p for p in (WEB / "js").glob("*.js") if p.name not in PHYSICAL_FILES)
 
 # Properties whose name says left or right.

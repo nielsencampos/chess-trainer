@@ -14,6 +14,8 @@
 
 내 컴퓨터에서 도는 오프닝 트레이너: 봇이 내 레퍼토리대로 두고, 이론이 끝나면 Stockfish가 이어받으며, 모든 대국은 복기할 수 있게 저장됩니다. 실제 대국 시계, Chess960, PGN·Chess.com·Lichess 가져오기. 여러 언어 지원. Docker 또는 데스크톱 앱, 계정 없이. Linux, Windows, macOS(amd64 또는 arm64)에서 돌아가며, 대국에 인터넷이 필요 없습니다.
 
+그림이 포함된 안내서와 프로젝트 이야기는 온라인에서도 [프로젝트 사이트](https://nielsencampos.github.io/chess-trainer/ko/)에서 볼 수 있습니다.
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)

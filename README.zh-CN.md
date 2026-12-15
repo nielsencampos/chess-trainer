@@ -14,6 +14,8 @@
 
 在你自己的电脑上使用的开局训练器：机器人按你的开局库走棋，理论走完后由 Stockfish 接手，每盘对局都会保存以便复盘。真实棋钟、Chess960，可从 PGN、Chess.com 和 Lichess 导入。支持多种语言。Docker 或桌面应用，无需账号。可在 Linux、Windows 和 macOS（amd64 或 arm64）上运行，下棋无需联网。
 
+带图片的指南和项目的故事也可以在线阅读，见[项目网站](https://nielsencampos.github.io/chess-trainer/zh-CN/)。
+
 [![CI](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/ci.yml)
 [![Desktop](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml/badge.svg)](https://github.com/nielsencampos/chess-trainer/actions/workflows/desktop.yml)
 [![Python 3.13](https://img.shields.io/badge/python-3.13-blue.svg)](https://www.python.org/downloads/)
