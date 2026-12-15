@@ -39,6 +39,13 @@ docker compose up --build
 
 Mở <http://127.0.0.1:8000>.
 
+Để cập nhật ứng dụng sau này, hãy chạy các lệnh này trong cùng thư mục; các ván cờ của bạn vẫn nằm trong `./data`:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Hoặc, không cần clone, chạy image đã phát hành (amd64 hoặc arm64); các ván cờ của bạn nằm trong `./data`:
 
 ```bash
@@ -107,6 +114,8 @@ Sách của bot nằm trong `openings/`, mỗi họ khai cuộc một tệp JSON
 Cơ sở dữ liệu nằm trong `./data`, nơi container ghi với UID 1000. Để sao lưu, hãy dừng ứng dụng và sao chép tệp. Mọi nước đi đều được lưu ở đó, nên một ván chưa xong sẽ tiếp tục khi bạn mở lại trang, kể cả sau khi khởi động lại. Đồng hồ dừng khi ứng dụng đóng.
 
 ## Cập nhật Stockfish
+
+Các lệnh trong mục này dành cho kho mã đã clone. Image đã phát hành chỉ có Stockfish mới khi ứng dụng có phiên bản mới: hãy cập nhật nó như hướng dẫn trong mục [Chạy](README.vi.md#chạy).
 
 Image dùng bản phát hành chính thức mới nhất của Stockfish lúc build. Để cập nhật:
 

@@ -39,6 +39,13 @@ docker compose up --build
 
 Open <http://127.0.0.1:8000>.
 
+Om de app later bij te werken, voer je deze opdrachten uit in dezelfde map; je partijen blijven in `./data`:
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 Of start zonder te klonen de gepubliceerde image (amd64 of arm64); je partijen blijven in `./data`:
 
 ```bash
@@ -107,6 +114,8 @@ Het boek van de bot staat in `openings/`, één JSON-bestand per openingsfamilie
 De database staat in `./data`, waar de container als UID 1000 in schrijft. Stop de app en kopieer het bestand om een back-up te maken. Elke zet wordt daar opgeslagen, dus een onafgemaakte partij gaat verder als je de pagina opnieuw opent, ook na een herstart. De klokken staan stil zolang de app dicht is.
 
 ## Stockfish bijwerken
+
+De opdrachten in dit gedeelte zijn voor wie het project heeft gekloond. De gepubliceerde image krijgt alleen met een nieuwe versie van de app een nieuwe Stockfish: werk hem bij zoals beschreven in [Starten](README.nl.md#starten).
 
 Het image gebruikt bij het bouwen de nieuwste officiële Stockfish-release. Om bij te werken:
 

@@ -35,6 +35,13 @@ docker compose up --build
 
 {{readme.run.open}}
 
+{{readme.run.updateClone}}
+
+```bash
+git pull
+docker compose up -d --build
+```
+
 {{readme.run.image}}
 
 ```bash
@@ -103,6 +110,8 @@ docker run -d --init --name chess-trainer -p 8000:8000 \
 {{readme.book.data}}
 
 ## {{readme.stockfish.title}}
+
+{{readme.stockfish.clone}}
 
 {{readme.stockfish.latest}}
 
