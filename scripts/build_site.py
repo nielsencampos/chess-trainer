@@ -181,7 +181,7 @@ def render(page: tuple[str, str, str, str, str], locale: str) -> str:
         for _, other, menu, _, _ in PAGES
     )
     options = "\n        ".join(
-        f'<option value="../{code}/{_href(file)}" lang="{code}"'
+        f'<option value="{code}" lang="{code}"'
         f"{' selected' if code == locale else ''}>"
         f"{escape(ui_strings(code)['locale.name'])}</option>"
         for code in LOCALES
@@ -195,6 +195,7 @@ def render(page: tuple[str, str, str, str, str], locale: str) -> str:
         alternates=_alternates(file),
         nav=nav,
         picker=escape(strings["locale.label"]),
+        file=_href(file),
         options=options,
         article=article(section, locale),
     )

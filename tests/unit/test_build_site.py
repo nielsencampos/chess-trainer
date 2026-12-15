@@ -196,7 +196,6 @@ def test_no_broken_links_or_missing_files(site: Path):
         page = _read(path)
         links = [attrs["href"] for tag in ("a", "link") for attrs in page.all(tag)]
         links += [attrs["src"] for tag in ("img", "script") for attrs in page.all(tag)]
-        links += [option["value"] for option in page.all("option")]
         for link in links:
             if link.startswith("https://") and not link.startswith(SITE_URL):
                 continue
@@ -233,8 +232,11 @@ def test_the_picker_and_the_menu_reach_every_page(site: Path, locale: str, file:
     options = page.all("option")
     assert [option["lang"] for option in options] == LOCALES
     assert [o["lang"] for o in options if "selected" in o] == [locale]
+    chosen = page.all("select")[0]["data-file"]  # page.js opens ../<value>/<data-file>
     for option in options:
-        assert _target(site, path, option["value"]).resolve() == site / option["lang"] / file
+        opened = _target(site, path, f"../{option['value']}/{chosen}")
+        assert opened.resolve() == site / option["lang"] / file
+        assert opened.is_file()
     menu = [a for a in page.all("a") if not a["href"].startswith("https://")]
     reached = [_target(site, path, a["href"]).resolve() for a in menu]
     assert reached == [site / locale / page[1] for page in build_site.PAGES]
