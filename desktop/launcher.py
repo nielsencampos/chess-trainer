@@ -10,10 +10,12 @@ import json
 import logging
 import os
 import ssl
+import subprocess
 import sys
 import threading
 import urllib.error
 import urllib.request
+import webbrowser
 from pathlib import Path
 
 import platformdirs
@@ -68,6 +70,46 @@ def use_system_certificates() -> None:
         os.environ["SSL_CERT_FILE"] = str(MACOS_CERTIFICATES)
     count = len(ssl.create_default_context().get_ca_certs())
     logging.info("%d certificate authorities, %s", count, ssl.get_default_verify_paths())
+
+
+def open_links_with_system_libraries() -> None:
+    """Keeps the package's libraries away from the browser that opens a link (Linux).
+
+    PyInstaller points `LD_LIBRARY_PATH` at the package, and programs the app starts inherit it.
+    On a system newer than the build's, `xdg-open`'s helpers (`gio`, `cut`, `head`) then fail
+    with the older bundled libraries, and it skips the player's default browser. pywebview opens
+    links with `webbrowser.open`, replaced here by `xdg-open` with the player's own value. The
+    app's own environment stays as it is: Qt WebEngine's process needs the package's libraries.
+
+    `webbrowser` is not enough, even with that value: it finds the default browser, starts it
+    directly and waits up to 5 s for it to end, on the window's thread. A browser that was not
+    running stays alive once started, so the window froze for the whole wait.
+    """
+    if sys.platform != "linux" or not getattr(sys, "frozen", False):
+        return
+    open_browser = webbrowser.open
+
+    def open_link(url: str, new: int = 0, autoraise: bool = True) -> bool:
+        """Opens a link in the default browser, without waiting for it.
+
+        Args:
+            url (str): The address.
+            new (int): As in `webbrowser.open`, used only without `xdg-open`.
+            autoraise (bool): As in `webbrowser.open`, used only without `xdg-open`.
+
+        Returns:
+            bool: True if a browser was started.
+        """
+        environment = {k: v for k, v in os.environ.items() if k != "LD_LIBRARY_PATH"}
+        if "LD_LIBRARY_PATH_ORIG" in environment:  # PyInstaller's copy, if the player had set one
+            environment["LD_LIBRARY_PATH"] = environment["LD_LIBRARY_PATH_ORIG"]
+        try:
+            subprocess.Popen(["xdg-open", url], env=environment, start_new_session=True)
+        except OSError:  # no xdg-open
+            return open_browser(url, new, autoraise)
+        return True
+
+    webbrowser.open = open_link
 
 
 def unblock_bundle() -> int:
@@ -208,6 +250,7 @@ def main() -> None:
     if unblocked := unblock_bundle():
         logging.info("removed the downloaded-file mark from %d files", unblocked)
     use_system_certificates()
+    open_links_with_system_libraries()
     port = int(os.environ.get("CHESS_TRAINER_PORT", DEFAULT_PORT))
     log = data_dir / f"{APP_NAME}.log"
     linux = sys.platform == "linux"
