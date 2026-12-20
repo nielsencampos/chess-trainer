@@ -115,3 +115,38 @@ def test_a_locked_database_shows_the_error_page(
     assert window.pages == [launcher.message_page("desktop.launchError", port, log)]
     assert "chess-trainer.duckdb" in caplog.text
     assert "IOException" in caplog.text
+
+
+@pytest.mark.parametrize(
+    ("platform", "exists", "own", "expected"),
+    [
+        ("darwin", True, {}, "system"),
+        ("darwin", False, {}, None),
+        ("darwin", True, {"SSL_CERT_FILE": "mine"}, "mine"),
+        ("darwin", True, {"SSL_CERT_DIR": "mine"}, None),
+        ("linux", True, {}, None),
+        ("win32", True, {}, None),
+    ],
+)
+def test_certificates_come_from_the_system_on_macos(
+    launcher: ModuleType,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    platform: str,
+    exists: bool,
+    own: dict[str, str],
+    expected: str | None,
+) -> None:
+    """Only macOS gets the system's file, when it exists and the player chose nothing."""
+    system = tmp_path / "cert.pem"
+    if exists:
+        system.touch()
+    monkeypatch.setattr(launcher, "MACOS_CERTIFICATES", system)
+    for name in ("SSL_CERT_FILE", "SSL_CERT_DIR"):
+        os.environ.pop(name, None)
+    os.environ.update(own)
+    context = SimpleNamespace(get_ca_certs=list)  # no certificate is read here
+    monkeypatch.setattr(launcher.ssl, "create_default_context", lambda: context)
+    monkeypatch.setattr(launcher.sys, "platform", platform)
+    launcher.use_system_certificates()
+    assert os.environ.get("SSL_CERT_FILE") == (str(system) if expected == "system" else expected)
