@@ -25,8 +25,8 @@ Before writing any code, get your bearings on chess-trainer. Do not change anyth
    asked. If the work is more than a small fix, wait for my approval before starting.
 
 How we work:
-- This main session always plans and manages. Subsessions do the work (the updates) and the reviews,
-  of the code and of the language (the text). The session that wrote a change does not review it.
+- This main session always plans and manages. Subsessions carry out each task and do the reviews,
+  both of the code and of the language.
 - Discuss first when I am thinking aloud. A question like "what do you think?" is not a request to
   implement. If you are unsure which it is, ask.
 - Commit, push, open a PR or merge only when I ask. Keep editor folders (.vscode/, .idea/) and other
