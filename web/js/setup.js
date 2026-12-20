@@ -50,9 +50,9 @@ const DEVIATE_FROM = [3, 4, 5, 6, 7];
 const DEVIATE_CHANCE = [20, 30, 40, 50, 60, 70];
 
 /**
- * The moves of a game after which it is over, so no game can start from them.
+ * The plies after which a game is over, so no game can start from them.
  * @param {string[]} sans  The game's moves, in English SAN.
- * @returns {Set<number>} Their plies: the mate, or a repetition nobody claimed, for example.
+ * @returns {Set<number>} The plies, such as a mate or a repetition nobody claimed.
  */
 function endingPlies(sans) {
   const rules = new Rules();
@@ -408,20 +408,21 @@ export class SetupCard {
   }
 
   /**
-   * One saved game to choose. Chess960 games cannot be chosen yet, nor can games with a null
-   * move, which older versions imported.
+   * One saved game to choose. Chess960 games cannot be chosen yet, nor can games with no moves,
+   * or with a null move, which older versions imported.
    * @param {any} game  The game, as the API lists it.
    * @returns {HTMLLabelElement} The row.
    */
   savedGameRow(game) {
     const nullMove = game.sans.includes("--");
+    const disabled = game.chess960 || nullMove || game.plies === 0;
     const label = document.createElement("label");
-    label.className = `saved-game${game.chess960 || nullMove ? " is-disabled" : ""}`;
+    label.className = `saved-game${disabled ? " is-disabled" : ""}`;
     const box = document.createElement("input");
     box.type = "radio";
     box.name = "from-saved-game";
     box.value = game.game_id;
-    box.disabled = game.chess960 || nullMove;
+    box.disabled = disabled;
     box.checked = this.savedGameId === game.game_id;
     box.addEventListener("change", () => {
       this.savedGameId = game.game_id;
@@ -451,7 +452,7 @@ export class SetupCard {
 
   /**
    * Lists the chosen game's moves to start from, the end first. From position cannot start
-   * where the game is over, so there the last move before it is chosen instead.
+   * where the game is over, so the last move before that is chosen instead.
    * @returns {void}
    */
   renderPlyOptions() {

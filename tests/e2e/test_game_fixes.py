@@ -126,6 +126,36 @@ def test_a_saved_game_with_a_null_move_cannot_be_played_from(page: Page):
     expect(page.locator("#review-play")).to_be_hidden()
 
 
+def test_a_saved_game_with_no_moves_cannot_be_played_from(page: Page, seed_prefs):
+    """Resigning before the bot's first move shows saves a game with nothing to start from.
+
+    Args:
+        page (Page): A fresh page at 1280x720; an uncaught page error fails the test.
+        seed_prefs (Callable[..., None]): Stores setup preferences before the page loads.
+    """
+    seed_prefs(["1. e4 c5 2. c3"], color="black", timeControl="none", pace="human")
+    page.goto("/")
+    with page.expect_response(
+        lambda response: response.url.endswith("/api/games") and response.request.method == "POST"
+    ) as started:
+        play(page)
+    game_id = started.value.json()["state"]["game_id"]
+    resign(page)
+    expect(page.locator("#end-termination")).to_have_text("by resignation")
+    assert moves_text(page) == []
+
+    choose_new_game_mode(page, "saved")
+    row = page.locator(f'#from-saved-list .saved-game:has(input[value="{game_id}"])')
+    expect(row).to_contain_text("0 plies")
+    expect(row.locator("input")).to_be_disabled()
+    expect(page.locator("#play")).to_be_disabled()
+
+    page.locator("#tab-saved").click()
+    page.locator(f'#saved-list .saved-game:has(input[value="{game_id}"]) .view-button').click()
+    expect(page.locator("#review-bar")).to_be_visible()
+    expect(page.locator("#review-play")).to_be_hidden()
+
+
 def test_from_position_does_not_offer_the_mate(page: Page):
     """From position starts before the mate by default; Train the line still goes to the end.
 
@@ -133,7 +163,8 @@ def test_from_position_does_not_offer_the_mate(page: Page):
         page (Page): A fresh page at 1280x720; an uncaught page error fails the test.
     """
     page.goto("/")
-    choose_position(page, import_game(page, FOOLS_MATE))
+    name = import_game(page, FOOLS_MATE)
+    choose_position(page, name)
     select = page.locator("#from-saved-ply")
     expect(select).to_have_value("3")
     expect(select.locator("option:disabled")).to_have_text(["End of game (4 plies)", "2... Qh4#"])
@@ -141,6 +172,10 @@ def test_from_position_does_not_offer_the_mate(page: Page):
     expect(select).to_have_value("4")
     expect(select.locator("option:disabled")).to_have_count(0)
     page.locator('input[name="from-mode"][value="position"]').check()
+    select.select_option(label="1... e5")
+    page.locator("#from-saved-search").fill(name[:-1])  # typing keeps the chosen move
+    expect(select).to_have_value("2")
+    select.select_option(label="2. g4")
     page.locator('input[name="color"][value="black"]').check()
     play(page)
     wait_for_your_move(page)
