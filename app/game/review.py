@@ -8,8 +8,10 @@ the side variations that branch off it. Nothing here is computed by an engine.
 
 import io
 import re
+from typing import Literal
 
 import chess
+import chess.engine
 import chess.pgn
 
 from app.book.models import Variant
@@ -128,16 +130,35 @@ def _annotations(node: chess.pgn.ChildNode, clocks: "_Clocks | None") -> dict:
     symbols = [NAG_SYMBOLS[nag] for nag in sorted(node.nags) if nag in NAG_SYMBOLS]
     if symbols:
         out["symbol"] = " ".join(symbols)
-    score = node.eval()
+    score = _first_command(node, "eval")
     if score is not None:
         white = score.white()
         out["eval"] = {"cp": white.score(), "mate": white.mate()}
-    text = " ".join(COMMAND.sub(" ", node.comment).split())
+    text = " ".join(COMMAND.sub(" ", " ".join(node.comments)).split())
     if text:
         out["comment"] = text
     if clocks is not None:
         out.update(clocks.after(node))
     return out
+
+
+def _first_command(
+    node: chess.pgn.ChildNode, field: Literal["eval", "clock"]
+) -> chess.engine.PovScore | float | None:
+    """The first valid `[%eval]` or `[%clk]` of a move; python-chess itself reads the last one.
+
+    Args:
+        node (chess.pgn.ChildNode): The move.
+        field (Literal["eval", "clock"]): The `chess.pgn.Comment` field to read.
+
+    Returns:
+        chess.engine.PovScore | float | None: The score or the seconds, or None if there is none.
+    """
+    for command in COMMAND.findall(" ".join(node.comments)):
+        value = getattr(chess.pgn.Comment.from_pgn(command, turn=node.turn()), field)
+        if value is not None:
+            return value
+    return None
 
 
 def _kind(node: chess.pgn.ChildNode) -> str | None:
@@ -149,7 +170,7 @@ def _kind(node: chess.pgn.ChildNode) -> str | None:
     Returns:
         str | None: An icon kind such as `blunder`, or None.
     """
-    for name in EFFECT_TYPE.findall(node.comment):
+    for name in EFFECT_TYPE.findall(" ".join(node.comments)):
         if name.lower() in EFFECT_KINDS:
             return EFFECT_KINDS[name.lower()]
     for nag in sorted(node.nags):
@@ -192,11 +213,11 @@ class _Clocks:
         """
         out: dict = {}
         side = not node.turn()  # the side that just moved
-        seconds = node.clock()
+        seconds = _first_command(node, "clock")
         clock_ms = round(seconds * 1000) if seconds is not None else None
         if clock_ms is not None:
             out["clock_ms"] = clock_ms
-        stamp = TIMESTAMP.search(node.comment)
+        stamp = TIMESTAMP.search(" ".join(node.comments))
         if stamp:
             out["spent_ms"] = int(stamp.group(1)) * 100
         elif clock_ms is not None and self.increment_ms is not None:
