@@ -126,7 +126,10 @@ export class Review {
     this.nodes = linkMoves(data.moves);
     this.flipped = false;
     byId("review-bar").hidden = false;
-    byId("review-play").hidden = gameId === null || data.chess960 === true;
+    // No game starts from one with no moves, or with a null move, which older versions imported.
+    const unplayable =
+      data.moves.length === 0 || data.moves.some((/** @type {any} */ move) => move.san === "--");
+    byId("review-play").hidden = gameId === null || data.chess960 === true || unplayable;
     this.hasClocks = data.moves.some((/** @type {any} */ move) => move.clock_ms !== undefined);
     for (const id of ["top-clock", "bottom-clock"]) {
       byId(id).className = "clock"; // Read-only: no side to move, no low-time color.

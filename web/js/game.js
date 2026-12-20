@@ -230,7 +230,9 @@ export class GameController {
       // The board starts with the game's moves, which is the same as continuing a saved game.
       try {
         const { game } = await api.activeGame();
-        if (generation === this.generation) this.resume(game, setup.clock);
+        if (generation !== this.generation) return;
+        if (game) this.resume(game, setup.clock);
+        else await this.showEndedAtOnce(response, generation);
       } catch (error) {
         if (generation === this.generation) this.onServerError(error);
       }
@@ -242,6 +244,23 @@ export class GameController {
     } else {
       this.beginUserTurn();
     }
+  }
+
+  /**
+   * Shows a game from a position that the bot's first move ended, so it is no longer active.
+   * @param {any} response  The API's NewGameResponse.
+   * @param {number} generation  The game the answer belongs to; an older one is ignored.
+   * @returns {Promise<void>}
+   */
+  async showEndedAtOnce(response, generation) {
+    const summary = await api.summary(response.state.game_id);
+    if (generation !== this.generation) return;
+    this.gameId = response.state.game_id;
+    for (const move of summary.moves) this.rules.moveSan(move.san);
+    const { uci } = response.bot_move;
+    this.showPosition([uci.slice(0, 2), uci.slice(2, 4)]);
+    this.markOver();
+    this.showEnd(summary, generation);
   }
 
   /**
@@ -562,7 +581,8 @@ export class GameController {
       return;
     }
     this.resetResign();
-    void this.endWith((gameId) => api.resign(gameId));
+    const shownPlies = this.plies.length;
+    void this.endWith((gameId) => api.resign(gameId, shownPlies));
   }
 
   /**

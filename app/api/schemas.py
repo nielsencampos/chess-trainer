@@ -193,6 +193,16 @@ class TakeBackRequest(BaseModel):
     bot_clock_ms: int | None = Field(default=None, ge=0)
 
 
+class ResignRequest(BaseModel):
+    """Optional body of `POST /api/games/{game_id}/resign`.
+
+    Attributes:
+        shown_plies (int | None): The plies the browser shows; every move when None.
+    """
+
+    shown_plies: int | None = Field(default=None, ge=0)
+
+
 class FlagRequest(BaseModel):
     """Body of `POST /api/games/{game_id}/timeout`.
 

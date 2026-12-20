@@ -3,6 +3,7 @@
 import asyncio
 import dataclasses
 import io
+import json
 import random
 import re
 from datetime import UTC, datetime
@@ -543,6 +544,130 @@ def test_a_move_after_a_restart_needs_no_reload(database_path):
         assert response.status_code == 200
 
 
+NULL_MOVE = """[White "Nula"]
+[Black "X"]
+[Result "*"]
+
+1. e4 -- 2. d4 d5 *
+"""
+
+NULL_IN_A_SIDE_LINE = """[White "Ana"]
+[Black "Bia"]
+[Result "*"]
+
+1. e4 e5 (1... -- 2. d4) 2. Nf3 *
+"""
+
+
+def saved_null_game(client):
+    """A saved game with a null move, as versions up to 1.0.2 imported it.
+
+    Args:
+        client (TestClient): The API client.
+
+    Returns:
+        str: The game's id.
+    """
+    game_id = imported_id(client)
+    moves = [("e4", "e2e4"), ("--", "0000"), ("d4", "d2d4"), ("d5", "d7d5")]
+    client.app.state.games.store._connection.cursor().execute(
+        "UPDATE games SET pgn = ?, moves_json = ? WHERE game_id = ?",
+        [
+            NULL_MOVE.strip(),
+            json.dumps(
+                [{"ply": ply, "san": san, "uci": uci} for ply, (san, uci) in enumerate(moves, 1)]
+            ),
+            game_id,
+        ],
+    )
+    return game_id
+
+
+def test_a_null_move_in_the_main_line_is_refused(client):
+    """A null move cannot be played on the board, so its game is refused and the others go in.
+
+    Args:
+        client (TestClient): The API on a fresh copy of the database, with the fake engine.
+    """
+    report = do_import(client, NULL_MOVE + "\n" + GOOD)
+    assert report["imported"] == 1
+    assert [(e["index"], e["label"], e["code"]) for e in report["errors"]] == [
+        (1, "Nula - X", "invalid_moves")
+    ]
+
+
+def test_a_null_move_in_a_side_line_is_kept(client):
+    """Analysis uses null moves in side variations: they import, review and play as before.
+
+    Args:
+        client (TestClient): The API on a fresh copy of the database, with the fake engine.
+    """
+    game_id = imported_id(client, NULL_IN_A_SIDE_LINE)
+    moves = client.get(f"/api/games/{game_id}/review").json()["moves"]
+    assert [move["san"] for move in moves[1]["variations"][0]] == ["--", "d4"]
+    assert new_from(client, game_id, mode="position").status_code == 201
+
+
+@pytest.mark.parametrize("mode", ["line", "position"])
+def test_a_saved_game_with_a_null_move_is_reviewed_but_not_played(client, mode):
+    """A game imported by an older version can still be opened, but no game starts from it.
+
+    Args:
+        client (TestClient): The API on a fresh copy of the database, with the fake engine.
+        mode (str): `line` or `position`.
+    """
+    game_id = saved_null_game(client)
+    assert new_from(client, game_id, mode=mode).status_code == 422
+    review = client.get(f"/api/games/{game_id}/review").json()
+    assert [move["san"] for move in review["moves"]] == ["e4", "--", "d4", "d5"]
+
+
+def test_a_game_stuck_on_a_null_move_is_given_up_after_an_update(database_path):
+    """The browser cannot show such a game, so it ends as abandoned and stays saved.
+
+    Args:
+        database_path (Path): This test's copy of the database.
+    """
+    with app_on(database_path) as client:
+        source = saved_null_game(client)
+        stuck = start(client, time_control="none")["state"]["game_id"]
+        client.post(f"/api/games/{stuck}/moves", json={"uci": "e2e4"})
+        # The bot's book reply was the null move.
+        client.app.state.games.store._connection.cursor().execute(
+            "UPDATE games SET variant_ids = [?], current_variant_id = ?, "
+            "moves_json = replace(replace(moves_json, '\"c5\"', '\"--\"'), 'c7c5', '0000') "
+            "WHERE game_id = ?",
+            [f"game:{source}:4", f"game:{source}:4", stuck],
+        )
+    with app_on(database_path) as client:
+        assert client.get("/api/games/active").json()["game"] is None
+        games = {game["game_id"]: game for game in client.get("/api/games").json()["games"]}
+        assert set(games) == {source, stuck}
+        assert games[stuck]["sans"] == ["e4", "--"]
+        assert (games[stuck]["result"], games[stuck]["termination"]) == ("loss", "abandoned")
+        assert client.get(f"/api/games/{stuck}/review").status_code == 200
+        assert start(client)["state"]["game_over"] is False
+
+
+def test_a_game_before_its_lines_null_move_goes_on_after_an_update(database_path):
+    """The line with a null move is dropped, so the engine answers instead of the null move.
+
+    Args:
+        database_path (Path): This test's copy of the database.
+    """
+    with app_on(database_path) as client:
+        source = saved_null_game(client)
+        active = start(client, time_control="none")["state"]["game_id"]
+        client.app.state.games.store._connection.cursor().execute(
+            "UPDATE games SET variant_ids = [?], current_variant_id = ? WHERE game_id = ?",
+            [f"game:{source}:4", f"game:{source}:4", active],
+        )
+    with app_on(database_path) as client:
+        assert client.get("/api/games/active").json()["game"]["state"]["game_id"] == active
+        body = client.post(f"/api/games/{active}/moves", json={"uci": "e2e4"}).json()
+        assert body["bot_move"]["source"] == "engine"
+
+
 def test_a_text_with_more_games_than_are_read_says_so(client, monkeypatch):
     """A paste past the limit imports the first games and reports that the rest was left out.
 
@@ -597,6 +722,31 @@ def test_from_position_replays_the_games_moves_when_a_position_repeats(client):
     assert new_from(client, game_id, upto_ply=6, mode="position").status_code == 201
     game = client.get("/api/games/active").json()["game"]
     assert [move["san"] for move in game["moves"]][:6] == ["Nf3", "Nf6", "Ng1", "Ng8", "e4", "e5"]
+
+
+# Both sides went on after the threefold repetition at ply 8.
+REPETITION_PLAYED_ON = """[White "Ana"]
+[Black "Bia"]
+[Result "1-0"]
+
+1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 4. Ng1 Ng8 5. e4 e5 6. d4 exd4 1-0
+"""
+
+
+def test_from_position_judges_only_the_final_position(client):
+    """A repetition on the way does not end the new game; one at the chosen move does.
+
+    Args:
+        client (TestClient): The API on a fresh copy of the database, with the fake engine.
+    """
+    game_id = imported_id(client, REPETITION_PLAYED_ON)
+    body = new_from(client, game_id, upto_ply=10, mode="position").json()
+    assert body["state"]["game_over"] is False
+    game = client.get(f"/api/games/{body['state']['game_id']}").json()
+    assert (game["result"], game["termination"]) == (None, None)
+    played = client.post(f"/api/games/{body['state']['game_id']}/moves", json={"uci": "d2d4"})
+    assert played.status_code == 200
+    assert new_from(client, game_id, upto_ply=8, mode="position").status_code == 422
 
 
 def test_a_refused_start_leaves_the_active_game(client):

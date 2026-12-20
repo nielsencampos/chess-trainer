@@ -422,6 +422,29 @@ def test_full_flow_book_then_deviation_then_engine(client, ids, engine):
     assert "lichess_url" not in summary
 
 
+def test_resigning_before_the_bots_mate_is_shown(client, engine):
+    """The browser says what it shows, so the unseen mate is dropped and the resignation saved.
+
+    Args:
+        client (TestClient): The API on a fresh copy of the database, with the fake engine.
+        engine (FakeEngine): The fake engine the client uses.
+    """
+    engine.script = ["e5", "Qh4#"]
+    setup = {"color": "white", "chess960_position": 518, "level": "club"}
+    setup |= {"pace": "human", "time_control": "none"}
+    game_id = client.post("/api/games", json=setup).json()["state"]["game_id"]
+    client.post(f"/api/games/{game_id}/moves", json={"uci": "f2f3"})
+    body = client.post(f"/api/games/{game_id}/moves", json={"uci": "g2g4"}).json()
+    assert body["state"]["game_over"] is True
+    response = client.post(f"/api/games/{game_id}/resign", json={"shown_plies": 3})
+    assert response.status_code == 200
+    summary = response.json()
+    assert (summary["result"], summary["termination"]) == ("loss", "resignation")
+    assert [move["san"] for move in summary["moves"]] == ["f3", "e5", "g4"]
+    saved = client.get("/api/games").json()["games"][0]
+    assert (saved["plies"], saved["termination"]) == (3, "resignation")
+
+
 def test_human_pace_returns_a_delay(client, ids):
     """Human pace returns a delay.
 
