@@ -27,6 +27,23 @@ const TABS = ["new", "saved", "openings", "import", "scoresheet", "help", "about
 const PAGES = /** @type {Record<string, string>} */ ({ help: "help", about: "about", scoresheet: "sheet" });
 const DELETE_CONFIRM_MS = 3000;
 
+/**
+ * Decodes a PGN file: UTF-16 when it starts with that encoding's byte order mark, else UTF-8 or,
+ * when the bytes are not valid UTF-8, Windows-1252, which older chess programs write.
+ * @param {ArrayBuffer} bytes  The file's content.
+ * @returns {string} The text, without a byte order mark.
+ */
+function decodePgn(bytes) {
+  const [first, second] = new Uint8Array(bytes);
+  if (first === 0xff && second === 0xfe) return new TextDecoder("utf-16le").decode(bytes);
+  if (first === 0xfe && second === 0xff) return new TextDecoder("utf-16be").decode(bytes);
+  try {
+    return new TextDecoder("utf-8", { fatal: true }).decode(bytes);
+  } catch {
+    return new TextDecoder("windows-1252").decode(bytes);
+  }
+}
+
 /** The Saved games list and the imports, and the menu tabs that show one screen at a time. */
 export class SavedGames {
   /**
@@ -74,7 +91,7 @@ export class SavedGames {
     byId("import-file").addEventListener("change", async (/** @type {any} */ event) => {
       const [file] = event.target.files;
       event.target.value = ""; // So the same file can be chosen again.
-      if (file) await this.importText(await file.text());
+      if (file) await this.importText(decodePgn(await file.arrayBuffer()));
     });
     onLocaleChange(() => this.render());
   }
