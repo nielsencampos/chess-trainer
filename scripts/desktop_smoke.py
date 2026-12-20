@@ -1,7 +1,8 @@
 """Smoke check of a desktop build: it serves, stays up and its window shows the app.
 
 Starts it, asks the health endpoint, checks it stays up and that its window left the starting
-page for the app (a line in the app's log), then closes it.
+page for the app (a line in the app's log), then closes it. On macOS it also checks, in the log,
+that the app loaded the system's certificate authorities, which the game import needs.
 
 Usage: python scripts/desktop_smoke.py EXECUTABLE
 
@@ -11,6 +12,7 @@ user's data folder; on a failure this prints its end.
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -44,6 +46,10 @@ def health() -> dict | None:
 
 
 SHOWN = "the window shows the app"  # logged by desktop/launcher.py after loading the app's page
+
+# Logged by desktop/launcher.py on macOS. The file must be the system's: a CI runner also has
+# python.org's, which a player's Mac does not.
+CERTIFICATES = re.compile(r"[1-9]\d* certificate authorities, .*\bcafile='/etc/ssl/cert\.pem'.*")
 
 
 def log_path() -> Path:
@@ -124,6 +130,13 @@ def main(executable: str) -> int:
             print("the window did not leave the starting page for the app")
             print_log()
             return 1
+        if sys.platform == "darwin":
+            certificates = CERTIFICATES.search(log_since(offset))
+            if certificates is None:
+                print("the app did not load the system's certificate authorities")
+                print_log()
+                return 1
+            print(certificates[0])
         print("ok: the app serves, stays up and its window shows it")
         return 0
     finally:
