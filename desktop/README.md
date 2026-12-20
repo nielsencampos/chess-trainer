@@ -74,6 +74,8 @@ Nothing is signed with a paid certificate, so SmartScreen and Gatekeeper warn on
   where to save, and `window.print()` opens the system print dialog. On macOS `cocoa_window.py`
   replaces pywebview's page setup: WebKit lays a printed page out at 125% and shrinks it, so
   CSS millimetres print 6.7% too large and the A4 Scoresheet took two pages; it prints at 93.75%.
+- On Linux the launcher opens links without the package's `LD_LIBRARY_PATH`: with it, `xdg-open`'s
+  helpers fail on a system newer than the build's, and the link misses the default browser.
 - On macOS the launcher sets `SSL_CERT_FILE` to the system's `/etc/ssl/cert.pem`, unless
   `SSL_CERT_FILE` or `SSL_CERT_DIR` is set: the bundled python.org Python looks for certificates
   only in its own framework folder, which a player's Mac does not have.

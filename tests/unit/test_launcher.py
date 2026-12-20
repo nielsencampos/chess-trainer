@@ -150,3 +150,35 @@ def test_certificates_come_from_the_system_on_macos(
     monkeypatch.setattr(launcher.sys, "platform", platform)
     launcher.use_system_certificates()
     assert os.environ.get("SSL_CERT_FILE") == (str(system) if expected == "system" else expected)
+
+
+@pytest.mark.parametrize("own", [None, "/opt/mine"])
+def test_a_link_opens_with_the_systems_libraries(
+    launcher: ModuleType, monkeypatch: pytest.MonkeyPatch, own: str | None
+) -> None:
+    """The browser gets the player's library path, and the app keeps the package's."""
+    seen = []
+
+    def open_browser(*args: object) -> bool:
+        """Records the library path a browser would inherit, and the arguments.
+
+        Args:
+            *args (object): What `webbrowser.open` receives.
+
+        Returns:
+            bool: True, as for a browser that started.
+        """
+        seen.append((os.environ.get("LD_LIBRARY_PATH"), args))
+        return True
+
+    monkeypatch.setattr(launcher.webbrowser, "open", open_browser)
+    monkeypatch.setattr(launcher.sys, "platform", "linux")
+    monkeypatch.setattr(launcher.sys, "frozen", True, raising=False)
+    os.environ["LD_LIBRARY_PATH"] = "/package/_internal"
+    os.environ.pop("LD_LIBRARY_PATH_ORIG", None)
+    if own:
+        os.environ["LD_LIBRARY_PATH_ORIG"] = own
+    launcher.open_links_with_system_libraries()
+    assert launcher.webbrowser.open("https://lichess.org/", 2, True)
+    assert seen == [(own, ("https://lichess.org/", 2, True))]
+    assert os.environ["LD_LIBRARY_PATH"] == "/package/_internal"
