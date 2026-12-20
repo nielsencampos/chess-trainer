@@ -146,9 +146,10 @@ export const api = {
   /**
    * Resigns a game.
    * @param {string} gameId  The game's id.
+   * @param {number} shownPlies  The plies on screen.
    * @returns {Promise<any>} The finished game.
    */
-  resign: (gameId) => request(`/games/${gameId}/resign`, {}),
+  resign: (gameId, shownPlies) => request(`/games/${gameId}/resign`, { shown_plies: shownPlies }),
   /**
    * Takes back the user's last move.
    * @param {string} gameId  The game's id.

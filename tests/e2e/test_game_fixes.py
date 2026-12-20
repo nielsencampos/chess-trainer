@@ -3,6 +3,7 @@
 import json
 import uuid
 
+import pytest
 from playwright.sync_api import Page, expect
 
 from tests.e2e.conftest import (
@@ -56,6 +57,17 @@ def choose_position(page: Page, name: str, pace: str = "instant", level: str = "
     page.locator(f'input[name="pace"][value="{pace}"]').check()
     page.locator("#time-control").select_option("none")
     page.locator("#level").select_option(level)
+
+
+def resign(page: Page) -> None:
+    """Resigns with the two clicks and waits for the end-of-game card.
+
+    Args:
+        page (Page): The page.
+    """
+    page.locator("#resign").click()
+    page.locator("#resign").click()
+    page.locator("#end-card").wait_for(state="visible")
 
 
 def test_a_game_with_a_null_move_is_refused_with_its_reason(page: Page):
@@ -186,3 +198,43 @@ def test_from_position_after_a_repetition_that_was_played_on(page: Page):
     click_move(page, "d2", "d4")
     wait_for_ply(page, 12)
     expect(page.locator("#game-error")).to_be_hidden()
+
+
+@pytest.mark.parametrize(
+    ("moves", "origin", "target", "level", "mate"),
+    [
+        ("1. f3 e5 *", "g2", "g4", "max", True),
+        ("1. e4 e5 *", "g1", "f3", "warmup", False),
+    ],
+)
+def test_resigning_before_the_bots_move_is_shown(
+    page: Page, moves: str, origin: str, target: str, level: str, mate: bool
+):
+    """The move the board never showed is in neither the list nor the PGN, even when it mates.
+
+    Args:
+        page (Page): A fresh page at 1280x720; an uncaught page error fails the test.
+        moves (str): The game to start from.
+        origin (str): The square the user moves from.
+        target (str): The square the user moves to.
+        level (str): The bot's level key.
+        mate (bool): Whether the bot's answer mates.
+    """
+    page.goto("/")
+    choose_position(page, import_game(page, moves), pace="human", level=level)
+    play(page)
+    wait_for_your_move(page)
+    with page.expect_response("**/moves") as answer:
+        click_move(page, origin, target)
+    body = answer.value.json()
+    assert body["state"]["game_over"] is mate
+    assert len(moves_text(page)) == 3  # the bot takes 2 to 6 s to show its move
+
+    with page.expect_response("**/resign") as ended:
+        resign(page)
+    expect(page.locator("#end-result")).to_have_text("You lost")
+    expect(page.locator("#end-termination")).to_have_text("by resignation")
+    expect(page.locator("#game-error")).to_be_hidden()
+    assert len(moves_text(page)) == 3
+    assert body["bot_move"]["san"] not in ended.value.json()["pgn"].split("\n\n")[1]
+    expect(square(page, target)).to_have_attribute("data-piece", "wp" if mate else "wn")

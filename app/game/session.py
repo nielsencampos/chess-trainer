@@ -600,14 +600,29 @@ class GameSession:
         self.outcome = None
         self._forget_dropped_moves()
 
-    def resign(self) -> None:
+    def resign(self, shown_plies: int | None = None) -> None:
         """Ends the game as a loss by resignation.
+
+        A bot's move the browser has not shown yet is dropped, and so is an end it caused. Only
+        that one move: a tab left behind cannot erase moves the user played.
+
+        Args:
+            shown_plies (int | None): The plies the browser shows; every move when None.
 
         Raises:
             GameFinishedError: The game is already over.
         """
-        if self.is_over:
+        unseen = (
+            shown_plies is not None and self.ply == shown_plies + 1 and self.moves[-1].by == "bot"
+        )
+        if self.outcome is not None and (
+            self.outcome.termination in DECIDED_BY_PLAYER or not unseen
+        ):
             raise GameFinishedError(self.game_id)
+        if unseen:
+            self.moves.pop()
+            self.board.pop()
+            self._forget_dropped_moves()
         self.outcome = GameResult("loss", "resignation")
 
     def flag(self, side: Side, shown_plies: int) -> None:

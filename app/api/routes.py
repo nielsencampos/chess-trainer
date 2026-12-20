@@ -25,6 +25,7 @@ from app.api.schemas import (
     NewGameRequest,
     NewGameResponse,
     RemoteImportRequest,
+    ResignRequest,
     TakeBackRequest,
     UserMoveOut,
     active_game,
@@ -613,12 +614,13 @@ async def post_move(game_id: str, body: MoveRequest, request: Request) -> MoveRe
 
 
 @router.post("/games/{game_id}/resign")
-async def resign(game_id: str, request: Request) -> GameSummary:
+async def resign(game_id: str, request: Request, body: ResignRequest | None = None) -> GameSummary:
     """`POST /api/games/{game_id}/resign`: resigns the game.
 
     Args:
         game_id (str): The game's id.
         request (Request): The HTTP request, for the app's state.
+        body (ResignRequest | None): The shown plies, if the browser sends them.
 
     Returns:
         GameSummary: The finished game.
@@ -627,7 +629,7 @@ async def resign(game_id: str, request: Request) -> GameSummary:
         HTTPException: 404 for an unknown game, 409 or 422 for a refused action, 503 without engine.
     """
     try:
-        return game_summary(_service(request).resign(game_id))
+        return game_summary(_service(request).resign(game_id, body.shown_plies if body else None))
     except GAME_ERRORS as error:
         raise _http_error(error) from error
 

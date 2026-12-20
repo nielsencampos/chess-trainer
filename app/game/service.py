@@ -460,11 +460,12 @@ class GameService:
             report |= {"truncated": True, "max": imports.MAX_GAMES}
         return report
 
-    def resign(self, game_id: str) -> GameSession:
+    def resign(self, game_id: str, shown_plies: int | None = None) -> GameSession:
         """Resigns a game and saves it.
 
         Args:
             game_id (str): The game's id.
+            shown_plies (int | None): The plies the browser shows; every move when None.
 
         Returns:
             GameSession: The game.
@@ -474,7 +475,7 @@ class GameService:
             GameFinishedError: The game is already over.
         """
         session = self.get(game_id)
-        session.resign()
+        session.resign(shown_plies)
         self.store.save(session)
         return session
 

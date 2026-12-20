@@ -581,7 +581,8 @@ export class GameController {
       return;
     }
     this.resetResign();
-    void this.endWith((gameId) => api.resign(gameId));
+    const shownPlies = this.plies.length;
+    void this.endWith((gameId) => api.resign(gameId, shownPlies));
   }
 
   /**

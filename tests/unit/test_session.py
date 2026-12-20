@@ -348,6 +348,42 @@ def test_resign_is_a_loss():
     assert game.is_over
 
 
+def test_resign_drops_the_bots_unseen_move():
+    """Resigning before the bot's move is shown drops it, with the theory it left."""
+    game = session(variant("a", VIENNA))
+    game.play_user_move("e2e4")
+    game.play_bot_move(chess.Move.from_uci("c7c5"), "engine")
+    assert game.in_theory is False
+    game.resign(1)
+    assert [record.san for record in game.moves] == ["e4"]
+    assert "1. e4 0-1" in game.pgn()
+    assert game.in_theory is True
+
+
+def test_resign_before_the_bots_mate_is_shown_is_a_resignation():
+    """The mate the user has not seen does not count: the game is lost by resignation."""
+    game = session(variant("a", VIENNA))
+    game.play_user_move("f2f3")
+    game.play_bot_move(chess.Move.from_uci("e7e5"), "engine")
+    game.play_user_move("g2g4")
+    game.play_bot_move(chess.Move.from_uci("d8h4"), "engine")
+    with pytest.raises(GameFinishedError):
+        game.resign(4)  # the mate is on the board
+    game.resign(3)
+    assert (game.outcome.result, game.outcome.termination) == ("loss", "resignation")
+    assert game.ply == 3
+
+
+def test_resign_never_drops_more_than_the_bots_last_move():
+    """A second tab that fell behind cannot erase moves the user played."""
+    game = session(variant("a", VIENNA))
+    game.play_user_move("e2e4")
+    game.play_bot_move(chess.Move.from_uci("e7e5"), "book")
+    game.play_user_move("b1c3")
+    game.resign(0)
+    assert game.ply == 3
+
+
 def test_flag_loss_win_and_insufficient_material():
     """Flag loss win and insufficient material."""
     game = session(variant("a", VIENNA))
