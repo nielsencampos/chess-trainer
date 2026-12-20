@@ -8,6 +8,7 @@ import { OpeningTree } from "./opening-tree.js";
 import { levelLabel } from "./levels.js";
 import { sanText } from "./notation.js";
 import { getPref, setPref } from "./prefs.js";
+import { Rules } from "./rules.js";
 
 
 /**
@@ -47,6 +48,21 @@ const byId = (id) => /** @type {any} */ (document.getElementById(id));
 /** The moves the bot may start deviating from, and its chances per move (brief §6). */
 const DEVIATE_FROM = [3, 4, 5, 6, 7];
 const DEVIATE_CHANCE = [20, 30, 40, 50, 60, 70];
+
+/**
+ * The moves of a game after which it is over, so no game can start from them.
+ * @param {string[]} sans  The game's moves, in English SAN.
+ * @returns {Set<number>} Their plies: the mate, or a repetition nobody claimed, for example.
+ */
+function endingPlies(sans) {
+  const rules = new Rules();
+  const plies = new Set();
+  sans.forEach((san, index) => {
+    rules.moveSan(san);
+    if (rules.isGameOver()) plies.add(index + 1);
+  });
+  return plies;
+}
 
 /** The New Game card. Its choices are kept per browser and read into a GameSetup on Play. */
 export class SetupCard {
@@ -133,9 +149,17 @@ export class SetupCard {
     this.savedGames = [];
     /** @type {string | null} */
     this.savedGameId = null;
+    /** The move chosen in that game; 0 is its end. */
+    this.savedPly = 0;
+    byId("from-saved-ply").addEventListener("change", () => {
+      this.savedPly = Number(byId("from-saved-ply").value);
+    });
     byId("from-saved-search").addEventListener("input", () => this.renderSavedGames());
     for (const radio of radios('input[name="from-mode"]')) {
-      radio.addEventListener("change", () => this.renderFromSavedHelp());
+      radio.addEventListener("change", () => {
+        this.renderFromSavedHelp();
+        this.renderPlyOptions();
+      });
     }
     this.renderFromSavedHelp();
     /** @type {{position: number, fen: string} | null} */
@@ -183,9 +207,7 @@ export class SetupCard {
     this.tree.relocalize();
     this.renderFromSavedHelp();
     this.renderChess960Number();
-    const ply = byId("from-saved-ply").value;
     this.renderSavedGames();
-    if (ply) byId("from-saved-ply").value = ply;
   }
 
   /**
@@ -355,10 +377,10 @@ export class SetupCard {
     // The game may have been deleted while its review was open: then nothing is picked.
     if (!this.savedGames.some((game) => game.game_id === gameId)) return;
     this.savedGameId = gameId;
-    this.renderSavedGames();
-    if (ply > 0) byId("from-saved-ply").value = String(ply);
+    this.savedPly = ply;
     this.setRadio("from-mode", "position", "position");
     this.renderFromSavedHelp();
+    this.renderSavedGames();
   }
 
   /**
@@ -403,6 +425,7 @@ export class SetupCard {
     box.checked = this.savedGameId === game.game_id;
     box.addEventListener("change", () => {
       this.savedGameId = game.game_id;
+      this.savedPly = 0;
       this.renderPlyOptions();
       this.updateSelectionState();
     });
@@ -427,7 +450,8 @@ export class SetupCard {
   }
 
   /**
-   * Lists the chosen game's moves to start from, the end first.
+   * Lists the chosen game's moves to start from, the end first. From position cannot start
+   * where the game is over, so there the last move before it is chosen instead.
    * @returns {void}
    */
   renderPlyOptions() {
@@ -436,12 +460,17 @@ export class SetupCard {
     const game = this.savedGames.find((item) => item.game_id === this.savedGameId);
     select.disabled = !game;
     if (!game) return;
+    const ended = this.radioValue("from-mode") === "position" ? endingPlies(game.sans) : new Set();
     select.add(new Option(t("fromSaved.end", { count: game.plies }), String(game.plies)));
     game.sans.forEach((/** @type {string} */ san, /** @type {number} */ index) => {
       const number = Math.floor(index / 2) + 1;
       const dots = index % 2 === 0 ? "." : "...";
       select.add(new Option(`${number}${dots} ${sanText(san)}`, String(index + 1)));
     });
+    for (const option of select.options) option.disabled = ended.has(Number(option.value));
+    let ply = this.savedPly || game.plies;
+    while (ended.has(ply)) ply -= 1; // No game is over at its first move.
+    select.value = String(ply);
   }
 
   /**

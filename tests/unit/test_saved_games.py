@@ -724,6 +724,31 @@ def test_from_position_replays_the_games_moves_when_a_position_repeats(client):
     assert [move["san"] for move in game["moves"]][:6] == ["Nf3", "Nf6", "Ng1", "Ng8", "e4", "e5"]
 
 
+# Both sides went on after the threefold repetition at ply 8.
+REPETITION_PLAYED_ON = """[White "Ana"]
+[Black "Bia"]
+[Result "1-0"]
+
+1. Nf3 Nf6 2. Ng1 Ng8 3. Nf3 Nf6 4. Ng1 Ng8 5. e4 e5 6. d4 exd4 1-0
+"""
+
+
+def test_from_position_judges_only_the_final_position(client):
+    """A repetition on the way does not end the new game; one at the chosen move does.
+
+    Args:
+        client (TestClient): The API on a fresh copy of the database, with the fake engine.
+    """
+    game_id = imported_id(client, REPETITION_PLAYED_ON)
+    body = new_from(client, game_id, upto_ply=10, mode="position").json()
+    assert body["state"]["game_over"] is False
+    game = client.get(f"/api/games/{body['state']['game_id']}").json()
+    assert (game["result"], game["termination"]) == (None, None)
+    played = client.post(f"/api/games/{body['state']['game_id']}/moves", json={"uci": "d2d4"})
+    assert played.status_code == 200
+    assert new_from(client, game_id, upto_ply=8, mode="position").status_code == 422
+
+
 def test_a_refused_start_leaves_the_active_game(client):
     """Starting from a position that already ended the game is refused and abandons nothing.
 

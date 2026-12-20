@@ -560,11 +560,15 @@ class GameSession:
     def play_given_move(self, uci: str) -> None:
         """Plays a move that was already played in the game this one continues from.
 
+        That game went on after it, so an end it reached on the way, such as a repetition nobody
+        claimed, does not count: only the last given move can leave an outcome.
+
         Args:
             uci (str): The move in UCI.
         """
         move = chess.Move.from_uci(uci)
         by: Side = "user" if self.is_user_turn else "bot"
+        self.outcome = None
         self._push(move, by, "book", None, None)
 
     def take_back(self, shown_plies: int) -> None:
