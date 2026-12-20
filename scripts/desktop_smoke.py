@@ -1,8 +1,9 @@
 """Smoke check of a desktop build: it serves, stays up and its window shows the app.
 
 Starts it, asks the health endpoint, checks it stays up and that its window left the starting
-page for the app (a line in the app's log), then closes it. On macOS it also checks, in the log,
-that the app loaded the system's certificate authorities, which the game import needs.
+page for the app (a line in the app's log), then closes it. On Linux it first checks that the
+package has no libxkbcommon. On macOS it also checks, in the log, that the app loaded the system's
+certificate authorities, which the game import needs.
 
 Usage: python scripts/desktop_smoke.py EXECUTABLE
 
@@ -95,6 +96,13 @@ def main(executable: str) -> int:
     Returns:
         int: 0 on success, 1 on a failure.
     """
+    if sys.platform == "linux":
+        # It must come from the system, like its partner libxkbcommon-x11: bundled, a change of
+        # keyboard layout on X11 crashed the app (SYSTEM_LIBS in desktop/chess-trainer.spec).
+        bundled = sorted(map(str, Path(executable).parent.rglob("libxkbcommon*")))
+        if bundled:
+            print(f"the package must not bundle libxkbcommon: {', '.join(bundled)}")
+            return 1
     if health() is not None:
         print(f"something already answers on {URL}")
         return 1
