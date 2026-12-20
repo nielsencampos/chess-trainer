@@ -386,18 +386,20 @@ export class SetupCard {
   }
 
   /**
-   * One saved game to choose; Chess960 games cannot be chosen yet.
+   * One saved game to choose. Chess960 games cannot be chosen yet, nor can games with a null
+   * move, which older versions imported.
    * @param {any} game  The game, as the API lists it.
    * @returns {HTMLLabelElement} The row.
    */
   savedGameRow(game) {
+    const nullMove = game.sans.includes("--");
     const label = document.createElement("label");
-    label.className = `saved-game${game.chess960 ? " is-disabled" : ""}`;
+    label.className = `saved-game${game.chess960 || nullMove ? " is-disabled" : ""}`;
     const box = document.createElement("input");
     box.type = "radio";
     box.name = "from-saved-game";
     box.value = game.game_id;
-    box.disabled = game.chess960;
+    box.disabled = game.chess960 || nullMove;
     box.checked = this.savedGameId === game.game_id;
     box.addEventListener("change", () => {
       this.savedGameId = game.game_id;
@@ -417,6 +419,7 @@ export class SetupCard {
       who,
       t("saved.plies", { count: game.plies }),
       ...(game.chess960 ? [t("fromSaved.chess960")] : []),
+      ...(nullMove ? [t("import.error.invalid_moves")] : []),
     ]);
     text.append(name, details);
     label.append(box, text);

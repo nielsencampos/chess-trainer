@@ -32,7 +32,7 @@ from app.game.session import (
     chess960_line,
     chess960_position_of,
 )
-from app.game.store import GAME_LINE_PREFIX, GameStore, restore_session
+from app.game.store import GAME_LINE_PREFIX, NULL_UCI, GameStore, restore_session
 
 MAX_GAMES_IN_MEMORY = 32
 # How long each of the two searches that check an engine deviation may take, at most.
@@ -346,6 +346,9 @@ class GameService:
     def active_session(self) -> GameSession | None:
         """The unfinished game, from memory or rebuilt from the database.
 
+        One stuck on a null move, from a game imported by an older version, ends as abandoned: the
+        browser cannot show it, so the user could not even resign.
+
         Returns:
             GameSession | None: The game, or None if there is none.
         """
@@ -356,6 +359,10 @@ class GameService:
         if session is None:
             session = restore_session(row, self.book, self.opening_names, self.rng, self.store)
             if session is None:
+                return None
+            if any(record.uci == NULL_UCI for record in session.moves):
+                session.outcome = GameResult("loss", "abandoned")
+                self.store.save(session)
                 return None
             self._remember(session)
         return session

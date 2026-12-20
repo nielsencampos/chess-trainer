@@ -171,6 +171,8 @@ def _read_one(
     ucis: list[str] = []
     named: tuple[str, str] | None = None
     for move in game.mainline_moves():
+        if not move:  # a null move, "--": analysis may have one, a game on the board cannot
+            return "invalid_moves", board.san(move)
         sans.append(board.san(move))
         ucis.append(move.uci())
         board.push(move)

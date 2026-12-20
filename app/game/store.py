@@ -26,6 +26,8 @@ from app.game.session import (
 from app.locales import DEFAULT_LOCALE
 
 GAME_LINE_PREFIX = "game:"
+# Versions up to 1.0.2 imported games with null moves ("--"), which the browser cannot play.
+NULL_UCI = chess.Move.null().uci()
 
 
 # Columns of `games`, in table order, after every migration.
@@ -204,7 +206,8 @@ class GameStore:
             key (str): `game:<game id>:<plies to follow>`.
 
         Returns:
-            Variant | None: The line, or None if the game is unknown, has a `[FEN]` or no moves.
+            Variant | None: The line, or None if the game is unknown, has a `[FEN]`, a null move
+                or no moves.
         """
         _, game_id, plies = key.split(":")
         cursor = self._connection.cursor()
@@ -217,7 +220,10 @@ class GameStore:
         if row is None or "[fen " in row[2].lower():
             return None
         eco, opening, _, moves_json = row
-        moves = json.loads(moves_json)[: int(plies)]
+        moves = json.loads(moves_json)
+        if any(move["uci"] == NULL_UCI for move in moves):
+            return None
+        moves = moves[: int(plies)]
         if not moves:
             return None
         board = chess.Board()
