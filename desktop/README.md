@@ -23,9 +23,10 @@ build/dist/chess-trainer/chess-trainer
 The result is a folder of about 625 MB on Linux, most of it Qt WebEngine (the window's browser
 engine), Stockfish and DuckDB. On macOS PyInstaller also makes `build/dist/Chess Trainer.app`.
 
-On Linux the package leaves out `libstdc++`, `libgcc_s` and `libgbm`: the video driver needs the
-system's own, which may be newer than the build system's (`SYSTEM_LIBS` in the spec). A build made on
-your machine does not show this problem; the CI package on a newer distribution does.
+On Linux the package leaves out some libraries and uses the system's own, which may be newer than the
+build system's (`SYSTEM_LIBS` in the spec): `libstdc++`, `libgcc_s` and `libgbm`, which the video
+driver needs, and `libxkbcommon` and `libxkbcommon-x11`, which must be the same version as each other.
+A build made on your machine does not show these problems; the CI package on a newer distribution does.
 
 On macOS, where nobody here can try it by hand, CI also runs `scripts/desktop_webview_check.py`:
 from source, it exports a PGN and prints the Scoresheet in the real WKWebView window, with only the
@@ -33,8 +34,9 @@ save and print panels replaced (by a fixed path and a print to PDF), and checks 
 and PDF are kept as the job's `webview-check-*` artifact.
 
 `scripts/desktop_smoke.py EXECUTABLE` starts a build, checks `/api/health` (with the bundled
-Stockfish) and that the window stays up, and closes it. On macOS it also checks that the app loaded
-the system's certificate authorities.
+Stockfish) and that the window stays up, and closes it. On Linux it first checks that the package
+has no `libxkbcommon`. On macOS it also checks that the app loaded the system's certificate
+authorities.
 
 ## CI and releases
 
