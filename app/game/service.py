@@ -346,11 +346,11 @@ class GameService:
     def active_session(self) -> GameSession | None:
         """The unfinished game, from memory or rebuilt from the database.
 
-        One stuck on a null move, from a game imported by an older version, ends as abandoned: the
-        browser cannot show it, so the user could not even resign.
+        A game with a null move, which an older version imported, ends as abandoned and is not
+        returned: the browser cannot show it, so the user could not even resign.
 
         Returns:
-            GameSession | None: The game, or None if there is none.
+            GameSession | None: The game, or None if there is none or it was just abandoned.
         """
         row = self.store.active_row()
         if row is None:

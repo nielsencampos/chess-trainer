@@ -610,7 +610,8 @@ class GameSession:
             shown_plies (int | None): The plies the browser shows; every move when None.
 
         Raises:
-            GameFinishedError: The game is already over.
+            GameFinishedError: The game is already over, unless a bot's move the browser has not
+                shown ended it.
         """
         unseen = (
             shown_plies is not None and self.ply == shown_plies + 1 and self.moves[-1].by == "bot"
