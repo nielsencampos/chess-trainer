@@ -66,7 +66,17 @@ a.datas = [d for d in a.datas if not UNUSED_QT.search(d[0].replace("\\", "/"))]
 # newer distribution's driver needs: next to the bundled libstdc++ (Ubuntu 22.04) Ubuntu 26.04's Mesa
 # did not load, for lack of GLIBCXX_3.4.31, and the app aborted before its window opened (1.0.1).
 # The bundled libgbm did not work with that Mesa either, so the window drew without the GPU.
-SYSTEM_LIBS = {"libstdc++.so.6", "libgcc_s.so.1", "libgbm.so.1"}
+# libxkbcommon and libxkbcommon-x11 share private structures, so both must be the same version. The
+# CI's package has only the first, and Qt found the second in the system: on X11 in Ubuntu 26.04,
+# changing the keyboard layout crashed the app (up to 1.0.3). Neither is bundled, whichever of them
+# the build system has. scripts/desktop_smoke.py checks it.
+SYSTEM_LIBS = {
+    "libstdc++.so.6",
+    "libgcc_s.so.1",
+    "libgbm.so.1",
+    "libxkbcommon.so.0",
+    "libxkbcommon-x11.so.0",
+}
 if sys.platform == "linux":
     a.binaries = [b for b in a.binaries if Path(b[0]).name not in SYSTEM_LIBS]
 
