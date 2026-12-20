@@ -1,6 +1,6 @@
 ; Inno Setup script for the Windows installer (built in CI by .github/workflows/desktop.yml).
-;   iscc /DAppVersion=1.0.2 /DSourceDir=build\dist\chess-trainer /DOutputDir=build\out ^
-;        /DOutputName=chess-trainer-v1.0.2-windows-x64-setup desktop\windows\chess-trainer.iss
+;   iscc /DAppVersion=1.0.3 /DSourceDir=build\dist\chess-trainer /DOutputDir=build\out ^
+;        /DOutputName=chess-trainer-v1.0.3-windows-x64-setup desktop\windows\chess-trainer.iss
 ; A per-user install, no administrator needed: the program goes to
 ; %LOCALAPPDATA%\Programs\Chess Trainer. The data stays in %LOCALAPPDATA%\chess-trainer, which
 ; the uninstaller never touches. Files an installer writes carry no "downloaded from the
