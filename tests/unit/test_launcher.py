@@ -152,33 +152,64 @@ def test_certificates_come_from_the_system_on_macos(
     assert os.environ.get("SSL_CERT_FILE") == (str(system) if expected == "system" else expected)
 
 
-@pytest.mark.parametrize("own", [None, "/opt/mine"])
-def test_a_link_opens_with_the_systems_libraries(
-    launcher: ModuleType, monkeypatch: pytest.MonkeyPatch, own: str | None
-) -> None:
-    """The browser gets the player's library path, and the app keeps the package's."""
-    seen = []
+@pytest.fixture
+def packaged(launcher: ModuleType, monkeypatch: pytest.MonkeyPatch) -> ModuleType:
+    """The launcher as in the Linux package, with the package's library path.
 
-    def open_browser(*args: object) -> bool:
-        """Records the library path a browser would inherit, and the arguments.
+    Args:
+        launcher (ModuleType): The launcher.
+        monkeypatch (pytest.MonkeyPatch): Makes it look packaged, on Linux.
 
-        Args:
-            *args (object): What `webbrowser.open` receives.
-
-        Returns:
-            bool: True, as for a browser that started.
-        """
-        seen.append((os.environ.get("LD_LIBRARY_PATH"), args))
-        return True
-
-    monkeypatch.setattr(launcher.webbrowser, "open", open_browser)
+    Returns:
+        ModuleType: `desktop.launcher`.
+    """
+    monkeypatch.setattr(launcher.webbrowser, "open", lambda *args: ("webbrowser", args))
     monkeypatch.setattr(launcher.sys, "platform", "linux")
     monkeypatch.setattr(launcher.sys, "frozen", True, raising=False)
-    os.environ["LD_LIBRARY_PATH"] = "/package/_internal"
     os.environ.pop("LD_LIBRARY_PATH_ORIG", None)
+    os.environ["LD_LIBRARY_PATH"] = "/package/_internal"
+    return launcher
+
+
+@pytest.mark.parametrize("own", [None, "/opt/mine"])
+def test_a_link_opens_with_the_systems_libraries(
+    packaged: ModuleType, monkeypatch: pytest.MonkeyPatch, own: str | None
+) -> None:
+    """`xdg-open` gets the player's library path, and the app keeps the package's."""
+    started = []
+
+    def popen(command: list[str], env: dict[str, str], start_new_session: bool) -> object:
+        """Records a program instead of starting it.
+
+        Args:
+            command (list[str]): The program and its arguments.
+            env (dict[str, str]): Its environment.
+            start_new_session (bool): Whether it leaves the app's session.
+
+        Returns:
+            object: Not a process, so waiting for it would fail the test.
+        """
+        started.append((command, env, start_new_session))
+        return object()
+
     if own:
         os.environ["LD_LIBRARY_PATH_ORIG"] = own
-    launcher.open_links_with_system_libraries()
-    assert launcher.webbrowser.open("https://lichess.org/", 2, True)
-    assert seen == [(own, ("https://lichess.org/", 2, True))]
-    assert os.environ["LD_LIBRARY_PATH"] == "/package/_internal"
+    before = dict(os.environ)
+    monkeypatch.setattr(packaged.subprocess, "Popen", popen)
+    packaged.open_links_with_system_libraries()
+    assert packaged.webbrowser.open("https://lichess.org/", 2, True) is True
+    expected = {k: v for k, v in before.items() if k != "LD_LIBRARY_PATH"}
+    if own:
+        expected["LD_LIBRARY_PATH"] = own
+    assert started == [(["xdg-open", "https://lichess.org/"], expected, True)]
+    assert dict(os.environ) == before
+
+
+def test_a_link_without_xdg_open_goes_to_webbrowser(
+    packaged: ModuleType, monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A system without `xdg-open` still gets Python's own search for a browser."""
+    monkeypatch.setenv("PATH", str(tmp_path))  # an empty folder
+    packaged.open_links_with_system_libraries()
+    opened = packaged.webbrowser.open("https://lichess.org/", 2, True)
+    assert opened == ("webbrowser", ("https://lichess.org/", 2, True))
