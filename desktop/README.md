@@ -33,7 +33,8 @@ save and print panels replaced (by a fixed path and a print to PDF), and checks 
 and PDF are kept as the job's `webview-check-*` artifact.
 
 `scripts/desktop_smoke.py EXECUTABLE` starts a build, checks `/api/health` (with the bundled
-Stockfish) and that the window stays up, and closes it.
+Stockfish) and that the window stays up, and closes it. On macOS it also checks that the app loaded
+the system's certificate authorities.
 
 ## CI and releases
 
@@ -73,6 +74,9 @@ Nothing is signed with a paid certificate, so SmartScreen and Gatekeeper warn on
   where to save, and `window.print()` opens the system print dialog. On macOS `cocoa_window.py`
   replaces pywebview's page setup: WebKit lays a printed page out at 125% and shrinks it, so
   CSS millimetres print 6.7% too large and the A4 Scoresheet took two pages; it prints at 93.75%.
+- On macOS the launcher sets `SSL_CERT_FILE` to the system's `/etc/ssl/cert.pem`, unless
+  `SSL_CERT_FILE` or `SSL_CERT_DIR` is set: the bundled python.org Python looks for certificates
+  only in its own framework folder, which a player's Mac does not have.
 - On Windows the window gets no `icon`: the `.exe` has it, and pywebview's form throws on a PNG. WebKit reads a blob download
   after the click, so `web/js/download.js` revokes the blob's URL a minute later, not at once.
 - On Windows, Stockfish starts with `CREATE_NO_WINDOW` (`app/engine/process.py`), or the windowed

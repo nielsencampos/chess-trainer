@@ -7,6 +7,7 @@ the browser, the frontend and its rules stay real.
 import json
 import re
 
+import pytest
 from playwright.sync_api import Page, expect
 
 from tests.e2e.conftest import (
@@ -837,3 +838,76 @@ def test_recorded_sounds_load_and_the_bots_play_lower(page: Page):
         assert item["peak"] > 0.05, name
         assert 0.05 < item["seconds"] < 1, name
     assert result["bot"]["seconds"] > result["move"]["seconds"]  # slower, so lower
+
+
+def test_the_clock_sounds_once_the_moves_sound_has_finished(page: Page):
+    """The clock sounds once the move's sound has finished, for every move sound and both sides.
+
+    The audio context is a stand-in that records what is scheduled, so no speakers are needed.
+
+    Args:
+        page (Page): A fresh page at 1280x720; an uncaught page error fails the test.
+    """
+    page.goto("/")
+    page.locator(".square").first.wait_for()
+    result = page.evaluate(
+        """async () => {
+          const { sound } = await import("/js/sound.js");
+          await sound.loading;
+          const decoded = sound.buffers;
+          const played = [];
+          const context = {
+            currentTime: 10,
+            state: "running",
+            createBufferSource: () => ({
+              playbackRate: { value: 1 },
+              connect() {},
+              start(time) {
+                const type = [...decoded].find(([, buffer]) => buffer === this.buffer)[0];
+                // A start in the past is a start now, as in Web Audio.
+                const from = Math.max(time, context.currentTime);
+                const to = from + this.buffer.duration / this.playbackRate.value;
+                played.push({ type, from, to });
+              },
+            }),
+          };
+          Object.assign(sound, { context, master: {}, unlocked: true, enabled: true });
+          const take = () => played.splice(0);
+
+          const out = { ready: [], decoding: [] };
+          for (const san of ["e4", "Bxc6", "O-O", "Bb5+"]) {
+            for (const byBot of [false, true]) {
+              sound.playMove(san, { byBot, clock: true });
+              out.ready.push(take());
+
+              // The first move, with the files decoded only 5 s later.
+              sound.buffers = new Map();
+              let finish;
+              sound.loading = new Promise((resolve) => (finish = resolve)).then(() => {
+                sound.buffers = decoded;
+              });
+              sound.playMove(san, { byBot, clock: true });
+              context.currentTime += 5;
+              finish();
+              await sound.loading;
+              out.decoding.push(take());
+            }
+          }
+
+          sound.buffers = new Map([...decoded].filter(([type]) => type !== "capture"));
+          sound.playMove("Bxc6", { clock: true });
+          await sound.loading;
+          out.failed = take();
+          out.now = context.currentTime;
+          return out;
+        }"""
+    )
+    moves = ["move", "move", "capture", "capture", "castle", "castle", "check", "check"]
+    for case in ("ready", "decoding"):
+        assert [[item["type"] for item in pair] for pair in result[case]] == [
+            [move, "clock"] for move in moves
+        ], case
+        for move, clock in result[case]:
+            assert clock["from"] == pytest.approx(move["to"], abs=0.001), (case, move["type"])
+    # Without the move's file there is nothing to wait for.
+    assert [(item["type"], item["from"]) for item in result["failed"]] == [("clock", result["now"])]

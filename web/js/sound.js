@@ -12,9 +12,8 @@ export const SOUND_TYPES = ["move", "capture", "castle", "check", "clock", "star
 const DEFAULT_VOLUME = 0.7;
 // A bot move plays a little slower, so it sounds slightly lower.
 const BOT_RATE = 0.94;
-// The end comes after the last move's sound, and the clock is pressed just after the move.
+// The end comes after the last move's sound.
 const END_DELAY_S = 0.2;
-const CLOCK_DELAY_S = 0.25;
 
 /**
  * Fetches and decodes every sound file.
@@ -133,21 +132,26 @@ class SoundPlayer {
   /**
    * Plays a sound if sound is on and audio is unlocked, and tells test hooks about it.
    * @param {SoundType} type  The event.
-   * @param {{byBot?: boolean, delay?: number}} [options]  A bot move sounds slightly lower;
-   *   `delay` is in seconds from now.
+   * @param {{byBot?: boolean, after?: SoundType}} [options]  A bot move sounds slightly lower;
+   *   `after` is a sound played just before by the same side, which this one waits for.
    * @returns {void}
    */
-  play(type, { byBot = false, delay = 0 } = {}) {
+  play(type, { byBot = false, after } = {}) {
     if (!this.enabled || !this.unlocked || !this.ready()) return;
     const context = /** @type {AudioContext} */ (this.context);
-    const at = context.currentTime + (type === "end" ? END_DELAY_S : delay);
+    const at = context.currentTime + (type === "end" ? END_DELAY_S : 0);
     /**
      * Schedules the sound, once its file is decoded.
      * @returns {void}
      */
     const start = () => {
       const buffer = this.buffers.get(type);
-      if (buffer) scheduleSound(context, /** @type {GainNode} */ (this.master), buffer, at, byBot);
+      if (!buffer) return;
+      const previous = after && this.buffers.get(after); // Missing if its file failed: no wait.
+      const wait = previous ? previous.duration / (byBot ? BOT_RATE : 1) : 0;
+      // When the files were decoded only after `at`, the previous sound starts now, not at `at`.
+      const time = Math.max(at, context.currentTime) + wait;
+      scheduleSound(context, /** @type {GainNode} */ (this.master), buffer, time, byBot);
     };
     // Before the files are decoded, the sound plays as soon as they are, if still in time.
     if (this.buffers.has(type)) start();
@@ -156,15 +160,16 @@ class SoundPlayer {
   }
 
   /**
-   * Plays the sound of a move, and the clock being pressed after it in a timed game.
+   * Plays the sound of a move and, in a timed game, the clock once that sound has finished.
    * @param {string} san  The move in SAN.
    * @param {{byBot?: boolean, clock?: boolean}} [options]  Whether the bot played it, and
    *   whether a clock is pressed after it.
    * @returns {void}
    */
   playMove(san, { byBot = false, clock = false } = {}) {
-    this.play(moveSound(san), { byBot });
-    if (clock) this.play("clock", { byBot, delay: CLOCK_DELAY_S });
+    const type = moveSound(san);
+    this.play(type, { byBot });
+    if (clock) this.play("clock", { byBot, after: type });
   }
 
   /**

@@ -9,6 +9,7 @@ import html
 import json
 import logging
 import os
+import ssl
 import sys
 import threading
 import urllib.error
@@ -26,6 +27,8 @@ DEFAULT_PORT = 47800
 BUNDLE = Path(getattr(sys, "_MEIPASS", Path(__file__).parent.parent))
 # Loopback never goes through a proxy: a system proxy could answer for 127.0.0.1 instead.
 LOOPBACK = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+
+MACOS_CERTIFICATES = Path("/etc/ssl/cert.pem")  # the authorities macOS ships for OpenSSL
 
 
 class LaunchError(RuntimeError):
@@ -47,6 +50,24 @@ def configure(data_dir: Path) -> None:
         stockfish = BUNDLE / ".cache" / stockfish.name
     os.environ.setdefault("STOCKFISH_PATH", str(stockfish))
     os.environ.setdefault("STOCKFISH_VERSION_FILE", str(stockfish.parent / "VERSION"))
+
+
+def use_system_certificates() -> None:
+    """Points Python at the certificate authorities macOS ships, for the game import (macOS).
+
+    The package is built with python.org's Python, whose OpenSSL looks for them only in
+    /Library/Frameworks/Python.framework, a folder that a player's Mac does not have. A
+    variable the player set wins. Linux (/etc/ssl) and Windows (its certificate store) find theirs.
+    Then it logs how many authorities Python loads, and from where: scripts/desktop_smoke.py reads
+    that line.
+    """
+    if sys.platform != "darwin":
+        return
+    chosen = "SSL_CERT_FILE" in os.environ or "SSL_CERT_DIR" in os.environ
+    if not chosen and MACOS_CERTIFICATES.is_file():
+        os.environ["SSL_CERT_FILE"] = str(MACOS_CERTIFICATES)
+    count = len(ssl.create_default_context().get_ca_certs())
+    logging.info("%d certificate authorities, %s", count, ssl.get_default_verify_paths())
 
 
 def unblock_bundle() -> int:
@@ -109,12 +130,17 @@ def start_server(port: int) -> tuple[uvicorn.Server, threading.Thread]:
         tuple[uvicorn.Server, threading.Thread]: The server and its thread.
 
     Raises:
-        LaunchError: The server stopped before serving, such as on a bad database.
+        LaunchError: The app cannot be created, such as on a locked database, or the server
+            stopped before serving.
     """
     from app.main import create_app  # after configure(): the settings are read here
 
+    try:
+        app = create_app()
+    except Exception as error:
+        raise LaunchError("the app could not be created") from error
     # One worker, as in the image: DuckDB allows one writing process per file.
-    config = uvicorn.Config(create_app(), host=HOST, port=port, workers=1, log_config=None)
+    config = uvicorn.Config(app, host=HOST, port=port, workers=1, log_config=None)
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, name="server", daemon=True)
     thread.start()
@@ -181,6 +207,7 @@ def main() -> None:
     )
     if unblocked := unblock_bundle():
         logging.info("removed the downloaded-file mark from %d files", unblocked)
+    use_system_certificates()
     port = int(os.environ.get("CHESS_TRAINER_PORT", DEFAULT_PORT))
     log = data_dir / f"{APP_NAME}.log"
     linux = sys.platform == "linux"
