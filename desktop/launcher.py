@@ -109,12 +109,17 @@ def start_server(port: int) -> tuple[uvicorn.Server, threading.Thread]:
         tuple[uvicorn.Server, threading.Thread]: The server and its thread.
 
     Raises:
-        LaunchError: The server stopped before serving, such as on a bad database.
+        LaunchError: The app cannot be created, such as on a locked database, or the server
+            stopped before serving.
     """
     from app.main import create_app  # after configure(): the settings are read here
 
+    try:
+        app = create_app()
+    except Exception as error:
+        raise LaunchError("the app could not be created") from error
     # One worker, as in the image: DuckDB allows one writing process per file.
-    config = uvicorn.Config(create_app(), host=HOST, port=port, workers=1, log_config=None)
+    config = uvicorn.Config(app, host=HOST, port=port, workers=1, log_config=None)
     server = uvicorn.Server(config)
     thread = threading.Thread(target=server.run, name="server", daemon=True)
     thread.start()
