@@ -4,6 +4,7 @@ import re
 import uuid
 from pathlib import Path
 
+import pytest
 from playwright.sync_api import Page, expect
 
 from tests.e2e.conftest import (
@@ -533,6 +534,26 @@ def test_import_by_text_and_by_file(page: Page, tmp_path):
 
     path = tmp_path / "games.pgn"
     path.write_text(unique, encoding="utf-8")
+    page.locator("#import-file").set_input_files(str(path))
+    expect(page.locator("#import-summary")).to_have_text("1 imported, 0 already saved, 0 refused.")
+    page.locator("#tab-saved").click()
+    expect(page.locator(".saved-game", has_text=name)).to_have_count(1)
+
+
+@pytest.mark.parametrize("encoding", ["utf-8", "utf-8-sig", "cp1252"])
+def test_import_file_keeps_accents(page: Page, tmp_path, encoding):
+    """A file keeps its accents in UTF-8, with or without a BOM, and in Windows-1252.
+
+    Args:
+        page (Page): A fresh page at 1280x720; an uncaught page error fails the test.
+        tmp_path (Path): A temporary folder for this test.
+        encoding (str): The file's encoding.
+    """
+    name = f"Müller{uuid.uuid4().hex}"
+    path = tmp_path / "games.pgn"
+    path.write_text(f'[White "{name}"]\n[Black "Y"]\n\n1. d4 d5 *\n', encoding=encoding)
+    page.goto("/")
+    page.locator("#tab-import").click()
     page.locator("#import-file").set_input_files(str(path))
     expect(page.locator("#import-summary")).to_have_text("1 imported, 0 already saved, 0 refused.")
     page.locator("#tab-saved").click()
