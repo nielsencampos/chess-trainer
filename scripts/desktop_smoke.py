@@ -97,8 +97,9 @@ def main(executable: str) -> int:
         int: 0 on success, 1 on a failure.
     """
     if sys.platform == "linux":
-        # It must come from the system, like its partner libxkbcommon-x11: bundled, a change of
-        # keyboard layout on X11 crashed the app (SYSTEM_LIBS in desktop/chess-trainer.spec).
+        # libxkbcommon must come from the system, like its partner libxkbcommon-x11: when the
+        # package bundled it, a change of keyboard layout on X11 crashed the app (SYSTEM_LIBS in
+        # desktop/chess-trainer.spec).
         bundled = sorted(map(str, Path(executable).parent.rglob("libxkbcommon*")))
         if bundled:
             print(f"the package must not bundle libxkbcommon: {', '.join(bundled)}")
