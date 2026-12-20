@@ -58,6 +58,8 @@ def use_system_certificates() -> None:
     The package is built with python.org's Python, whose OpenSSL looks for them only in
     /Library/Frameworks/Python.framework, a folder that a player's Mac does not have. A
     variable the player set wins. Linux (/etc/ssl) and Windows (its certificate store) find theirs.
+    Then it logs how many authorities Python loads, and from where: scripts/desktop_smoke.py reads
+    that line.
     """
     if sys.platform != "darwin":
         return
@@ -65,7 +67,6 @@ def use_system_certificates() -> None:
     if not chosen and MACOS_CERTIFICATES.is_file():
         os.environ["SSL_CERT_FILE"] = str(MACOS_CERTIFICATES)
     count = len(ssl.create_default_context().get_ca_certs())
-    # scripts/desktop_smoke.py reads this line.
     logging.info("%d certificate authorities, %s", count, ssl.get_default_verify_paths())
 
 
