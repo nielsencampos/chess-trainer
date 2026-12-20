@@ -98,3 +98,14 @@ def test_a_game_without_annotations_has_only_the_moves():
     """A game without annotations has only the moves."""
     moves = moves_of("1. e4 e5 *")
     assert set(moves[0]) == {"ply", "san", "uci", "fen"}
+
+
+def test_several_comments_on_a_move_read_as_one():
+    """Several comments on a move read as one, and a repeated command counts the first time."""
+    moves = moves_of(
+        "1. e4 { one } { [%eval 0.1] [%clk 0:04:50] } { two } { [%eval 0.9] [%clk 0:04:40] } "
+        "e5 { a } { [%c_effect e5;square;e5;type;Best] } { [%timestamp 23] } *"
+    )
+    assert (moves[0]["comment"], moves[0]["clock_ms"]) == ("one two", 290_000)
+    assert moves[0]["eval"] == {"cp": 10, "mate": None}
+    assert (moves[1]["comment"], moves[1]["kind"], moves[1]["spent_ms"]) == ("a", "best", 2_300)

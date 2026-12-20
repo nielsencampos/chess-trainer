@@ -80,7 +80,7 @@ def annotation_count(game: chess.pgn.Game) -> int:
     for node in _all_nodes(game):
         if node is not game:
             count += bool(node.nags) + (node.eval() is not None)
-        count += bool(COMMAND.sub(" ", node.comment).strip()) + len(node.variations[1:])
+        count += bool(COMMAND.sub(" ", " ".join(node.comments)).strip()) + len(node.variations[1:])
     return count
 
 

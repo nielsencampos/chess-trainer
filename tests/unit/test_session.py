@@ -167,6 +167,17 @@ def test_move_from_unselected_variation_is_a_deviation_with_expected_moves():
     assert game.deviations == [deviation]
 
 
+def test_a_deviation_and_the_clock_share_one_comment_in_the_pgn():
+    """A deviation and the clock share one comment in the PGN."""
+    game = session(variant("a", ROSSOLIMO))
+    game.play_user_move("e2e4", user_clock_ms=299_500)
+    bot_plays(game)
+    game.play_user_move("c2c3", user_clock_ms=290_000)
+    pgn = " ".join(game.pgn().split())
+    assert "1. e4 { [%clk 0:04:59.5] } 1... c5 2. c3" in pgn
+    assert "{ Deviation: expected Nf3 [%clk 0:04:50] }" in pgn
+
+
 def test_expected_lists_all_selected_moves():
     """Expected lists all selected moves."""
     game = session(variant("a", ROSSOLIMO), variant("b", ALAPIN))
