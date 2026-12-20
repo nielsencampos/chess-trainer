@@ -81,9 +81,9 @@ def open_links_with_system_libraries() -> None:
     links with `webbrowser.open`, replaced here by `xdg-open` with the player's own value. The
     app's own environment stays as it is: Qt WebEngine's process needs the package's libraries.
 
-    `webbrowser` itself would not do with that value: it finds the default browser, starts it
-    directly and waits up to 5 s for it to end, on the window's thread. A browser that was closed
-    stays open, so the window froze.
+    `webbrowser` is not enough, even with that value: it finds the default browser, starts it
+    directly and waits up to 5 s for it to end, on the window's thread. A browser that was not
+    running stays alive once started, so the window froze for the whole wait.
     """
     if sys.platform != "linux" or not getattr(sys, "frozen", False):
         return
