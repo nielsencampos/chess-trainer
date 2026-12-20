@@ -790,12 +790,13 @@ class GameSession:
             node = node.add_variation(chess.Move.from_uci(record.uci))
             deviation = deviations.get(record.ply)
             if deviation is not None:
-                node.comment = f"Deviation: expected {', '.join(deviation.expected_san)}"
+                node.comments = [f"Deviation: expected {', '.join(deviation.expected_san)}"]
             bot = self.bot_deviation
             if bot is not None and bot.ply == record.ply:
-                node.comment = f"Bot deviation: line expected {', '.join(bot.expected_san)}"
+                node.comments = [f"Bot deviation: line expected {', '.join(bot.expected_san)}"]
             if record.clock_ms_after is not None:
                 node.set_clock(record.clock_ms_after / 1000)
+                node.comments = [" ".join(node.comments)]  # the clock goes in the same braces
         output = io.StringIO()
         print(game, file=output)
         return output.getvalue().strip()
