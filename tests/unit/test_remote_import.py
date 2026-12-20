@@ -1,12 +1,15 @@
 """Importing a player's games from Chess.com and Lichess, with the network replaced by a fake."""
 
+import http.client
 import json
+import socket
+import threading
 from datetime import UTC, datetime
 
 import pytest
 
 from app.game import remote
-from app.game.remote import RemoteError, fetch_games, first_month
+from app.game.remote import RemoteError, fetch_games, fetch_url, first_month
 
 
 def game(white: str, moves: str, date: str = "2026.11.01", extra: str = "") -> str:
@@ -219,6 +222,26 @@ def test_chesscom_fetches_only_its_own_archive_addresses():
     fetched = fetch_games("chesscom", "ana", 1, web, NOW)
     assert fetched.games == 0
     assert web.asked == [f"{base}/archives"]
+
+
+def test_a_connection_dropped_mid_answer_is_unreachable():
+    """A site that closes the connection before the whole body arrives is unreachable."""
+    with socket.create_server(("127.0.0.1", 0)) as server:
+
+        def answer() -> None:
+            """Promises 100 bytes, sends 5 and closes the connection."""
+            connection, _ = server.accept()
+            with connection:
+                connection.recv(65536)
+                connection.sendall(b"HTTP/1.1 200 OK\r\nContent-Length: 100\r\n\r\nshort")
+
+        thread = threading.Thread(target=answer, daemon=True)
+        thread.start()
+        with pytest.raises(RemoteError) as error:
+            fetch_url(f"http://127.0.0.1:{server.getsockname()[1]}/", "*/*")
+        thread.join()
+    assert error.value.code == "unreachable"
+    assert isinstance(error.value.__cause__, http.client.IncompleteRead)
 
 
 def test_lichess_bytes_that_are_not_utf8_are_a_bad_response():

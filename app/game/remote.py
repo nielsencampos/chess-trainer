@@ -4,6 +4,7 @@ The text goes through the same import as a pasted PGN, so nothing here validates
 This is the only part of the app that goes to the internet, and only when the user asks.
 """
 
+import http.client
 import json
 import re
 import urllib.error
@@ -86,7 +87,8 @@ def fetch_url(url: str, accept: str) -> bytes:
         if error.code == 429:
             raise RemoteError("rate_limited") from error
         raise RemoteError("unreachable") from error
-    except OSError as error:  # URLError and timeouts included
+    # URLError and timeouts are OSError; a connection dropped mid-answer is an HTTPException.
+    except (OSError, http.client.HTTPException) as error:
         raise RemoteError("unreachable") from error
 
 
